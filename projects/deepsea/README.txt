@@ -1,0 +1,7 @@
+"THE DEEP OCEAN vs ONE dying ant" (66 s, vs-ant, 2026-11-29). Trend: no official TikTok data (connector needs reconnect); evergreen #deepsea/#ocean + #deathbattle; Virlo week Nov 23-28 had no science trends.
+Sources: engine.js, assets.js, scenes.js, tracks.js identical to projects/ant (copy them). Build: ./build.sh -> antmain.js. Template = projects/iceage (same timeline R/EV, same camera).
+Underwater look: envs with hor = fog colour (seamless horizon), fg fogD = env.fogD*0.012, bg fogD*0.06; 2D marine snow + bubbles + god rays (p_over.js); depth gauge (drawDepth).
+Rounds: R1 Challenger Deep pressure (depth counter, squash pose + pressure vignette, *BOING* bubbles); R2 black smoker (SMOKER chimney grows, smoke() plume, plume blasts over ant with orange glow);
+R3 colossal squid (bg SQSKIN/SQEYE/SQARMS, scale 1.9; fg TENT tentacle MAT.glass slaps down – unlit glass keeps it bright red in dark water); R4 blue whale (WHALE MAT.glass baked shading, swims over camera);
+FINAL ONE Irukandji jellyfish (JELLY MAT.glass + add:1, pulsing). New reusable: buildSeaTile() seafloor (sea grass, glowing tube worms, coral bits, bioluminescent specks), deep-sea SF_BG (spires, sponges, seamounts).
+Audio audio_deep.py: underwater bed (lp noise + 42 Hz), random bubbles(), pressure creaks, boing, vent hiss, squid pulses + slap, whale song(). Normalize: acompressor + loudnorm I=-15 + alimiter 0.88 level=disabled -> mean -16.7, max -1.5.
