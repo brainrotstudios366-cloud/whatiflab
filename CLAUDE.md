@@ -77,9 +77,11 @@ Engine facts (neptune-style, split files concatenated by `build.sh` into one mai
 - `renderScene(t)` → `renderGL(env,cam,shadowCfg,items,t)`; pass a far shadowCfg `{center:[0,-9999,0],radius:1}` when no shadows; `overlays(t)` draws the 2D canvas layer (captions, cards, glows) with `project(LASTVP,p)`.
 - Global name clashes with engine globals break the page (seen: `C`, `TRUCK`, `house`) → prefix your globals.
 - `partA0.js`: `const FPS=30,DUR=…,SUB=1` (SUB=1 keeps render ≈40 min for 75 s).
-**OWNER FEEDBACK 03.12.2026: the ice/water-style look (globe + 2D cards, simple blocky scenes) is "viel zu billig".** He wants ALL videos (vs battles AND what-if sims) in the look of his
-"Jugend Award Wasser" video (made in a different chat, very elaborate water graphics). If `projects/award/` (or similar) exists in this repo, use it as the base engine/template for every video.
-Until then: build detailed real 3D scenes (close-ups, realistic water/materials, particles, god rays, depth/fog like `projects/deepsea`), avoid flat globe-only shots and blocky stick figures.
+**OWNER FEEDBACK 03.12.2026: the old WebGL-mesh look (globe + blocky scenes, thick-stroke captions) is "viel zu billig". ALL videos (vs battles AND what-if sims) now use the
+CINE engine = the look of his "Jugend Award Wasser" video (ref frames `projects/award_ref/`): template `projects/cine/` (read its README).** Realistic full-screen shader scenes
+(ocean, mountains/fjords, planets, nebula, glass orb), Montserrat typography (bold white + cyan accents, light sublines, small-caps "SECOND n" + dots), glass fact cards, grain/vignette.
+Add new shaders per topic (underwater, clouds, desert, city at night …) in that style; for the ant/samurai battles render the character in the same cinematic style (no blocky meshes).
+Old style below only for reference:
 Style: "Neon Space Lab" – bg #05061A, cyan #5AF0FF, yellow #FFD84A key facts, pink #FF5A8A danger, green #7DFF9A results; Inter 900; captions 1–2 words, y≈1270, white + black stroke, key words yellow; Q mascot (glowing ?-atom with eyes, emissive) as reactions; stat cards top; flashes on hits; seamless loop to start.
 
 ## 5. SELF-REVIEW (mandatory – the owner relies on it, no human approves before posting)
