@@ -5,7 +5,8 @@ Runs on GitHub Actions. For every channel it takes the OLDEST video in the
 channel's Google Drive folder and uploads it to YouTube (public, not made for
 kids, AI/synthetic content flag set). Optional sidecar files with the same base
 name are used if present:
-    <name>.txt  -> full description (long videos: chapters etc.)
+    <name>.txt  -> full description (long videos: chapters etc.); optional lines
+                   "TITLE: ..." (real YouTube title, may contain = ? etc.) and "TAGS: a, b, c"
     <name>.jpg / .png -> custom thumbnail
     <name>.srt  -> captions
 Afterwards the Drive files are moved to the trash. Uploaded file ids are also
@@ -92,6 +93,21 @@ def clean_title(name):
     return t[:100]
 
 
+def fit_tags(tags, limit=480):
+    """YouTube allows max 500 characters for all tags together (tags with spaces count +2 for quotes)."""
+    out, total = [], 0
+    for t in tags:
+        t = t.replace("<", "").replace(">", "").strip()
+        if not t or t.lower() in (x.lower() for x in out):
+            continue
+        cost = len(t) + (2 if " " in t else 0) + 1
+        if total + cost > limit:
+            break
+        out.append(t)
+        total += cost
+    return out
+
+
 def upload_video(tok, path, meta):
     size = os.path.getsize(path)
     h = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
@@ -161,6 +177,12 @@ def process_channel(key, ch, drive_tok, st, tmp):
     if m:
         tags = [t.strip() for t in m.group(1).split(",") if t.strip()]
         desc = desc.replace(m.group(0), "").strip()
+    m = re.search(r"^TITLE:(.*)$", desc, flags=re.M)
+    if m:
+        if m.group(1).strip():
+            title = m.group(1).strip().replace("<", "").replace(">", "")[:100]
+        desc = desc.replace(m.group(0), "").strip()
+    tags = fit_tags(tags)
     meta = {"snippet": {"title": title, "description": desc[:4900], "tags": tags[:30], "categoryId": "27",
                         "defaultLanguage": ch["language"], "defaultAudioLanguage": ch["language"]},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
