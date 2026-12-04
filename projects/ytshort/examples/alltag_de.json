@@ -1,0 +1,97 @@
+{
+ "slug": "example_alltag_de",
+ "channel": "kanal1",
+ "lang": "de",
+ "format": "alltag",
+ "level": 2,
+ "accent": "#2B8A3E",
+ "music": "calm",
+ "title": "1 große Pizza oder 2 kleine? Die Mathe sagt was anderes",
+ "file_title": "1 grosse Pizza oder 2 kleine - Die Mathe entscheidet",
+ "hook": {
+  "kicker": "Was ist mehr Pizza?",
+  "text": "1 × 32 cm\noder 2 × 22 cm ?",
+  "size": 100
+ },
+ "lines": [
+  {
+   "say": "Eine große Pizza mit zweiunddreißig Zentimetern oder zwei kleine mit zweiundzwanzig?",
+   "cap": "1 große Pizza (32 cm) oder 2 kleine (22 cm)?"
+  },
+  {
+   "say": "Es zählt die Fläche: Pi mal r Quadrat.",
+   "cap": "Es zählt die Fläche: π · r²"
+  },
+  {
+   "say": "Die große hat rund achthundert Quadratzentimeter.",
+   "cap": "Die große: rund 804 cm²"
+  },
+  {
+   "say": "Die zwei kleinen zusammen nur rund siebenhundertsechzig!",
+   "cap": "Die zwei kleinen: nur rund 760 cm²!"
+  },
+  {
+   "say": "Die große gewinnt! Folge für mehr Alltags-Mathe!"
+  }
+ ],
+ "steps": [
+  {
+   "type": "emoji",
+   "at": "start",
+   "text": "🍕  vs  🍕🍕",
+   "size": 120
+  },
+  {
+   "type": "eq",
+   "at": 1,
+   "text": "A = π · r²",
+   "color": "accent",
+   "ring": true
+  },
+  {
+   "type": "eq",
+   "at": 2,
+   "text": "π · 16² ≈ 804 cm²",
+   "color": "green"
+  },
+  {
+   "type": "eq",
+   "at": 3,
+   "text": "2 · π · 11² ≈ 760 cm²",
+   "color": "red"
+  },
+  {
+   "type": "big",
+   "at": 4,
+   "text": "Große gewinnt! 🏆",
+   "color": "green",
+   "box": "green",
+   "size": 110
+  }
+ ],
+ "description": "Eine große Pizza (32 cm) oder zwei kleine (22 cm)? 🍕\nDie Fläche entscheidet – π · r². Hättest du richtig gewählt? 👇",
+ "hashtags": [
+  "#mathe",
+  "#alltagsmathe",
+  "#pizza",
+  "#kreisfläche",
+  "#geometrie",
+  "#schule",
+  "#lernen",
+  "#mathetricks",
+  "#nachhilfe",
+  "#wusstestdu"
+ ],
+ "tags": [
+  "mathe im alltag",
+  "pizza mathe",
+  "kreisfläche",
+  "pi mal r quadrat",
+  "geometrie",
+  "mathe",
+  "schule",
+  "nachhilfe",
+  "große oder kleine pizza",
+  "wurzelwerk mathe"
+ ]
+}

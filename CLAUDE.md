@@ -100,6 +100,7 @@ Numpy SFX script pattern: `projects/neptune/audio_nep.py` (helpers whoosh, chime
 
 ---------------------------------------------------------------------------------------------------
 ## YouTube-Lernkanal (Deutsch, Mathe, Design "Karoheft") – Regeln des Owners
+- **AUTOPILOT (seit 04.12.2026):** tägliche automatische Läufe nach `YT_AUTOPILOT.md` (Generator `projects/ytshort`: Spec-JSON → Short/Langvideo, 6 Short-Formate, Upload via Drive → GitHub Actions). Owner nur bei Problemen melden.
 - Lange Videos ≥ 8:00 (Mid-Roll) + 3 Shorts; Engine/Vorlage: neuestes `projects/<slug>` (trig, pq, brueche). Lieferung per SendUserFile + deutsche Texte (Titel, Beschreibung mit Kapiteln, Tags, Pin-Kommentar, Shorts-Texte).
 - **IMMER in der Mitte des Videos (≈ 45–55 %) ein kurzer Call-to-Action**: eigene VO-Zeile + Einblendung (Like 👍 + Abonnieren 🔔), z.B. "Kurze Pause: Wenn dir das bis hier hilft, lass ein Like da und abonnier – jede Woche neue Mathe-Themen und hilfreiche Tipps." Danach direkt weiter im Stoff.
 - Zusätzlich am Ende Abo-Aufruf + Teaser fürs nächste Video. Gern "Profi-Tipp"-Kästen im Video.

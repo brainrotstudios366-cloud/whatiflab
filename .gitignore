@@ -8,3 +8,4 @@ node_modules/
 *.part.mp4
 
 tools/yt_autopilot/_tmp/
+out/

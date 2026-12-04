@@ -1,0 +1,438 @@
+{
+ "mode": "long",
+ "slug": "example_long_brueche_de",
+ "channel": "kanal1",
+ "lang": "de",
+ "accent": "#7B2FF7",
+ "music": "calm",
+ "lineGap": 1.25,
+ "title": "5 Bruch-Fehler, die fast JEDER macht (und wie du sie vermeidest)",
+ "file_title": "5 Bruch-Fehler die fast jeder macht",
+ "thumb": {
+  "lines": [
+   "5 BRUCH-",
+   "FEHLER"
+  ],
+  "markLine": 0,
+  "accentLine": 1,
+  "formula": "1/2 + 1/3 = 2/5 ?",
+  "stamp": "FALSCH!",
+  "sub": "…und wie du sie vermeidest"
+ },
+ "lines": [
+  {
+   "say": "Ein halb plus ein Drittel gleich zwei Fünftel? Wenn du das schon mal gerechnet hast, bist du nicht allein.",
+   "cap": "1/2 + 1/3 = 2/5? Wenn du das schon mal gerechnet hast, bist du nicht allein."
+  },
+  "Es ist einer der häufigsten Fehler überhaupt. Und heute schauen wir uns die fünf größten Bruch-Fehler an.",
+  "Zu jedem Fehler zeige ich dir den richtigen Weg und einen Profi-Tipp, damit er dir nie wieder passiert. Los geht's!",
+  "Fehler Nummer eins: Nenner einfach addieren.",
+  {
+   "say": "Viele rechnen: ein halb plus ein Drittel, oben eins plus eins, unten zwei plus drei. Das ist falsch!",
+   "cap": "Viele rechnen: 1/2 + 1/3, oben 1 + 1, unten 2 + 3. Das ist falsch!"
+  },
+  "Brüche darf man nur addieren, wenn sie den gleichen Nenner haben. Wir machen sie also erst gleichnamig.",
+  {
+   "say": "Der gemeinsame Nenner von zwei und drei ist sechs. Ein halb sind drei Sechstel, ein Drittel sind zwei Sechstel.",
+   "cap": "Der gemeinsame Nenner von 2 und 3 ist 6. 1/2 = 3/6 und 1/3 = 2/6."
+  },
+  {
+   "say": "Drei Sechstel plus zwei Sechstel gleich fünf Sechstel. Das ist das richtige Ergebnis!",
+   "cap": "3/6 + 2/6 = 5/6. Das ist das richtige Ergebnis!"
+  },
+  "Fehler Nummer zwei: Kürzen aus Summen.",
+  {
+   "say": "Schau dir diesen Bruch an: zwei plus drei, geteilt durch zwei. Viele streichen einfach die beiden Zweien weg.",
+   "cap": "Schau dir diesen Bruch an: (2 + 3) / 2. Viele streichen einfach die beiden Zweien weg."
+  },
+  {
+   "say": "Dann bleibt drei übrig. Aber richtig ist: zwei plus drei sind fünf, also fünf Halbe, das sind zwei Komma fünf.",
+   "cap": "Dann bleibt 3 übrig. Aber richtig: 2 + 3 = 5, also 5/2 = 2,5."
+  },
+  "Merke: Aus Summen kürzen nur die Dummen. Kürzen darfst du nur, wenn oben und unten ein Produkt steht.",
+  "Jetzt du! Rechne diese Aufgabe. Drück auf Pause, wenn du mehr Zeit brauchst.",
+  {
+   "say": "Und? Zwei Drittel sind acht Zwölftel, ein Viertel sind drei Zwölftel. Zusammen elf Zwölftel!",
+   "cap": "Und? 2/3 = 8/12, 1/4 = 3/12. Zusammen 11/12!"
+  },
+  "Fehler Nummer drei: Beim Malnehmen gleichnamig machen.",
+  "Beim Multiplizieren brauchst du keinen gemeinsamen Nenner. Das ist sogar der einfachste Fall!",
+  {
+   "say": "Rechne einfach Zähler mal Zähler und Nenner mal Nenner. Zwei Drittel mal vier Fünftel gleich acht Fünfzehntel.",
+   "cap": "Zähler mal Zähler, Nenner mal Nenner: 2/3 · 4/5 = 8/15."
+  },
+  "Profi-Tipp: Kürze vor dem Ausrechnen über Kreuz, dann werden die Zahlen kleiner.",
+  {
+   "say": "Kurze Pause: Wenn dir das bis hier hilft, lass ein Like da und abonnier den Kanal. Jede Woche gibt es neue Mathe-Themen und hilfreiche Tipps.",
+   "cap": "Kurze Pause: Wenn dir das bis hier hilft, lass ein Like da und abonnier den Kanal. Jede Woche neue Mathe-Themen und Tipps."
+  },
+  "Fehler Nummer vier: Beim Teilen falsch herum rechnen.",
+  "Durch einen Bruch teilt man, indem man mit dem Kehrwert malnimmt. Also den zweiten Bruch umdrehen!",
+  {
+   "say": "Drei Viertel geteilt durch ein halb ist drei Viertel mal zwei Eintel. Das sind sechs Viertel, also drei Halbe.",
+   "cap": "3/4 : 1/2 = 3/4 · 2/1 = 6/4 = 3/2."
+  },
+  "Achtung: Nur der zweite Bruch wird umgedreht, nie der erste!",
+  "Fehler Nummer fünf: Ganze Zahl mal Bruch.",
+  {
+   "say": "Drei mal zwei Fünftel. Viele nehmen oben und unten mal drei und bekommen sechs Fünfzehntel. Falsch!",
+   "cap": "3 · 2/5: Viele nehmen oben und unten mal 3 → 6/15. Falsch!"
+  },
+  {
+   "say": "Die Drei ist drei Eintel. Also nur der Zähler mal drei: sechs Fünftel.",
+   "cap": "Die 3 ist 3/1. Also nur der Zähler mal 3: 6/5."
+  },
+  "Letzte Aufgabe: Welche Antwort ist richtig? A, B oder C?",
+  {
+   "say": "Richtig ist A: zwei. Denn drei Viertel mal acht Drittel gleich vierundzwanzig Zwölftel, also zwei.",
+   "cap": "Richtig ist A: 2. Denn 3/4 · 8/3 = 24/12 = 2."
+  },
+  "Kurz zusammengefasst: Plus und Minus nur mit gleichem Nenner. Nie aus Summen kürzen. Mal: oben mal oben, unten mal unten. Geteilt: mit dem Kehrwert mal. Und eine ganze Zahl ist ein Bruch mit Nenner eins.",
+  "Im nächsten Video zeige ich dir, wie du Prozente blitzschnell im Kopf rechnest. Abonnier, damit du es nicht verpasst. Bis zum nächsten Mal!"
+ ],
+ "sections": [
+  {
+   "at": 0,
+   "badge": "HEUTE",
+   "title": "5 Bruch-Fehler",
+   "chapter": "Intro",
+   "steps": [
+    {
+     "type": "big",
+     "at": 0,
+     "text": "[1/2] + [1/3] = [2/5] ?",
+     "color": "ink",
+     "box": false,
+     "size": 110
+    },
+    {
+     "type": "stamp",
+     "at": [
+      0,
+      "nicht allein"
+     ],
+     "text": "FALSCH!",
+     "size": 100
+    },
+    {
+     "type": "text",
+     "at": 1,
+     "text": "Heute: die 5 größten Bruch-Fehler – und wie du sie nie wieder machst.",
+     "color": "accent"
+    }
+   ]
+  },
+  {
+   "at": 3,
+   "badge": "FEHLER 1",
+   "title": "Nenner addieren",
+   "chapter": "Fehler 1: Nenner addieren",
+   "steps": [
+    {
+     "type": "eq",
+     "at": 4,
+     "col": "L",
+     "text": "[1/2] + [1/3] = [2/5]",
+     "color": "red",
+     "strike": [
+      4,
+      "falsch"
+     ]
+    },
+    {
+     "type": "text",
+     "at": 5,
+     "col": "L",
+     "text": "Erst gleichnamig machen!",
+     "color": "accent"
+    },
+    {
+     "type": "eq",
+     "at": 6,
+     "col": "R",
+     "text": "[1/2] + [1/3] = [3/6] + [2/6]",
+     "color": "blue"
+    },
+    {
+     "type": "big",
+     "at": 7,
+     "col": "R",
+     "text": "= [5/6]",
+     "color": "green",
+     "box": "green"
+    },
+    {
+     "type": "tip",
+     "at": [
+      7,
+      "richtige"
+     ],
+     "text": "Gleicher Nenner → nur die Zähler addieren. Der Nenner bleibt!"
+    }
+   ]
+  },
+  {
+   "at": 8,
+   "badge": "FEHLER 2",
+   "title": "Kürzen aus Summen",
+   "chapter": "Fehler 2: Kürzen aus Summen",
+   "steps": [
+    {
+     "type": "eq",
+     "at": 9,
+     "col": "L",
+     "text": "[2 + 3/2] = 3",
+     "color": "red",
+     "strike": [
+      10,
+      "Aber"
+     ]
+    },
+    {
+     "type": "eq",
+     "at": [
+      10,
+      "Aber"
+     ],
+     "col": "R",
+     "text": "[2 + 3/2] = [5/2] = 2,5",
+     "color": "green",
+     "check": [
+      10,
+      "Komma"
+     ]
+    },
+    {
+     "type": "sticky",
+     "at": 11,
+     "text": "Aus Summen kürzen nur die Dummen!",
+     "sub": "Kürzen nur bei Produkten!"
+    }
+   ]
+  },
+  {
+   "at": 12,
+   "badge": "ÜBUNG",
+   "title": "Jetzt du! ✏️",
+   "chapter": "Übung 1",
+   "steps": [
+    {
+     "type": "sticky",
+     "at": 12,
+     "col": "L",
+     "label": "✏️ JETZT DU",
+     "text": "[2/3] + [1/4] = ?",
+     "size": 80
+    },
+    {
+     "type": "countdown",
+     "at": 12,
+     "col": "R",
+     "secs": 12
+    },
+    {
+     "type": "eq",
+     "at": 13,
+     "col": "R",
+     "text": "[8/12] + [3/12] = [11/12]",
+     "color": "green",
+     "box": "green"
+    }
+   ]
+  },
+  {
+   "at": 14,
+   "badge": "FEHLER 3",
+   "title": "Gleichnamig beim Malnehmen",
+   "chapter": "Fehler 3: Multiplizieren",
+   "steps": [
+    {
+     "type": "text",
+     "at": 15,
+     "text": "Beim Malnehmen: KEIN gemeinsamer Nenner nötig!",
+     "color": "accent"
+    },
+    {
+     "type": "big",
+     "at": 16,
+     "text": "[2/3] · [4/5] = [2·4/3·5] = [8/15]",
+     "color": "blue",
+     "box": "accent",
+     "size": 96
+    },
+    {
+     "type": "tip",
+     "at": 17,
+     "text": "Vor dem Ausrechnen über Kreuz kürzen – dann bleiben die Zahlen klein."
+    }
+   ]
+  },
+  {
+   "at": 18,
+   "type": "cta",
+   "chapter": "Kurze Pause"
+  },
+  {
+   "at": 19,
+   "badge": "FEHLER 4",
+   "title": "Teilen falsch herum",
+   "chapter": "Fehler 4: Dividieren",
+   "steps": [
+    {
+     "type": "text",
+     "at": 20,
+     "text": "Teilen = mal Kehrwert (2. Bruch umdrehen)",
+     "color": "accent"
+    },
+    {
+     "type": "eq",
+     "at": 21,
+     "text": "[3/4] : [1/2] = [3/4] · [2/1] = [6/4] = [3/2]",
+     "color": "green",
+     "size": 96
+    },
+    {
+     "type": "stamp",
+     "at": 22,
+     "text": "Nur den 2. Bruch umdrehen!",
+     "size": 76,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "at": 23,
+   "badge": "FEHLER 5",
+   "title": "Ganze Zahl mal Bruch",
+   "chapter": "Fehler 5: Ganze Zahl mal Bruch",
+   "steps": [
+    {
+     "type": "eq",
+     "at": 24,
+     "col": "L",
+     "text": "3 · [2/5] = [6/15]",
+     "color": "red",
+     "cross": [
+      24,
+      "Falsch"
+     ]
+    },
+    {
+     "type": "eq",
+     "at": 25,
+     "col": "R",
+     "text": "[3/1] · [2/5] = [6/5]",
+     "color": "green",
+     "check": [
+      25,
+      "sechs"
+     ]
+    }
+   ]
+  },
+  {
+   "at": 26,
+   "badge": "QUIZ",
+   "title": "Letzte Aufgabe",
+   "chapter": "Übung 2: Quiz",
+   "steps": [
+    {
+     "type": "eq",
+     "at": 26,
+     "col": "L",
+     "text": "[3/4] : [3/8] = ?",
+     "size": 100
+    },
+    {
+     "type": "countdown",
+     "at": 26,
+     "col": "L",
+     "secs": 10,
+     "label": "A, B oder C?"
+    },
+    {
+     "type": "options",
+     "at": [
+      26,
+      "Welche"
+     ],
+     "col": "R",
+     "items": [
+      "2",
+      "[9/32]",
+      "[1/2]"
+     ],
+     "correct": 0,
+     "reveal": [
+      27,
+      "A"
+     ],
+     "w": 700
+    }
+   ]
+  },
+  {
+   "at": 28,
+   "type": "end",
+   "chapter": "Zusammenfassung",
+   "summary": [
+    "Plus/Minus: nur gleicher Nenner",
+    "Nie aus Summen kürzen",
+    "Mal: oben · oben, unten · unten",
+    "Geteilt: mal Kehrwert",
+    "Ganze Zahl = Bruch mit Nenner 1"
+   ],
+   "times": [
+    [
+     28,
+     "Plus"
+    ],
+    [
+     28,
+     "Nie"
+    ],
+    [
+     28,
+     "Mal:"
+    ],
+    [
+     28,
+     "Geteilt"
+    ],
+    [
+     28,
+     "ganze Zahl"
+    ]
+   ],
+   "teaser": "Prozente blitzschnell im Kopf rechnen ⚡",
+   "teaserAt": [
+    29,
+    "nächsten"
+   ]
+  }
+ ],
+ "description": "Die 5 häufigsten Fehler beim Bruchrechnen – mit dem richtigen Rechenweg, Profi-Tipps und Übungen zum Mitrechnen. ✏️",
+ "hashtags": [
+  "#mathe",
+  "#bruchrechnen",
+  "#brüche",
+  "#nachhilfe",
+  "#schule",
+  "#klassenarbeit",
+  "#mathelernen",
+  "#mathetricks"
+ ],
+ "tags": [
+  "bruchrechnen",
+  "brüche addieren",
+  "brüche multiplizieren",
+  "brüche dividieren",
+  "kehrwert",
+  "gleichnamig machen",
+  "mathe fehler",
+  "mathe nachhilfe",
+  "klasse 6",
+  "klassenarbeit",
+  "wurzelwerk mathe"
+ ]
+}

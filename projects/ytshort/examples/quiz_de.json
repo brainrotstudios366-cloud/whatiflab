@@ -1,0 +1,171 @@
+{
+ "slug": "2026-12-04_k1_quiz_4100",
+ "channel": "kanal1",
+ "lang": "de",
+ "format": "quiz",
+ "level": 1,
+ "accent": "#7B2FF7",
+ "music": "puzzle",
+ "title": "1000+40+1000+30+1000+20+1000+10 = ? Fast alle sagen 5000",
+ "file_title": "Fast alle sagen 5000 - Rechne im Kopf mit",
+ "hook": {
+  "kicker": "Fast alle sagen 5000",
+  "text": "1000 + 40 + 1000 + 30\n+ 1000 + 20 + 1000 + 10 = ?",
+  "size": 96
+ },
+ "lines": [
+  {
+   "say": "Fast alle sagen fünftausend. Rechne im Kopf mit!",
+   "cap": "Fast alle sagen 5000. Rechne im Kopf mit!"
+  },
+  {
+   "say": "A, B oder C? Du hast vier Sekunden!"
+  },
+  {
+   "say": "Richtig ist B: viertausendeinhundert!",
+   "cap": "Richtig ist B: 4100!"
+  },
+  {
+   "say": "Viermal tausend sind viertausend.",
+   "cap": "4 mal 1000 = 4000."
+  },
+  {
+   "say": "Vierzig, dreißig, zwanzig und zehn sind zusammen hundert.",
+   "cap": "40 + 30 + 20 + 10 = 100."
+  },
+  {
+   "say": "Also viertausendeinhundert!",
+   "cap": "Also 4100!"
+  },
+  {
+   "say": "Die Falle: Bei viertausendneunzig plus zehn springt dein Kopf auf fünftausend.",
+   "cap": "Die Falle: Bei 4090 + 10 springt dein Kopf auf 5000."
+  },
+  {
+   "say": "Welche hattest du? Schreib's in die Kommentare und folge für mehr!"
+  }
+ ],
+ "steps": [
+  {
+   "type": "options",
+   "at": "start",
+   "items": [
+    "5000",
+    "4100",
+    "4000"
+   ],
+   "correct": 1,
+   "reveal": [
+    2,
+    "B"
+   ]
+  },
+  {
+   "type": "countdown",
+   "at": 1,
+   "secs": 4
+  },
+  {
+   "type": "clear",
+   "at": 3
+  },
+  {
+   "type": "eq",
+   "at": 3,
+   "text": "4 · 1000 = 4000",
+   "color": "blue"
+  },
+  {
+   "type": "eq",
+   "at": 4,
+   "text": "40 + 30 + 20 + 10 = 100",
+   "color": "orange"
+  },
+  {
+   "type": "big",
+   "at": 5,
+   "text": "4100 ✓",
+   "color": "green",
+   "box": "green"
+  },
+  {
+   "type": "clear",
+   "at": 6
+  },
+  {
+   "type": "eq",
+   "at": [
+    6,
+    "viertausendneunzig"
+   ],
+   "text": "4090 + 10 = 5000",
+   "color": "red",
+   "strike": [
+    6,
+    "end",
+    0.1
+   ]
+  },
+  {
+   "type": "eq",
+   "at": [
+    6,
+    "end",
+    0.4
+   ],
+   "text": "4090 + 10 = 4100",
+   "color": "green",
+   "check": [
+    6,
+    "end",
+    1.0
+   ]
+  },
+  {
+   "type": "sticky",
+   "at": 7,
+   "text": "A, B oder C?",
+   "sub": "Schreib's in die Kommentare 👇",
+   "size": 90
+  }
+ ],
+ "description": "Rechne im Kopf: 1000 + 40 + 1000 + 30 + 1000 + 20 + 1000 + 10 = ? 🤯\nDie meisten sagen 5000 – genau das ist die Falle! Welche Antwort hattest du: A, B oder C? 👇",
+ "hashtags": [
+  "#mathe",
+  "#kopfrechnen",
+  "#matherätsel",
+  "#mathequiz",
+  "#rätsel",
+  "#denksport",
+  "#mathetricks",
+  "#schule",
+  "#lernen",
+  "#nachhilfe",
+  "#iqtest",
+  "#challenge",
+  "#gehirnjogging"
+ ],
+ "tags": [
+  "mathe",
+  "kopfrechnen",
+  "mathe rätsel",
+  "mathe quiz",
+  "1000 plus 40 rätsel",
+  "4100 oder 5000",
+  "denksport",
+  "rätsel mit lösung",
+  "mathe tricks",
+  "mathematik",
+  "schule",
+  "nachhilfe",
+  "iq test",
+  "gehirnjogging",
+  "challenge",
+  "viral mathe aufgabe",
+  "kopfrechnen trick",
+  "wurzelwerk mathe"
+ ],
+ "pauses": {
+  "6": 1.0
+ }
+}

@@ -1,0 +1,17 @@
+{"slug":"example_trick_en","channel":"kanal2","lang":"en","format":"trick","level":1,"accent":"#0CA678","music":"upbeat",
+ "title":"Multiply any number by 11 in 2 seconds","file_title":"Multiply any number by 11 in 2 seconds",
+ "hook":{"kicker":"2-second trick","text":"63 · 11 = ?","size":160},
+ "lines":[
+  {"say":"Sixty-three times eleven in two seconds? Watch!","cap":"63 × 11 in 2 seconds? Watch!"},
+  {"say":"Split the digits: six and three.","cap":"Split the digits: 6 and 3."},
+  {"say":"Add them: six plus three is nine.","cap":"Add them: 6 + 3 = 9."},
+  {"say":"Put the nine in the middle: six hundred ninety-three!","cap":"Put the 9 in the middle: 693!"},
+  {"say":"Your turn: fifty-four times eleven. Comment your answer and follow!","cap":"Your turn: 54 × 11. Comment your answer and follow!"}],
+ "steps":[
+  {"type":"eq","at":1,"text":"6  _  3","color":"blue","size":130},
+  {"type":"eq","at":2,"text":"6 + 3 = 9","color":"orange"},
+  {"type":"big","at":[3,"six hundred"],"text":"6 9 3","color":"accent","box":"accent"},
+  {"type":"sticky","at":4,"text":"Your turn: 54 · 11 = ?","sub":"Answer in the comments 👇"}],
+ "description":"Multiply any 2-digit number by 11 in 2 seconds! ⚡\nYour turn: 54 × 11 = ? Comment your answer 👇",
+ "hashtags":["#math","#mathtricks","#mentalmath","#maths","#multiplication","#mathhacks","#school","#learning","#studytips","#brain"],
+ "tags":["math tricks","mental math","multiply by 11","multiplication trick","math hacks","fast math","maths","school","learn math","rootwork math"]}

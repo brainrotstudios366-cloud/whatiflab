@@ -1,0 +1,19 @@
+{"slug":"example_falsch_de","channel":"kanal1","lang":"de","format":"falsch","level":2,"accent":"#D63A3A","music":"upbeat",
+ "title":"−3² = 9? FALSCH! Fast alle machen diesen Fehler","file_title":"Minus 3 hoch 2 ist 9 - FALSCH",
+ "hook":{"kicker":"Fast alle rechnen das falsch","text":"−3² = 9 ?","size":160},
+ "lines":[
+  {"say":"Minus drei hoch zwei gleich neun? FALSCH!","cap":"−3² = 9? FALSCH!"},
+  {"say":"Das Quadrat gehört nur zur Drei, nicht zum Minus.","cap":"Das Quadrat gehört nur zur 3, nicht zum Minus."},
+  {"say":"Also minus, drei mal drei: minus neun!","cap":"Also −(3 · 3) = −9!"},
+  {"say":"Nur mit Klammer kommt plus neun raus.","cap":"Nur mit Klammer kommt +9 raus."},
+  {"say":"Hättest du's gewusst? Folge für mehr Mathe-Fallen!"}],
+ "steps":[
+  {"type":"stamp","at":[0,"FALSCH"],"text":"FALSCH!","over":true,"size":130},
+  {"type":"text","at":1,"text":"Das Quadrat gehört nur zur 3!","color":"accent"},
+  {"type":"eq","at":2,"text":"−3² = −(3 · 3)","mark":true},
+  {"type":"big","at":[2,"minus neun"],"text":"= −9","color":"red","box":"red"},
+  {"type":"eq","at":3,"text":"(−3)² = 9","color":"green","check":[3,"neun",0.3]},
+  {"type":"sticky","at":4,"text":"Merke: Klammer zuerst!","sub":"Mehr Mathe-Fallen jeden Tag 🔔"}],
+ "description":"−3² = 9? Fast alle sagen ja – aber das ist FALSCH! ❌\nDas Quadrat gehört nur zur 3. Hast du's gewusst? 👇",
+ "hashtags":["#mathe","#potenzen","#mathefehler","#schule","#nachhilfe","#mathetricks","#lernen","#klassenarbeit","#abitur","#realschule"],
+ "tags":["mathe","potenzen","minus hoch zwei","-3 hoch 2","mathe fehler","vorzeichen","potenzregeln","schule","nachhilfe","klassenarbeit","mathe tricks","wurzelwerk mathe"]}
