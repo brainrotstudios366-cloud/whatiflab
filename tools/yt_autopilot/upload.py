@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""YT-Autopilot uploader.
+
+Runs on GitHub Actions. For every channel it takes the OLDEST video in the
+channel's Google Drive folder and uploads it to YouTube (public, not made for
+kids, AI/synthetic content flag set). Optional sidecar files with the same base
+name are used if present:
+    <name>.txt  -> full description (long videos: chapters etc.)
+    <name>.jpg / .png -> custom thumbnail
+    <name>.srt  -> captions
+Afterwards the Drive files are moved to the trash. Uploaded file ids are also
+recorded in state.json so nothing is ever uploaded twice.
+"""
+import datetime, json, os, re, sys, time, uuid
+from zoneinfo import ZoneInfo
+import requests
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CFG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
+STATE_PATH = os.path.join(HERE, "state.json")
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+DRIVE = "https://www.googleapis.com/drive/v3/files"
+YT_UPLOAD = "https://www.googleapis.com/upload/youtube/v3"
+VIDEO_EXT = (".mp4", ".mov", ".m4v", ".webm")
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def access_token(refresh_env):
+    rt = os.environ.get(refresh_env, "").strip()
+    if not rt:
+        raise RuntimeError(f"Secret {refresh_env} fehlt")
+    r = requests.post(TOKEN_URL, data={
+        "client_id": os.environ["YT_CLIENT_ID"].strip(),
+        "client_secret": os.environ["YT_CLIENT_SECRET"].strip(),
+        "refresh_token": rt, "grant_type": "refresh_token"}, timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError(f"Token-Fehler fuer {refresh_env}: {r.status_code} {r.text[:300]}")
+    return r.json()["access_token"]
+
+
+def load_state():
+    try:
+        return json.load(open(STATE_PATH, encoding="utf-8"))
+    except Exception:
+        return {"uploaded": {}}
+
+
+def save_state(st):
+    json.dump(st, open(STATE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def list_folder(tok, folder):
+    files, page = [], None
+    while True:
+        p = {"q": f"'{folder}' in parents and trashed=false",
+             "fields": "nextPageToken,files(id,name,mimeType,createdTime,size)",
+             "orderBy": "createdTime", "pageSize": 200,
+             "supportsAllDrives": "true", "includeItemsFromAllDrives": "true"}
+        if page:
+            p["pageToken"] = page
+        r = requests.get(DRIVE, params=p, headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+        r.raise_for_status()
+        j = r.json()
+        files += j.get("files", [])
+        page = j.get("nextPageToken")
+        if not page:
+            return files
+
+
+def download(tok, fid, path):
+    with requests.get(f"{DRIVE}/{fid}", params={"alt": "media", "supportsAllDrives": "true"},
+                      headers={"Authorization": f"Bearer {tok}"}, stream=True, timeout=600) as r:
+        r.raise_for_status()
+        with open(path, "wb") as f:
+            for chunk in r.iter_content(1 << 20):
+                f.write(chunk)
+    return path
+
+
+def trash(tok, fid):
+    r = requests.patch(f"{DRIVE}/{fid}", params={"supportsAllDrives": "true"},
+                       json={"trashed": True}, headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+    return r.status_code == 200
+
+
+def clean_title(name):
+    t = re.sub(r"\.(mp4|mov|m4v|webm)$", "", name, flags=re.I).strip()
+    t = re.sub(r"\s+", " ", t)
+    return t[:100]
+
+
+def upload_video(tok, path, meta):
+    size = os.path.getsize(path)
+    h = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
+         "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)}
+    r = requests.post(f"{YT_UPLOAD}/videos", params={"uploadType": "resumable", "part": "snippet,status"},
+                      headers=h, data=json.dumps(meta), timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"Upload-Start fehlgeschlagen: {r.status_code} {r.text[:500]}")
+    loc = r.headers["Location"]
+    for attempt in range(5):
+        with open(path, "rb") as f:
+            r = requests.put(loc, data=f, headers={"Authorization": f"Bearer {tok}",
+                                                   "Content-Type": "video/mp4"}, timeout=1800)
+        if r.status_code in (200, 201):
+            return r.json()
+        if r.status_code in (500, 502, 503, 504):
+            time.sleep(10 * (attempt + 1))
+            continue
+        raise RuntimeError(f"Upload fehlgeschlagen: {r.status_code} {r.text[:500]}")
+    raise RuntimeError("Upload nach 5 Versuchen fehlgeschlagen")
+
+
+def set_thumbnail(tok, vid, path):
+    ct = "image/png" if path.lower().endswith(".png") else "image/jpeg"
+    with open(path, "rb") as f:
+        r = requests.post(f"{YT_UPLOAD}/thumbnails/set", params={"videoId": vid, "uploadType": "media"},
+                          headers={"Authorization": f"Bearer {tok}", "Content-Type": ct}, data=f, timeout=120)
+    log("  Thumbnail:", r.status_code, "" if r.ok else r.text[:300])
+
+
+def add_captions(tok, vid, path, lang):
+    meta = json.dumps({"snippet": {"videoId": vid, "language": lang, "name": "", "isDraft": False}})
+    b = "yt" + uuid.uuid4().hex
+    body = (f"--{b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n"
+            f"--{b}\r\nContent-Type: application/octet-stream\r\n\r\n").encode() + open(path, "rb").read() + f"\r\n--{b}--".encode()
+    r = requests.post(f"{YT_UPLOAD}/captions", params={"uploadType": "multipart", "part": "snippet"},
+                      headers={"Authorization": f"Bearer {tok}", "Content-Type": f"multipart/related; boundary={b}"},
+                      data=body, timeout=120)
+    log("  Untertitel:", r.status_code, "" if r.ok else r.text[:300])
+
+
+def process_channel(key, ch, drive_tok, st, tmp):
+    files = list_folder(drive_tok, ch["drive_folder"])
+    done = st["uploaded"].setdefault(key, {})
+    by_base = {}
+    for f in files:
+        base, ext = os.path.splitext(f["name"])
+        by_base.setdefault(base, {})[ext.lower()] = f
+    videos = [f for f in files if f["name"].lower().endswith(VIDEO_EXT) and f["id"] not in done]
+    if not videos:
+        log(f"[{ch['name']}] kein neues Video im Ordner")
+        return None
+    v = videos[0]
+    base = os.path.splitext(v["name"])[0]
+    side = by_base.get(base, {})
+    title = clean_title(v["name"])
+    log(f"[{ch['name']}] lade hoch: {title} ({int(v.get('size', 0)) / 1e6:.1f} MB)")
+    yt_tok = access_token(ch["token_env"])
+    vpath = download(drive_tok, v["id"], os.path.join(tmp, "video.mp4"))
+    if ".txt" in side:
+        desc = open(download(drive_tok, side[".txt"]["id"], os.path.join(tmp, "desc.txt")), encoding="utf-8-sig").read()
+    else:
+        tpl = open(os.path.join(HERE, ch["description_template"]), encoding="utf-8").read()
+        desc = tpl.replace("{title_clean}", title.replace("#Shorts", "").strip())
+    tags = list(ch.get("tags", []))
+    m = re.search(r"^TAGS:(.*)$", desc, flags=re.M)
+    if m:
+        tags = [t.strip() for t in m.group(1).split(",") if t.strip()]
+        desc = desc.replace(m.group(0), "").strip()
+    meta = {"snippet": {"title": title, "description": desc[:4900], "tags": tags[:30], "categoryId": "27",
+                        "defaultLanguage": ch["language"], "defaultAudioLanguage": ch["language"]},
+            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
+                       "containsSyntheticMedia": True, "embeddable": True}}
+    res = upload_video(yt_tok, vpath, meta)
+    vid = res["id"]
+    priv = res.get("status", {}).get("privacyStatus")
+    log(f"  -> https://youtu.be/{vid}  Sichtbarkeit: {priv}  uploadStatus: {res.get('status', {}).get('uploadStatus')}")
+    done[v["id"]] = {"video": vid, "title": title, "at": datetime.datetime.utcnow().isoformat() + "Z"}
+    save_state(st)
+    for ext in (".jpg", ".jpeg", ".png"):
+        if ext in side:
+            set_thumbnail(yt_tok, vid, download(drive_tok, side[ext]["id"], os.path.join(tmp, "thumb" + ext)))
+            break
+    if ".srt" in side:
+        add_captions(yt_tok, vid, download(drive_tok, side[".srt"]["id"], os.path.join(tmp, "subs.srt")), ch["language"])
+    for f in [v] + [side[e] for e in side if e not in VIDEO_EXT]:
+        if not trash(drive_tok, f["id"]):
+            log("  (Hinweis: konnte", f["name"], "nicht in den Papierkorb legen)")
+    if priv != "public":
+        raise RuntimeError(f"Video {vid} ist nicht oeffentlich, sondern '{priv}'")
+    return vid
+
+
+def main():
+    force = os.environ.get("FORCE", "").lower() in ("1", "true", "yes", "ja")
+    only = os.environ.get("CHANNEL", "beide").strip().lower()
+    now = datetime.datetime.now(ZoneInfo(CFG["timezone"]))
+    if not force and now.hour not in CFG["slots"]:
+        log(f"Lokale Zeit {now:%H:%M} ist kein Upload-Zeitpunkt {CFG['slots']} - nichts zu tun.")
+        return 0
+    st = load_state()
+    slot_key = f"{now:%Y-%m-%d}-{now.hour:02d}"
+    if not force and st.get("last_slot") == slot_key:
+        log("Dieser Zeitpunkt wurde schon bearbeitet.")
+        return 0
+    drive_tok = access_token("DRIVE_REFRESH" if os.environ.get("DRIVE_REFRESH", "").strip() else "YT_REFRESH_KANAL1")
+    tmp = os.path.join(HERE, "_tmp")
+    os.makedirs(tmp, exist_ok=True)
+    errors = []
+    for key, ch in CFG["channels"].items():
+        if only not in ("beide", "both", "", key):
+            continue
+        try:
+            process_channel(key, ch, drive_tok, st, tmp)
+        except Exception as e:
+            log(f"FEHLER [{ch['name']}]: {e}")
+            errors.append(f"{ch['name']}: {e}")
+    if not force:
+        st["last_slot"] = slot_key
+    save_state(st)
+    if errors:
+        log("\n".join(errors))
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
