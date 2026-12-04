@@ -1,0 +1,22 @@
+{"slug":"example_raetsel_de","channel":"kanal1","lang":"de","format":"raetsel","level":2,"accent":"#F08C00","music":"puzzle",
+ "title":"Schläger + Ball = 1,10 € – Was kostet der Ball? 90 % liegen falsch","file_title":"Schlaeger und Ball 1 Euro 10 - Was kostet der Ball",
+ "hook":{"kicker":"90 % liegen falsch","text":"Schläger + Ball = 1,10 €\nSchläger = Ball + 1 €","size":96},
+ "lines":[
+  {"say":"Schläger und Ball kosten zusammen einen Euro zehn. Der Schläger kostet einen Euro mehr.","cap":"Schläger und Ball kosten 1,10 €. Der Schläger kostet 1 € mehr."},
+  {"say":"Was kostet der Ball? Fünf Sekunden!"},
+  {"say":"Nicht zehn Cent! Dann wäre der Schläger nur neunzig Cent teurer.","cap":"Nicht 10 Cent! Dann wäre der Schläger nur 90 Cent teurer."},
+  {"say":"Ball gleich x. Dann gilt: x plus x plus eins gleich eins Komma eins null.","cap":"Ball = x: x + x + 1 = 1,10"},
+  {"say":"Also zwei x gleich null Komma eins null.","cap":"2x = 0,10"},
+  {"say":"Der Ball kostet fünf Cent!","cap":"Der Ball kostet 5 Cent!"},
+  {"say":"Hattest du's? Schreib's in die Kommentare und folge!"}],
+ "steps":[
+  {"type":"emoji","at":"start","text":"🏏 + ⚾","size":120},
+  {"type":"countdown","at":1,"secs":5,"label":"Was kostet der Ball?"},
+  {"type":"clear","at":2},
+  {"type":"stamp","at":[2,"Nicht"],"text":"Nicht 10 Cent!","size":96},
+  {"type":"eq","at":3,"text":"x + x + 1 = 1,10"},
+  {"type":"eq","at":4,"text":"2x = 0,10","color":"blue"},
+  {"type":"big","at":5,"text":"x = 0,05 €","color":"green","box":"green"}],
+ "description":"Schläger und Ball kosten zusammen 1,10 €. Der Schläger kostet 1 € mehr als der Ball. Was kostet der Ball? 🤔\nDie meisten sagen 10 Cent – du auch? 👇",
+ "hashtags":["#mathe","#rätsel","#matherätsel","#denksport","#logik","#iqtest","#gleichungen","#schule","#nachhilfe","#lernen","#challenge"],
+ "tags":["mathe rätsel","schläger und ball","bat and ball","denksport","logikrätsel","iq test","gleichungen","mathe","rätsel mit lösung","wurzelwerk mathe"]}

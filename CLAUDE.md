@@ -107,3 +107,9 @@ Numpy SFX script pattern: `projects/neptune/audio_nep.py` (helpers whoosh, chime
 - Append to `history.json`: `{date, slug, title, format, trend, hashtags, duration}`; commit & push:
   `git add -A && git commit -m "video: <slug>" && git -c push.negotiate=true push`. Never commit mp4/wav (see .gitignore).
 - If you improved a reusable part (new model, helper, fix), save it under `projects/<slug>/` (sources only) so later runs can reuse it.
+
+---------------------------------------------------------------------------------------------------
+## YouTube-Mathe-Kanäle (Wurzelwerk.Mathe DE + RootWork Math EN) – AUTOPILOT
+Eigene Pipeline, NICHT die TikTok-Schritte oben: Playbook `YT_AUTOPILOT.md`, Generator `projects/ytshort` (README dort).
+Tägliche Läufe erzeugen Shorts/Langvideos und legen sie in Google Drive ab; GitHub Actions (`.github/workflows/yt-autopilot.yml`) lädt sie zu YouTube hoch.
+Owner nur bei Problemen benachrichtigen.
