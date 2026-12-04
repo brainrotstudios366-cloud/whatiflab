@@ -1,0 +1,22 @@
+{
+  "timezone": "Europe/Vienna",
+  "slots": [12, 17, 20],
+  "channels": {
+    "kanal1": {
+      "name": "Wurzelwerk.Mathe",
+      "drive_folder": "1QFuMZchUxEmWFyRqXpYj3QfMXnDBfn0n",
+      "token_env": "YT_REFRESH_KANAL1",
+      "language": "de",
+      "description_template": "desc_kanal1.txt",
+      "tags": ["mathe", "nachhilfe", "schule", "mathetricks", "lernen", "klassenarbeit", "wurzelwerk mathe"]
+    },
+    "kanal2": {
+      "name": "RootWork Math",
+      "drive_folder": "1X9ElZwE_V709ghQ7QBC5vaf6yTcLp8gz",
+      "token_env": "YT_REFRESH_KANAL2",
+      "language": "en",
+      "description_template": "desc_kanal2.txt",
+      "tags": ["math", "maths", "math tricks", "algebra", "homework help", "learning", "rootwork math"]
+    }
+  }
+}

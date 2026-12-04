@@ -1,0 +1,50 @@
+name: YT-Autopilot Upload
+
+on:
+  schedule:
+    # 12:00, 17:00, 20:00 Europe/Vienna (Winter = UTC+1, Sommer = UTC+2).
+    # Beide Varianten sind eingetragen; das Skript prueft die Wiener Uhrzeit.
+    - cron: "0 10,11,15,16,18,19 * * *"
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "kanal1, kanal2 oder beide"
+        default: "beide"
+      force:
+        description: "Uhrzeit-Pruefung ignorieren (fuer Testlauf: true)"
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yt-autopilot
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests
+      - name: Upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KANAL1: ${{ secrets.YT_REFRESH_KANAL1 }}
+          YT_REFRESH_KANAL2: ${{ secrets.YT_REFRESH_KANAL2 }}
+          DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
+          CHANNEL: ${{ github.event.inputs.channel || 'beide' }}
+          FORCE: ${{ github.event.inputs.force || 'false' }}
+        run: python tools/yt_autopilot/upload.py
+      - name: Fortschritt speichern
+        if: always()
+        run: |
+          git config user.name "yt-autopilot"
+          git config user.email "yt-autopilot@users.noreply.github.com"
+          git add tools/yt_autopilot/state.json
+          git diff --cached --quiet || (git commit -m "yt-autopilot: state update" && git push)

@@ -7,3 +7,5 @@ frames/
 node_modules/
 *.part.mp4
 out/
+
+tools/yt_autopilot/_tmp/
