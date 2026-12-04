@@ -36,6 +36,7 @@ Sonst: `mcp__claude-code-remote__add_repo` (owner `brainrotstudios366-cloud`, re
 cd <repo>; REPO=$(git rev-parse --show-toplevel)
 git fetch -q origin main && git checkout -q origin/main -- projects/ytshort YT_AUTOPILOT.md
 WORK=$HOME/work; mkdir -p $WORK
+python3 -c "import numpy, PIL.Image" 2>/dev/null || pip install -q numpy pillow   # manche Container haben ein kaputtes PIL
 TZ=Europe/Vienna date '+%F %A %H:%M'
 ```
 **OUT-Ordner** (für die Drive-Uploads muss die Datei unter dem Arbeitsverzeichnis ODER im Scratchpad liegen): `OUT=<Scratchpad-Verzeichnis aus dem
