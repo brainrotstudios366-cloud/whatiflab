@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Create a short work dir from a spec.json.
-usage: python3 new_short.py spec.json /home/user/work/<slug>
+usage: python3 new_short.py spec.json $HOME/work/<slug>
 Writes: engine copy, spec.js, vo/lines.json (TTS text), build.sh, and prints the TTS jobs."""
 import json, os, shutil, sys
 

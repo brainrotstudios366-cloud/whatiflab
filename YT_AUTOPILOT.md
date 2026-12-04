@@ -29,17 +29,23 @@ aus der gleichnamigen `.txt` (Zeilen `TITLE:` und `TAGS:`), das Thumbnail aus de
 
 ## Ablauf
 ### 0. Setup
+Repo finden: Ist das aktuelle Arbeitsverzeichnis (oder `/home/user/whatiflab`, `$HOME/whatiflab`) ein Klon von `brainrotstudios366-cloud/whatiflab`, nimm es.
+Sonst: `mcp__claude-code-remote__add_repo` (owner `brainrotstudios366-cloud`, repo `whatiflab`, access `read`) →
+`git clone --depth 1 https://github.com/brainrotstudios366-cloud/whatiflab $HOME/whatiflab` → `register_repo_root`.
 ```
-REPO=$(git rev-parse --show-toplevel); cd $REPO
+cd <repo>; REPO=$(git rev-parse --show-toplevel)
 git fetch -q origin main && git checkout -q origin/main -- projects/ytshort YT_AUTOPILOT.md
-mkdir -p /home/user/work $REPO/out/kanal1 $REPO/out/kanal2
+WORK=$HOME/work; mkdir -p $WORK
 TZ=Europe/Vienna date '+%F %A %H:%M'
 ```
+**OUT-Ordner** (für die Drive-Uploads muss die Datei unter dem Arbeitsverzeichnis ODER im Scratchpad liegen): `OUT=<Scratchpad-Verzeichnis aus dem
+System-Prompt>/out`, falls keins genannt ist `OUT=<primäres Arbeitsverzeichnis>/out` (bei Bedarf in `.git/info/exclude` eintragen); Unterordner `kanal1`, `kanal2`.
 Werkzeuge: node + playwright, ffmpeg, python3 (numpy, PIL) sind installiert. Doku der Spec: `projects/ytshort/README.md`, Beispiele `projects/ytshort/examples/`.
+Zeitbudget: Shorts-Lauf ≈ 40–60 min, Lang-Lauf ≈ 30–45 min.
 
 ### 1. Themenliste lesen
 Google Drive `search_files` mit `parentId = '13JH_35N-_bhym9UHJGsfad7rEtAZ42PN' and title = 'themen_liste.txt' and trashed = false` → `read_file_content`.
-Format der Zeilen: `Datum | Kanal | Format | Stufe | Titel`. Merke dir die letzten Formate pro Kanal (nicht 2× dasselbe Format hintereinander).
+Format der Zeilen: `Datum | Kanal | Format | Stufe | Titel`. Gibt es die Datei nicht, mit leerem Inhalt starten (in Schritt 7 neu anlegen). Merke dir die letzten Formate pro Kanal (nicht 2× dasselbe Format hintereinander).
 
 ### 2. Recherche (IMMER)
 - WebSearch nach **aktuellen viralen Mathe-Aufgaben** (z. B. „viral math problem this week“, „math question stumps internet“, „Mathe Aufgabe viral“,
@@ -71,22 +77,23 @@ Rätsel-Challenge, Klassiker mit 3 Übungen, „Lehrer vs. Schüler“-Vergleich
 
 ### 5. Bauen + Selbstkontrolle (Pflicht)
 ```
-P=$REPO/projects/ytshort; W=/home/user/work/<slug>
+P=$REPO/projects/ytshort; W=$WORK/<slug>
 python3 $P/new_short.py spec.json $W && cd $W && python3 fake_vo.py . && ./make.sh preview
 ```
 → `sheet.jpg` mit Read ansehen: nichts abgeschnitten/überlappend, Text lesbar, Mathe korrekt, keine `ERR`/`WORD?`/`OVERFLOW`/`STEP?`.
 Spec im Work-Dir anpassen und `python3 $P/new_short.py spec.json $W` erneut ausführen, bis es passt.
 Dann TTS: `date +%s%3N` merken → **Speko `audio_synthesize` eine Zeile pro Aufruf, nacheinander (nicht parallel)**, Body exakt wie von `new_short.py` ausgegeben
 (`voice:"Puck"`, `constraints.allowedProviders.tts:["google-tts"]`, `instructions` = Ton) → `python3 collect_tts.py . <marker>` → `./make.sh preview` erneut ansehen
-(Timing: Elemente erscheinen passend zum gesprochenen Wort) → `./make.sh render` (Shorts im Vordergrund ok; lange Videos:
-`nohup setsid ./make.sh render > render.log 2>&1 < /dev/null &` und mit `sleep 540; tail -3 render.log` abwarten, `KEEPSEG=1 ./make.sh render` setzt fort).
+(Timing: Elemente erscheinen passend zum gesprochenen Wort) → `./make.sh render` (Shorts ≈ 5 min: im Vordergrund mit timeout 600000;
+lange Videos ≈ 8–15 min: Bash mit `run_in_background: true` und `./make.sh render > render.log 2>&1` – du wirst beim Ende geweckt; gibt es den Parameter nicht:
+`nohup setsid ./make.sh render > render.log 2>&1 < /dev/null &` und abwarten. `KEEPSEG=1 ./make.sh render` setzt einen abgebrochenen Render fort).
 Danach 8–12 Frames aus `short.mp4` als Sheet prüfen (ffmpeg -ss … -frames:v 1) und `volumedetect` (mean ≈ −16…−19 dB, max ≤ −1 dB).
-`python3 finalize.py . $REPO/out/kanal1` (bzw. kanal2) → gibt Pfade + sha256 aus.
+`python3 finalize.py . $OUT/kanal1` (bzw. kanal2) → gibt Pfade + sha256 aus.
 Speko-Fehler: 1× wiederholen; geht es weiter nicht → dieses Video auslassen und als Problem melden.
 
 ### 6. In Drive ablegen
 Google Drive `create_file` mit `parentId` = Kanal-Ordner, `title` = Dateiname, `contentMimeType`, `disableConversionToGoogleType: true`,
-`base64Content: "sha256:<hex>:<absoluter Pfad>"` (Datei muss unter dem Arbeitsverzeichnis liegen – `$REPO/out/...` passt).
+`base64Content: "sha256:<hex>:<absoluter Pfad>"` (Datei muss unter dem Arbeitsverzeichnis oder im Scratchpad liegen – `$OUT/...`; lehnt das Tool den Pfad ab, Datei ins primäre Arbeitsverzeichnis kopieren und erneut).
 **Reihenfolge: zuerst `.txt` (text/plain) und bei langen Videos `.jpg` (image/jpeg), ZULETZT die `.mp4` (video/mp4).** Antwort prüfen (id, fileSize).
 
 ### 7. Themenliste aktualisieren

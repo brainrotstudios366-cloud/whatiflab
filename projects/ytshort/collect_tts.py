@@ -7,7 +7,9 @@ import glob, json, os, re, shutil, sys, wave
 wd, marker = sys.argv[1], int(sys.argv[2])
 lines = json.load(open(os.path.join(wd, "vo", "lines.json"), encoding="utf-8"))
 res = []
-for p in glob.glob("/root/.claude/projects/*/*/tool-results/mcp-Speko-audio_synthesize-*.txt"):
+roots = {os.path.expanduser("~/.claude"), "/root/.claude", os.environ.get("CLAUDE_CONFIG_DIR", "/root/.claude")}
+files = {p for r in roots for p in glob.glob(os.path.join(r, "projects", "**", "mcp-Speko-audio_synthesize-*.txt"), recursive=True)}
+for p in sorted(files):
     m = re.search(r"audio_synthesize-(\d+)-", p)
     if m and int(m.group(1)) > marker:
         txt = open(p, encoding="utf-8", errors="ignore").read()
