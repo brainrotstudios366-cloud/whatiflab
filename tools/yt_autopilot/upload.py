@@ -207,17 +207,34 @@ def process_channel(key, ch, drive_tok, st, tmp):
     return vid
 
 
+def uploads_on(st, day, tz):
+    """Number of uploads per channel (and total) on a local day, from state.json."""
+    per = {}
+    for key, items in st.get("uploaded", {}).items():
+        for it in items.values():
+            try:
+                t = datetime.datetime.fromisoformat(it["at"].replace("Z", "+00:00")).astimezone(tz)
+            except Exception:
+                continue
+            if t.date() == day:
+                per[key] = per.get(key, 0) + 1
+    return per
+
+
 def main():
+    """GitHub delays/drops scheduled runs by hours, so we do NOT require an exact hour.
+    Rule: between first slot and 23:59 local time, a channel gets one upload per run as long as
+    its uploads today < number of slots already reached today (catch-up), max MAX_PER_DAY in total (API quota)."""
     force = os.environ.get("FORCE", "").lower() in ("1", "true", "yes", "ja")
     only = os.environ.get("CHANNEL", "beide").strip().lower()
-    now = datetime.datetime.now(ZoneInfo(CFG["timezone"]))
-    if not force and now.hour not in CFG["slots"]:
-        log(f"Lokale Zeit {now:%H:%M} ist kein Upload-Zeitpunkt {CFG['slots']} - nichts zu tun.")
-        return 0
+    tz = ZoneInfo(CFG["timezone"])
+    now = datetime.datetime.now(tz)
+    reached = sum(1 for h in CFG["slots"] if now.hour >= h)
     st = load_state()
-    slot_key = f"{now:%Y-%m-%d}-{now.hour:02d}"
-    if not force and st.get("last_slot") == slot_key:
-        log("Dieser Zeitpunkt wurde schon bearbeitet.")
+    today = uploads_on(st, now.date(), tz)
+    max_day = int(CFG.get("max_per_day", 5))
+    if not force and reached == 0:
+        log(f"Lokale Zeit {now:%H:%M}: vor dem ersten Upload-Zeitpunkt {CFG['slots']} - nichts zu tun.")
         return 0
     drive_tok = access_token("DRIVE_REFRESH" if os.environ.get("DRIVE_REFRESH", "").strip() else "YT_REFRESH_KANAL1")
     tmp = os.path.join(HERE, "_tmp")
@@ -226,13 +243,19 @@ def main():
     for key, ch in CFG["channels"].items():
         if only not in ("beide", "both", "", key):
             continue
+        n = today.get(key, 0)
+        if not force and n >= reached:
+            log(f"[{ch['name']}] heute schon {n} Upload(s), fällig {reached} - nichts zu tun.")
+            continue
+        if not force and sum(today.values()) >= max_day:
+            log(f"Tageslimit {max_day} Uploads erreicht (API-Kontingent) - Rest morgen.")
+            break
         try:
-            process_channel(key, ch, drive_tok, st, tmp)
+            if process_channel(key, ch, drive_tok, st, tmp):
+                today[key] = n + 1
         except Exception as e:
             log(f"FEHLER [{ch['name']}]: {e}")
             errors.append(f"{ch['name']}: {e}")
-    if not force:
-        st["last_slot"] = slot_key
     save_state(st)
     if errors:
         log("\n".join(errors))

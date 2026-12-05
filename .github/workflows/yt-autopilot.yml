@@ -2,9 +2,9 @@ name: YT-Autopilot Upload
 
 on:
   schedule:
-    # 12:00, 17:00, 20:00 Europe/Vienna (Winter = UTC+1, Sommer = UTC+2).
-    # Beide Varianten sind eingetragen; das Skript prueft die Wiener Uhrzeit.
-    - cron: "0 10,11,15,16,18,19 * * *"
+    # Stuendlich 10-22 UTC (GitHub verspaetet/verwirft geplante Laeufe oft um Stunden).
+    # Das Skript holt verpasste Zeitpunkte (12/17/20 Uhr Wien) nach: pro Lauf max. 1 Video je Kanal.
+    - cron: "23 10-22 * * *"
   workflow_dispatch:
     inputs:
       channel:
