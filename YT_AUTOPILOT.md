@@ -24,8 +24,9 @@ aus der gleichnamigen `.txt` (Zeilen `TITLE:` und `TAGS:`), das Thumbnail aus de
 
 ## Plan pro Lauf
 - **Lauf „SHORTS“ (täglich):** 2 Shorts Kanal 1 (DE) + 2 Shorts Kanal 2 (EN).
-- **Lauf „LANG“ (Mo–Sa):** 1 langes Video – Mo/Mi/Fr Kanal 1 (DE), Di/Do/Sa Kanal 2 (EN). Sonntag kein langes Video.
-  (So bleibt das YouTube-API-Kontingent sicher unter 10 000 Einheiten/Tag. Keine `.srt` hochladen – Untertitel sind eingebrannt.)
+- **Lauf „LANG“ (täglich, Wunsch des Besitzers 06.12.2026):** 2 lange Videos – eins für Kanal 1 (DE) und eins für Kanal 2 (EN), verschiedene Themen.
+  Ergibt pro Kanal und Tag 2 Shorts + 1 langes Video = 6 Uploads/Tag. Das ist das Maximum des YouTube-API-Kontingents (10 000 Einheiten,
+  1 Upload ≈ 1 600) – der Uploader begrenzt auf 6/Tag. Keine `.srt` hochladen (Untertitel sind eingebrannt).
 
 ## Ablauf
 ### 0. Setup
