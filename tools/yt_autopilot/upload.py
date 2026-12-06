@@ -201,6 +201,8 @@ def process_channel(key, ch, drive_tok, st, tmp):
         if m.group(1).strip():
             title = m.group(1).strip().replace("<", "").replace(">", "")[:100]
         desc = desc.replace(m.group(0), "").strip()
+    # no visible AI note in the description (owner's wish) - the official containsSyntheticMedia flag stays set
+    desc = re.sub(r"(?im)^.*(KI-Unterst|mit KI|AI assistance|made with AI|AI-generated|KI-generiert).*\n?", "", desc).strip()
     tags = fit_tags(tags)
     meta = {"snippet": {"title": title, "description": desc[:4900], "tags": tags[:30], "categoryId": "27",
                         "defaultLanguage": ch["language"], "defaultAudioLanguage": ch["language"]},
