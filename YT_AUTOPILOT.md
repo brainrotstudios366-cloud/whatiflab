@@ -96,6 +96,9 @@ Speko-Fehler: 1× wiederholen; geht es weiter nicht → dieses Video auslassen u
 Google Drive `create_file` mit `parentId` = Kanal-Ordner, `title` = Dateiname, `contentMimeType`, `disableConversionToGoogleType: true`,
 `base64Content: "sha256:<hex>:<absoluter Pfad>"` (Datei muss unter dem Arbeitsverzeichnis oder im Scratchpad liegen – `$OUT/...`; lehnt das Tool den Pfad ab, Datei ins primäre Arbeitsverzeichnis kopieren und erneut).
 **Reihenfolge: zuerst `.txt` (text/plain) und bei langen Videos `.jpg` (image/jpeg), ZULETZT die `.mp4` (video/mp4).** Antwort prüfen (id, fileSize).
+**Große Videos (> 6,5 MB, also alle langen):** Der Drive-Connector nimmt nur ~7 MB pro Datei. `finalize.py` zerlegt sie daher automatisch in `mp4_parts`
+(`<Name>.mp4.part01of06` …). Lade ALLE Teile einzeln hoch (`contentMimeType: application/octet-stream`, Reihenfolge part01, part02, …) –
+NICHT stärker komprimieren. Der Uploader auf GitHub setzt die Teile wieder zusammen, sobald alle da sind.
 
 ### 7. Themenliste aktualisieren
 `create_file` (`title: themen_liste.txt`, `parentId` YT-Autopilot-Ordner, `textContent` = alter Inhalt + neue Zeilen, `contentMimeType: text/plain`,

@@ -23,6 +23,7 @@ TOKEN_URL = "https://oauth2.googleapis.com/token"
 DRIVE = "https://www.googleapis.com/drive/v3/files"
 YT_UPLOAD = "https://www.googleapis.com/upload/youtube/v3"
 VIDEO_EXT = (".mp4", ".mov", ".m4v", ".webm")
+PART_RE = re.compile(r"^(.*\.mp4)\.part(\d+)of(\d+)$", re.I)
 
 
 def log(*a):
@@ -156,17 +157,35 @@ def process_channel(key, ch, drive_tok, st, tmp):
     for f in files:
         base, ext = os.path.splitext(f["name"])
         by_base.setdefault(base, {})[ext.lower()] = f
-    videos = [f for f in files if f["name"].lower().endswith(VIDEO_EXT) and f["id"] not in done]
-    if not videos:
+    # normal videos + videos split into parts "<name>.mp4.partNNofMM" (Drive connector limit ~7 MB per file)
+    cands = [(f.get("createdTime", ""), f["name"], [f]) for f in files
+             if f["name"].lower().endswith(VIDEO_EXT) and f["id"] not in done]
+    groups = {}
+    for f in files:
+        m = PART_RE.match(f["name"])
+        if m:
+            groups.setdefault(m.group(1), {"total": int(m.group(3)), "parts": {}})["parts"][int(m.group(2))] = f
+    for name, g in groups.items():
+        parts = [g["parts"].get(i) for i in range(1, g["total"] + 1)]
+        if all(parts) and parts[0]["id"] not in done:
+            cands.append((max(x.get("createdTime", "") for x in parts), name, parts))
+        elif not all(parts):
+            log(f"[{ch['name']}] {name}: erst {len(g['parts'])}/{g['total']} Teile da - warte")
+    if not cands:
         log(f"[{ch['name']}] kein neues Video im Ordner")
         return None
-    v = videos[0]
-    base = os.path.splitext(v["name"])[0]
+    cands.sort(key=lambda c: c[0])
+    _, vname, vparts = cands[0]
+    v = {"id": vparts[0]["id"], "name": vname, "size": sum(int(x.get("size", 0)) for x in vparts)}
+    base = os.path.splitext(vname)[0]
     side = by_base.get(base, {})
     title = clean_title(v["name"])
     log(f"[{ch['name']}] lade hoch: {title} ({int(v.get('size', 0)) / 1e6:.1f} MB)")
     yt_tok = access_token(ch["token_env"])
-    vpath = download(drive_tok, v["id"], os.path.join(tmp, "video.mp4"))
+    vpath = os.path.join(tmp, "video.mp4")
+    with open(vpath, "wb") as out:
+        for i, part in enumerate(vparts):
+            out.write(open(download(drive_tok, part["id"], os.path.join(tmp, f"part{i}")), "rb").read())
     if ".txt" in side:
         desc = open(download(drive_tok, side[".txt"]["id"], os.path.join(tmp, "desc.txt")), encoding="utf-8-sig").read()
     else:
@@ -191,7 +210,7 @@ def process_channel(key, ch, drive_tok, st, tmp):
     vid = res["id"]
     priv = res.get("status", {}).get("privacyStatus")
     log(f"  -> https://youtu.be/{vid}  Sichtbarkeit: {priv}  uploadStatus: {res.get('status', {}).get('uploadStatus')}")
-    done[v["id"]] = {"video": vid, "title": title, "at": datetime.datetime.utcnow().isoformat() + "Z"}
+    done[v["id"]] = {"video": vid, "title": title, "at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")}
     save_state(st)
     for ext in (".jpg", ".jpeg", ".png"):
         if ext in side:
@@ -199,7 +218,7 @@ def process_channel(key, ch, drive_tok, st, tmp):
             break
     if ".srt" in side:
         add_captions(yt_tok, vid, download(drive_tok, side[".srt"]["id"], os.path.join(tmp, "subs.srt")), ch["language"])
-    for f in [v] + [side[e] for e in side if e not in VIDEO_EXT]:
+    for f in vparts + [side[e] for e in side if e not in VIDEO_EXT]:
         if not trash(drive_tok, f["id"]):
             log("  (Hinweis: konnte", f["name"], "nicht in den Papierkorb legen)")
     if priv != "public":

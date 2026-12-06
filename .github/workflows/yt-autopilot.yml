@@ -2,9 +2,9 @@ name: YT-Autopilot Upload
 
 on:
   schedule:
-    # Stuendlich 10-22 UTC (GitHub verspaetet/verwirft geplante Laeufe oft um Stunden).
+    # Alle 10 Min 8-21 UTC (GitHub verspaetet/verwirft geplante Laeufe oft um Stunden).
     # Das Skript holt verpasste Zeitpunkte (12/17/20 Uhr Wien) nach: pro Lauf max. 1 Video je Kanal.
-    - cron: "23 10-22 * * *"
+    - cron: "*/10 8-21 * * *"
   workflow_dispatch:
     inputs:
       channel:
