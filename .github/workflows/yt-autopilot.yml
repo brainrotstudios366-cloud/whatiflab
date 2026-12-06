@@ -1,21 +1,23 @@
 name: YT-Autopilot Upload
 
+# GitHub startet geplante Laeufe sehr unzuverlaessig (Stunden zu spaet oder gar nicht).
+# Darum laeuft jeder Lauf als Schleife: alle 10 Minuten pruefen + hochladen (Zeitpunkte 10/12/17/20 Uhr Wien,
+# verpasste werden nachgeholt), nach ~5,5 h startet er sich selbst neu. Die Zeitplaene unten sind nur Reserve.
 on:
   schedule:
-    # Alle 10 Min 8-21 UTC (GitHub verspaetet/verwirft geplante Laeufe oft um Stunden).
-    # Das Skript holt verpasste Zeitpunkte (12/17/20 Uhr Wien) nach: pro Lauf max. 1 Video je Kanal.
-    - cron: "*/10 8-21 * * *"
+    - cron: "*/30 6-21 * * *"
   workflow_dispatch:
     inputs:
       channel:
         description: "kanal1, kanal2 oder beide"
         default: "beide"
       force:
-        description: "Uhrzeit-Pruefung ignorieren (fuer Testlauf: true)"
-        default: "true"
+        description: "Uhrzeit-Pruefung ignorieren (sofort 1 Video je Kanal): true/false"
+        default: "false"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: yt-autopilot
@@ -24,14 +26,14 @@ concurrency:
 jobs:
   upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install --quiet requests
-      - name: Upload
+      - name: Upload-Schleife
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -39,12 +41,24 @@ jobs:
           YT_REFRESH_KANAL2: ${{ secrets.YT_REFRESH_KANAL2 }}
           DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
           CHANNEL: ${{ github.event.inputs.channel || 'beide' }}
-          FORCE: ${{ github.event.inputs.force || 'false' }}
-        run: python tools/yt_autopilot/upload.py
-      - name: Fortschritt speichern
-        if: always()
+          FORCE_FIRST: ${{ github.event.inputs.force || 'false' }}
         run: |
           git config user.name "yt-autopilot"
           git config user.email "yt-autopilot@users.noreply.github.com"
-          git add tools/yt_autopilot/state.json
-          git diff --cached --quiet || (git commit -m "yt-autopilot: state update" && git push)
+          end=$(( $(date +%s) + 330*60 ))
+          first=1
+          while [ $(date +%s) -lt $end ]; do
+            if [ $first = 1 ]; then FORCE=$FORCE_FIRST; else FORCE=false; fi; first=0
+            FORCE=$FORCE python tools/yt_autopilot/upload.py || echo "Upload-Fehler (siehe oben)"
+            git add tools/yt_autopilot/state.json
+            if ! git diff --cached --quiet; then
+              git commit -q -m "yt-autopilot: state update"
+              for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
+            fi
+            sleep 600
+          done
+      - name: Naechste Schleife starten
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run yt-autopilot.yml --ref main -f channel=beide -f force=false
