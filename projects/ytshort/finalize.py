@@ -102,4 +102,14 @@ if LONG:
     else:
         print("WARNING: no thumbnail.jpg (run node thumb.js)")
     open(srtp, "w", encoding="utf-8").write(srt); res.update(srt=srtp, srt_sha256=sha(srtp))
+# The Drive connector accepts only ~7 MB per file -> bigger videos are uploaded as parts "<name>.mp4.partNNofMM"
+# (the GitHub uploader joins them again). Upload ALL parts in order, part 1 first; then delete nothing locally.
+PART = 6_500_000
+if size > PART:
+    data = open(mp4, "rb").read(); n = (len(data) + PART - 1) // PART; parts = []
+    for i in range(n):
+        pp = f"{mp4}.part{i + 1:02d}of{n:02d}"; open(pp, "wb").write(data[i * PART:(i + 1) * PART])
+        parts.append({"path": pp, "name": os.path.basename(pp), "sha256": sha(pp)})
+    os.remove(mp4); res.pop("mp4"); res.pop("mp4_sha256"); res["mp4_parts"] = parts
+    res["NOTE"] = "Drive: zuerst .txt/.jpg, dann ALLE mp4_parts der Reihe nach hochladen (contentMimeType application/octet-stream)"
 print(json.dumps(res, ensure_ascii=False, indent=1))
