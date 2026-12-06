@@ -76,11 +76,15 @@ hs = []
 for h in spec.get("hashtags", []) + ([] if LONG else ["#shorts"]):
     h = "#" + re.sub(r"[^\w]", "", h.lstrip("#"), flags=re.U)
     if len(h) > 1 and h.lower() not in [x.lower() for x in hs]: hs.append(h)
-hs = hs[:15]
-foot = {"de": "👍 Like + 🔔 Abo für jeden Tag neue Mathe-Tricks.\nDieses Video wurde mit KI-Unterstützung erstellt (Stimme und Animation).",
-        "en": "👍 Like + 🔔 Subscribe for new math tricks every day.\nThis video was made with AI assistance (voice and animation)."}[lang]
-foot_long = {"de": "👍 Like + 🔔 Abo – jede Woche neue Mathe-Themen und hilfreiche Tipps.\nDieses Video wurde mit KI-Unterstützung erstellt (Stimme und Animation).",
-             "en": "👍 Like + 🔔 Subscribe – new math topics and helpful tips every week.\nThis video was made with AI assistance (voice and animation)."}[lang]
+# YouTube: >15 hashtags => ALL ignored; the first 3 appear above the title -> keep the spec order (most specific first), max 12
+if not LONG and "#shorts" in [x.lower() for x in hs]:
+    hs = [x for x in hs if x.lower() != "#shorts"]; hs.insert(min(2, len(hs)), "#shorts")
+hs = hs[:12]
+# (KI-Kennzeichnung erfolgt NUR ueber das offizielle YouTube-Flag containsSyntheticMedia im Uploader – nicht im Text, Wunsch des Besitzers)
+foot = {"de": "👍 Like + 🔔 Abo für jeden Tag neue Mathe-Tricks.",
+        "en": "👍 Like + 🔔 Subscribe for new math tricks every day."}[lang]
+foot_long = {"de": "👍 Like + 🔔 Abo – jeden Tag neue Mathe-Themen und hilfreiche Tipps.",
+             "en": "👍 Like + 🔔 Subscribe – new math topics and helpful tips every day."}[lang]
 desc = spec.get("description", "").strip() + ("\n\n" + chapters if chapters else "") + "\n\n" + (foot_long if LONG else foot) + "\n\n" + " ".join(hs) + "\n\nTITLE: " + yt_title + "\nTAGS: " + ", ".join(tags) + "\n"
 os.makedirs(out, exist_ok=True)
 mp4 = os.path.abspath(os.path.join(out, fname + ".mp4")); txt = os.path.abspath(os.path.join(out, fname + ".txt"))

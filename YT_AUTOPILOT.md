@@ -13,7 +13,8 @@ aus der gleichnamigen `.txt` (Zeilen `TITLE:` und `TAGS:`), das Thumbnail aus de
 ## Regeln (vom Owner, nicht verhandelbar)
 - Kein Rückfragen während des Laufs. **Den Owner nur bei Problemen benachrichtigen.**
 - Nur legale Inhalte: keine fremde Musik (nur die eigene Synth-Musik aus `audio.py`), keine fremden Clips, keine echten Personen, keine Marken/Figuren.
-- KI-Inhalte immer kennzeichnen (macht `finalize.py` in der Beschreibung + Uploader-Flag).
+- KI-Kennzeichnung NUR über das offizielle YouTube-Flag (`containsSyntheticMedia`, setzt der Uploader). KEIN „KI“/„AI“-Hinweis in Titel,
+  Beschreibung, Hashtags oder im Video (Wunsch des Besitzers 06.12.2026, soll nicht auffallen).
 - Mathe muss 100 % stimmen: jede Zahl/Lösung mit `python3` nachrechnen, bevor gerendert wird.
 - Kein Thema wiederholen (themen_liste.txt prüfen – gleiche Aufgabe/gleiches Konzept-Beispiel = Wiederholung).
 - Anti-Massenproduktion: jedes Video sieht anders aus als das vorige (anderes Format, andere Akzentfarbe, andere Musik, anderer Aufbau);
@@ -67,7 +68,12 @@ Shorts-Regeln:
 - 5–9 Zeilen, kurze Sätze; Zahlen im `say` als Wörter, im `cap` als Ziffern. Letzte Zeile = Kommentar-Frage + „Folge für mehr …“/„Follow for more …“.
 - Schritte so wählen, dass alle 2–3 s etwas Neues erscheint; Countdown bei Quiz/Rätsel/Mythos; Kommentar-Aufforderung (sticky) am Ende.
 - `title`: Hook-Titel (≤ 80 Zeichen, Fehler/Provokation/Frage). `file_title`: einfache Variante ohne Sonderzeichen.
-- `description`: 2–3 Zeilen inkl. Frage an die Zuschauer. `hashtags`: 10–14 passende (breit + nischig, Sprache des Kanals).
+- `description`: 2–3 Zeilen inkl. Frage an die Zuschauer; das Hauptsuchwort (z. B. „Bruchrechnen“, „Prozentrechnung“, „quadratic equation“) im 1. Satz.
+- `hashtags` (8–12, Sprache des Kanals, IMMER genau zum Thema – keine fremden Trend-/Spam-Tags wie #fyp #viral #iqtest #challenge):
+  **Reihenfolge zählt – die ersten 3 erscheinen über dem Titel:** 1) das konkrete Thema (#bruchrechnen / #quadraticequation),
+  2) Format/Nutzen (#kopfrechnen / #mathetricks / #mathquiz), 3) Kanal-Kern (#mathe / #math); danach 2–3 Unterthemen/Varianten
+  (#brüche #kehrwert), 2 Zielgruppe (#klasse7 #matheabi / #highschoolmath #satmath), 1–2 breite (#mathematik #lernen bzw. #maths #mathhelp).
+  `#shorts` setzt finalize.py selbst an Position 3. Mehr als 15 → YouTube ignoriert alle (finalize kürzt auf 12).
   `tags`: 12–20 Suchbegriffe (Thema, Varianten, Schulstufe, Kanalname). Beides muss zum konkreten Thema passen.
 - Ton (`tone`) gelegentlich variieren (z. B. „verschwörerisch-spannend“, „Quizshow-Moderator“, „ruhig-erklärend mit Aha-Moment“) – Stimme bleibt Puck.
 
