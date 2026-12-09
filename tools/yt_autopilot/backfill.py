@@ -42,6 +42,7 @@ for key, ch in CFG["channels"].items():
             sorted_.append(vid); n += 1
             log(f"[{ch['name']}] {title[:60]} -> {name}")
         except Exception as e:
-            log("FEHLER", str(e)[:200]); break
+            log("FEHLER", title[:50], str(e)[:160])
+            if "quota" in str(e).lower(): break
     json.dump(st, open(BF, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     log(f"[{ch['name']}] {n} einsortiert, noch offen: {sum(1 for v, _ in vids if v not in sorted_)}")
