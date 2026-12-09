@@ -1,5 +1,5 @@
 {
- "at": "2026-12-09T14:18:25.299908+00:00",
+ "at": "2026-12-09T14:28:48.961885+00:00",
  "channels": {
   "kanal1": {
    "name": "Wurzelwerk.Mathe",
@@ -125,7 +125,7 @@
      "duration": "PT51S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 104,
+     "viewCount": 105,
      "likeCount": 2,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -740,7 +740,7 @@
     "viewCount": "20031",
     "subscriberCount": "13",
     "hiddenSubscriberCount": false,
-    "videoCount": "23"
+    "videoCount": "24"
    },
    "videos_status": 200,
    "videos": [
@@ -790,7 +790,7 @@
      "duration": "PT22S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 1319,
+     "viewCount": 1320,
      "likeCount": 8,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -868,7 +868,7 @@
      "duration": "PT36S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 850,
+     "viewCount": 851,
      "likeCount": 9,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -907,7 +907,7 @@
      "duration": "PT42S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 242,
+     "viewCount": 247,
      "likeCount": 0,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -933,7 +933,7 @@
      "duration": "PT16S",
      "privacy": "public",
      "auto": false,
-     "viewCount": 1589,
+     "viewCount": 1590,
      "likeCount": 5,
      "dislikeCount": 0,
      "favoriteCount": 0,

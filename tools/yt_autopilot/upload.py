@@ -154,8 +154,13 @@ YT = "https://www.googleapis.com/youtube/v3"
 
 
 def yt_call(tok, method, path, params=None, body=None):
-    r = requests.request(method, f"{YT}/{path}", params=params, json=body,
-                         headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+    # 409 "operation aborted / SERVICE_UNAVAILABLE" happens e.g. right after creating a playlist -> retry with backoff
+    for wait in (4, 10, 25, 0):
+        r = requests.request(method, f"{YT}/{path}", params=params, json=body,
+                             headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+        if r.ok or r.status_code not in (409, 500, 502, 503, 504) or not wait:
+            break
+        time.sleep(wait)
     if not r.ok:
         raise RuntimeError(f"{path} {r.status_code} {r.text[:300]}")
     return r.json()
