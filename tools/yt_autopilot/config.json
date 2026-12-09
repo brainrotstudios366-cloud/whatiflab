@@ -91,7 +91,7 @@
         ],
         [
           "Percentages",
-          "%|percent"
+          "\\d ?% of|percent"
         ],
         [
           "Fractions",
