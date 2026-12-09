@@ -1,14 +1,59 @@
 {
  "sorted": {
-  "kanal1": [],
-  "kanal2": []
+  "kanal1": [
+   "3Mbkrc9L-ek",
+   "-TX_iWbzdVg",
+   "9VzvwB7oZ-w",
+   "kHNvxU5P50w",
+   "NH2W_rdYbY4",
+   "0l-EkaEAHoQ",
+   "JsEDUpZEpMM",
+   "sqNBpBLmHKY",
+   "u3uUIWB-gik",
+   "J5_BvdKtgic",
+   "PsqwXItCohk",
+   "CyemaSw62Wk",
+   "PmBrV2v_pwQ",
+   "VB7o5bqPoLs",
+   "8f3eEKScTgM",
+   "J72RQYSMTJA"
+  ],
+  "kanal2": [
+   "suh_Tpa5qu0",
+   "4mtFnIoyzVs",
+   "ks5GUt-RrIo",
+   "qXdqtf73Tzc",
+   "bzNuSW3Rslo",
+   "DGEf4uwO-Tc",
+   "6wLn9aEDTQA",
+   "T4PVEyhLjNk",
+   "6KmK19Hc-2w",
+   "Eh8iZOo5560",
+   "m80ET_Oz0Y8",
+   "FFEVK9aK0NY",
+   "Od7qyK6nF-8",
+   "jdDLSkkGjMQ",
+   "CuiubZswntE"
+  ]
  },
  "playlists": {
   "kanal1": {
-   "Gleichungen & Funktionen": "PLOf2G1azNONE"
+   "Gleichungen & Funktionen": "PLOf2G1azNONE",
+   "Mathe-Rätsel & Logik": "PLSvZBAz0BXyg",
+   "Kopfrechen-Tricks": "PLFZluw8P1Ffs",
+   "Potenzen & Wurzeln": "PLf6480FUXmaA",
+   "Prozentrechnung": "PLa2slYMm6SMw"
   },
   "kanal2": {
-   "Exponents & Roots": "PLUWLbQsfnnko"
+   "Exponents & Roots": "PLUWLbQsfnnko",
+   "Probability": "PLWC4CLmpW7qY",
+   "Money Math": "PLUgvlkREs3Zo",
+   "Fractions": "PLR2PQ3Rpl6Oc",
+   "Algebra & Equations": "PLLdHJ4Mx5T7A",
+   "Math Riddles & Logic": "PLdxvBAl-ycH0",
+   "Percentages": "PLEaHaY_FXdNs",
+   "Mental Math Tricks": "PLRsvBCci-ae0",
+   "Order of Operations (PEMDAS)": "PLL6H50D5zoao"
   }
  }
 }
