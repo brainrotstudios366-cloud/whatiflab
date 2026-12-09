@@ -5,9 +5,13 @@ Owner spricht Deutsch. Kanäle:
 - **Kanal 2 „RootWork Math“** – Englisch – Drive-Ordner `1X9ElZwE_V709ghQ7QBC5vaf6yTcLp8gz`
 - Ordner „YT-Autopilot“ `13JH_35N-_bhym9UHJGsfad7rEtAZ42PN` enthält `themen_liste.txt` (ID ändert sich täglich → per Titel suchen).
 
-Das Hochladen zu YouTube macht NICHT dieser Lauf, sondern GitHub Actions (`.github/workflows/yt-autopilot.yml` auf `main`, Slots 12/17/20 Uhr Wien):
+Das Hochladen zu YouTube macht NICHT dieser Lauf, sondern GitHub Actions (`.github/workflows/yt-autopilot.yml` auf `main`, Dauerschleife, Slots 10/12/17/20 Uhr Wien, max. 5/Tag):
 es nimmt pro Kanal das älteste Video aus dem Drive-Ordner, lädt es öffentlich hoch (KI-Label `containsSyntheticMedia`), setzt Beschreibung/Tags/Titel
-aus der gleichnamigen `.txt` (Zeilen `TITLE:` und `TAGS:`), das Thumbnail aus der gleichnamigen `.jpg`, und legt die Dateien danach in den Papierkorb.
+aus der gleichnamigen `.txt` (Zeilen `TITLE:`, `TAGS:`, `KIND:`, `FORMAT:`, `PLAYLIST:`, `COMMENT:`, `SERIES:` – schreibt alles `finalize.py`), das Thumbnail aus der gleichnamigen `.jpg`,
+sortiert das Video in die Themen-Playlist (legt sie bei Bedarf an), postet den ersten Kommentar (Frage an die Zuschauer), setzt in Shorts den Link
+„▶ Ganzes Video dazu“ zum neuesten langen Video derselben Playlist (sonst Playlist-Link) und ergänzt nach einem langen Video diesen Link in den letzten 3 Shorts
+derselben Playlist. Danach legt es die Drive-Dateien in den Papierkorb. Jeden Abend 22:41 schreibt `.github/workflows/yt-stats.yml` die Zahlen nach
+`tools/yt_autopilot/stats.json` (und sortiert alte Videos in Playlists ein).
 **Dieser Lauf erzeugt also nur die Videos + Begleitdateien und legt sie in die Drive-Ordner.**
 
 ## Regeln (vom Owner, nicht verhandelbar)
@@ -20,14 +24,20 @@ aus der gleichnamigen `.txt` (Zeilen `TITLE:` und `TAGS:`), das Thumbnail aus de
 - Anti-Massenproduktion: jedes Video sieht anders aus als das vorige (anderes Format, andere Akzentfarbe, andere Musik, anderer Aufbau);
   Karoheft-Hintergrund, Schrift, Logo, Untertitel und Follow-Button bleiben immer gleich (Markenzeichen).
 - Der englische Kanal ist KEINE 1:1-Übersetzung des deutschen Shorts vom selben Tag (anderes Thema oder anderes Format).
-- Shorts: 1080×1920, H.264+AAC, **unter 60 s** (Ziel 20–45 s), klein (2–5 MB). Lange Videos: 1920×1080, **≥ 8:00**, Abo-Aufruf bei 45–55 %, am Ende Abo + Teaser.
+- Shorts: 1080×1920, H.264+AAC, **20–35 s** (Daten 09.12.2026: ≤ 35 s ≈ 900–1.200 Aufrufe, > 38 s ≈ 300–600 → max. 38 s), klein (2–5 MB). Lange Videos: 1920×1080, **≥ 8:00**, Abo-Aufruf bei 45–55 %, am Ende Abo + Teaser.
 - Dateiname = Titel: max. 90 Zeichen, nur Buchstaben/Zahlen/Leerzeichen/?/!/-, Shorts enden auf ` #Shorts` (macht `finalize.py`; der echte YouTube-Titel mit = ² usw. steht in der `TITLE:`-Zeile).
 
-## Plan pro Lauf
-- **Lauf „SHORTS“ (täglich):** 2 Shorts Kanal 1 (DE) + 2 Shorts Kanal 2 (EN).
-- **Lauf „LANG“ (täglich, Wunsch des Besitzers 06.12.2026):** 2 lange Videos – eins für Kanal 1 (DE) und eins für Kanal 2 (EN), verschiedene Themen.
-  Ergibt pro Kanal und Tag 2 Shorts + 1 langes Video = 6 Uploads/Tag. Das ist das Maximum des YouTube-API-Kontingents (10 000 Einheiten,
-  1 Upload ≈ 1 600) – der Uploader begrenzt auf 6/Tag. Keine `.srt` hochladen (Untertitel sind eingebrannt).
+## Plan pro Lauf (geändert 09.12.2026 nach Auswertung, vom Besitzer freigegeben)
+- **Lauf „SHORTS“ (täglich 06:40):** 2 Shorts Kanal 1 (DE) + 2 Shorts Kanal 2 (EN).
+- **Lauf „LANG“ (Mo–Sa 12:17):** EIN langes Video – **Mo/Mi/Fr Kanal 1 (DE), Di/Do/Sa Kanal 2 (EN)**, So frei.
+  Grund: lange Videos hatten bisher Ø 25–90 Aufrufe; weniger Masse = weniger Risiko „inauthentic content“, dafür jedes gezielt auf ein Suchthema.
+  Pro Kanal ≈ 14 Shorts + 3 lange/Woche. Uploader max. 5/Tag (API-Kontingent inkl. Playlist/Kommentar). Keine `.srt` hochladen (Untertitel eingebrannt).
+
+## Was funktioniert (Daten 09.12.2026 – `perf.py` zeigt den aktuellen Stand)
+- Wurzelwerk.Mathe: `falsch` Ø ≈ 990 Aufrufe ≫ `trick` ≈ 700 ≫ Story/Alltag/Rätsel lang ≈ 260–290. Kurz + FALSCH-Stempel gewinnt.
+- RootWork Math: alle kurzen Formate ≈ 1.150–1.400; Rätsel mit Kommentar-Frage bringt die meisten Kommentare (Schachbrett: 18).
+- Abo-Quote nur ≈ 0,1 % → Serien, Playlists, Abo-Satz am Ende, Link zum langen Video.
+- Lange Videos laufen nur über die Suche → Suchtitel statt kreativer Titel.
 
 ## Ablauf
 ### 0. Setup
@@ -36,7 +46,7 @@ Sonst: `mcp__claude-code-remote__add_repo` (owner `brainrotstudios366-cloud`, re
 `git clone --depth 1 https://github.com/brainrotstudios366-cloud/whatiflab $HOME/whatiflab` → `register_repo_root`.
 ```
 cd <repo>; REPO=$(git rev-parse --show-toplevel)
-git fetch -q origin main && git checkout -q origin/main -- projects/ytshort YT_AUTOPILOT.md
+git fetch -q origin main && git checkout -q origin/main -- projects/ytshort YT_AUTOPILOT.md tools/yt_autopilot
 WORK=$HOME/work; mkdir -p $WORK
 python3 -c "import numpy, PIL.Image" 2>/dev/null || pip install -q numpy pillow   # manche Container haben ein kaputtes PIL
 TZ=Europe/Vienna date '+%F %A %H:%M'
@@ -50,10 +60,17 @@ Zeitbudget: Shorts-Lauf ≈ 40–60 min, Lang-Lauf ≈ 30–45 min.
 Google Drive `search_files` mit `parentId = '13JH_35N-_bhym9UHJGsfad7rEtAZ42PN' and title = 'themen_liste.txt' and trashed = false` → `read_file_content`.
 Format der Zeilen: `Datum | Kanal | Format | Stufe | Titel`. Gibt es die Datei nicht, mit leerem Inhalt starten (in Schritt 7 neu anlegen). Merke dir die letzten Formate pro Kanal (nicht 2× dasselbe Format hintereinander).
 
+### 1b. Eigene Zahlen auswerten (IMMER, vor der Themenwahl)
+`python3 $REPO/projects/ytshort/perf.py $REPO` → Ø Aufrufe/Kommentare pro Format und Länge, Top/Flop der letzten 14 Tage, getrennt pro Kanal.
+**Formatwahl danach gewichten:** das beste Format des Kanals ≈ 50 % der Shorts, das zweitbeste ≈ 30 %, Rest zum Testen (ein Format, das ≥ 3× klar unter
+dem Kanal-Schnitt lag, 1 Woche pausieren). Startwerte: Kanal 1 → täglich mind. 1× `falsch`; Kanal 2 → täglich 1× `falsch`/`trick` + 1× `raetsel`/`quiz` mit Kommentar-Frage.
+Was du daraus ableitest, kurz in die Themenliste schreiben (Zeile `# Erkenntnis <Datum>: …`).
+
 ### 2. Recherche (IMMER)
 - WebSearch nach **aktuellen viralen Mathe-Aufgaben** (z. B. „viral math problem this week“, „math question stumps internet“, „Mathe Aufgabe viral“,
   „TikTok math trend“, aktuelle Abitur-/Prüfungsaufgaben, Mathe-News, saisonale Themen: Weihnachten, Silvester, Black Friday-Rabatte, Zinsen …).
 - Wähle Aufgaben, über die viel diskutiert wird (Kommentare!), mische **leicht / mittel / schwer** (pro Tag und Kanal ein leichteres und ein schwereres Video).
+- Kanal 2 (EN) zusätzlich: Prüfungsthemen **SAT / GCSE / ACT** („SAT math trap“, „GCSE question most students get wrong“) – große Zielgruppe.
 - Bewährt (Daten des Owners): Fehler-/Provokations-Titel („… = ? FALSCH!“, „Fast alle sagen …“), Minus-/Vorzeichen-Fallen, Punkt-vor-Strich-Köder,
   Prozent-Fallen, Brüche, Potenzen, Kopfrechen-Tricks, Logik-Rätsel. Neutrale Titel laufen schlecht.
 
@@ -63,9 +80,17 @@ Format der Zeilen: `Datum | Kanal | Format | Stufe | Titel`. Gibt es die Datei n
 Akzentfarben rotieren (z. B. #E8590C #7B2FF7 #0CA678 #1C7ED6 #D6336C #F08C00 #2B8A3E #D63A3A), Musik `calm|upbeat|puzzle` wechseln.
 
 ### 4. Spec schreiben (pro Video eine JSON-Datei, siehe README + examples)
+Pflichtfelder für den Uploader (alle Videos): `"playlist"` = GENAU einer der Namen aus `tools/yt_autopilot/config.json` → `channels.<kanal>.playlists`
+(erste Spalte; nicht neu erfinden), `"comment"` = erster Kommentar unter dem Video (konkrete Frage zum Video, z. B. „Was hast du zuerst gerechnet – 1 oder 9? 👇“,
+EN „Be honest: did you say 64? 👇“), `"series"` = Serienname mit Nummer (siehe Serien), `"format"` wie gehabt (bei langen Videos `"long_type"`).
+**Serien** (Nummer = bisherige Anzahl dieser Serie in der Themenliste + 1; auch als `hook.kicker` bzw. kleine Zeile im Video, z. B. „FEHLER DES TAGES #15“):
+Kanal 1: `falsch` → „Mathe-Fehler des Tages #N“, `trick` → „Kopfrechen-Trick #N“, `raetsel`/`quiz` → „Mathe-Rätsel #N“, `mythos` → „Mythos-Check #N“, `alltag` → „Alltags-Mathe #N“.
+Kanal 2: „Math Mistake of the Day #N“, „Mental Math Trick #N“, „Math Riddle #N“, „Myth Check #N“, „Real-Life Math #N“.
 Shorts-Regeln:
 - **Sekunde 1 = Hook**: `hook` (+ `kicker`) ist ab Frame 0 sichtbar; Zeile 0 spricht die Behauptung/Frage (≤ 3 s).
-- 5–9 Zeilen, kurze Sätze; Zahlen im `say` als Wörter, im `cap` als Ziffern. Letzte Zeile = Kommentar-Frage + „Folge für mehr …“/„Follow for more …“.
+- **5–7 Zeilen, Ziel 20–35 s** (finalize warnt ab 40 s → kürzen!), kurze Sätze; Zahlen im `say` als Wörter, im `cap` als Ziffern. Keine langen Story-Shorts.
+- Letzte Zeile = Kommentar-Frage + Abo-Satz, kurz: „Schreib deine Antwort in die Kommentare – und folge für täglich einen Mathe-Trick!“ /
+  „Comment your answer – and follow for a math trick every day!“
 - Schritte so wählen, dass alle 2–3 s etwas Neues erscheint; Countdown bei Quiz/Rätsel/Mythos; Kommentar-Aufforderung (sticky) am Ende.
 - `title`: Hook-Titel (≤ 80 Zeichen, Fehler/Provokation/Frage). `file_title`: einfache Variante ohne Sonderzeichen.
 - `description`: 2–3 Zeilen inkl. Frage an die Zuschauer; das Hauptsuchwort (z. B. „Bruchrechnen“, „Prozentrechnung“, „quadratic equation“) im 1. Satz.
@@ -77,7 +102,10 @@ Shorts-Regeln:
   `tags`: 12–20 Suchbegriffe (Thema, Varianten, Schulstufe, Kanalname). Beides muss zum konkreten Thema passen.
 - Ton (`tone`) gelegentlich variieren (z. B. „verschwörerisch-spannend“, „Quizshow-Moderator“, „ruhig-erklärend mit Aha-Moment“) – Stimme bleibt Puck.
 
-Lange Videos (`"mode": "long"`): 55–65 Zeilen (≈ 8:00–10:00), 6–10 Sections mit `chapter`, mindestens 2 Übungen (Countdown 10–15 s),
+Lange Videos (`"mode": "long"`): **Suchthema statt Gag** – Titel so, wie Schüler suchen: „Bruchrechnen einfach erklärt – Klasse 6 (mit Übungen)“,
+„Prozentrechnung: alle Formeln in 10 Minuten“, EN „How to Add Fractions – Step by Step (with Practice)“, „SAT Math: 7 Traps …“. Hauptsuchwort vorne im Titel,
+im 1. Satz der Beschreibung und in den ersten 20 s der VO („In diesem Video lernst du … – mit 3 Übungen.“). Thema bevorzugt passend zu einer Playlist,
+in der schon Shorts liegen (die bekommen automatisch den Link). 55–65 Zeilen (≈ 8:00–10:00), 6–10 Sections mit `chapter`, mindestens 2 Übungen (Countdown 10–15 s),
 1–2 Profi-Tipps, Mid-CTA-Section (`type:"cta"`, Zeile z. B. „Kurze Pause: Wenn dir das bis hier hilft, lass ein Like da und abonnier – jede Woche neue
 Mathe-Themen und hilfreiche Tipps.“) bei 45–55 %, End-Section (`type:"end"`) mit Zusammenfassung + Teaser + Abo. `thumb` mit 2 kurzen großen Zeilen,
 einer Formel und einem Stempel. Aufbau jedes Mal anders (rotieren): Fehler-Countdown, Mythos-Check, Level-System (leicht→schwer), Alltags-Story,

@@ -5,7 +5,8 @@ Runs on GitHub Actions. For every channel it takes the OLDEST video in the
 channel's Google Drive folder and uploads it to YouTube (public, not made for
 kids, AI/synthetic content flag set). Optional sidecar files with the same base
 name are used if present:
-    <name>.txt  -> full description (long videos: chapters etc.)
+    <name>.txt  -> full description (long videos: chapters etc.); optional lines
+                   "TITLE: ..." (real YouTube title, may contain = ? etc.) and "TAGS: a, b, c"
     <name>.jpg / .png -> custom thumbnail
     <name>.srt  -> captions
 Afterwards the Drive files are moved to the trash. Uploaded file ids are also
@@ -22,6 +23,7 @@ TOKEN_URL = "https://oauth2.googleapis.com/token"
 DRIVE = "https://www.googleapis.com/drive/v3/files"
 YT_UPLOAD = "https://www.googleapis.com/upload/youtube/v3"
 VIDEO_EXT = (".mp4", ".mov", ".m4v", ".webm")
+PART_RE = re.compile(r"^(.*\.mp4)\.part(\d+)of(\d+)$", re.I)
 
 
 def log(*a):
@@ -92,6 +94,21 @@ def clean_title(name):
     return t[:100]
 
 
+def fit_tags(tags, limit=480):
+    """YouTube allows max 500 characters for all tags together (tags with spaces count +2 for quotes)."""
+    out, total = [], 0
+    for t in tags:
+        t = t.replace("<", "").replace(">", "").strip()
+        if not t or t.lower() in (x.lower() for x in out):
+            continue
+        cost = len(t) + (2 if " " in t else 0) + 1
+        if total + cost > limit:
+            break
+        out.append(t)
+        total += cost
+    return out
+
+
 def upload_video(tok, path, meta):
     size = os.path.getsize(path)
     h = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
@@ -133,6 +150,81 @@ def add_captions(tok, vid, path, lang):
     log("  Untertitel:", r.status_code, "" if r.ok else r.text[:300])
 
 
+YT = "https://www.googleapis.com/youtube/v3"
+
+
+def yt_call(tok, method, path, params=None, body=None):
+    r = requests.request(method, f"{YT}/{path}", params=params, json=body,
+                         headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"{path} {r.status_code} {r.text[:300]}")
+    return r.json()
+
+
+def get_playlist(tok, st, key, name, lang):
+    """Find or create a public playlist with this title; ids are cached in state.json."""
+    cache = st.setdefault("playlists", {}).setdefault(key, {})
+    if name in cache:
+        return cache[name]
+    page = None
+    while True:
+        q = {"part": "snippet", "mine": "true", "maxResults": 50}
+        if page:
+            q["pageToken"] = page
+        j = yt_call(tok, "GET", "playlists", q)
+        for it in j.get("items", []):
+            cache.setdefault(it["snippet"]["title"], it["id"])
+        page = j.get("nextPageToken")
+        if not page:
+            break
+    if name not in cache:
+        desc = {"de": f"{name} – kurz und einfach erklärt. Jeden Tag neue Mathe-Tricks, Fehler-Checks und Rätsel.",
+                "en": f"{name} – explained short and simple. New math tricks, mistake checks and riddles every day."}[lang if lang in ("de", "en") else "en"]
+        j = yt_call(tok, "POST", "playlists", {"part": "snippet,status"},
+                    {"snippet": {"title": name[:150], "description": desc, "defaultLanguage": lang},
+                     "status": {"privacyStatus": "public"}})
+        cache[name] = j["id"]
+        log("  Playlist neu angelegt:", name)
+    return cache[name]
+
+
+def add_to_playlist(tok, pl, vid):
+    yt_call(tok, "POST", "playlistItems", {"part": "snippet"},
+            {"snippet": {"playlistId": pl, "resourceId": {"kind": "youtube#video", "videoId": vid}}})
+
+
+def post_comment(tok, vid, text):
+    yt_call(tok, "POST", "commentThreads", {"part": "snippet"},
+            {"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": text[:1000]}}}})
+
+
+def link_line(lang, long_vid):
+    return {"de": f"▶ Ganzes Video dazu: https://youtu.be/{long_vid}",
+            "en": f"▶ Full video: https://youtu.be/{long_vid}"}[lang if lang in ("de", "en") else "en"]
+
+
+def add_link_to_old_shorts(tok, st, key, playlist, long_vid, lang, limit=3):
+    """After a long video went up: put a link to it into the newest shorts of the same playlist (max 3, quota)."""
+    done = st["uploaded"].get(key, {})
+    shorts = [it for it in done.values() if it.get("kind") == "short" and it.get("playlist") == playlist and not it.get("linked")]
+    shorts.sort(key=lambda it: it.get("at", ""), reverse=True)
+    for it in shorts[:limit]:
+        try:
+            j = yt_call(tok, "GET", "videos", {"part": "snippet", "id": it["video"]})
+            if not j.get("items"):
+                continue
+            sn = j["items"][0]["snippet"]
+            if "youtu.be/" + long_vid not in sn.get("description", ""):
+                sn["description"] = (link_line(lang, long_vid) + "\n\n" + sn.get("description", ""))[:4900]
+                body = {"id": it["video"], "snippet": {k: sn[k] for k in ("title", "description", "categoryId", "tags",
+                        "defaultLanguage", "defaultAudioLanguage") if k in sn}}
+                yt_call(tok, "PUT", "videos", {"part": "snippet"}, body)
+            it["linked"] = long_vid
+            log("  Short verknuepft:", it["title"][:60], "->", long_vid)
+        except Exception as e:
+            log("  (Verknuepfen fehlgeschlagen:", str(e)[:200], ")")
+
+
 def process_channel(key, ch, drive_tok, st, tmp):
     files = list_folder(drive_tok, ch["drive_folder"])
     done = st["uploaded"].setdefault(key, {})
@@ -140,17 +232,35 @@ def process_channel(key, ch, drive_tok, st, tmp):
     for f in files:
         base, ext = os.path.splitext(f["name"])
         by_base.setdefault(base, {})[ext.lower()] = f
-    videos = [f for f in files if f["name"].lower().endswith(VIDEO_EXT) and f["id"] not in done]
-    if not videos:
+    # normal videos + videos split into parts "<name>.mp4.partNNofMM" (Drive connector limit ~7 MB per file)
+    cands = [(f.get("createdTime", ""), f["name"], [f]) for f in files
+             if f["name"].lower().endswith(VIDEO_EXT) and f["id"] not in done]
+    groups = {}
+    for f in files:
+        m = PART_RE.match(f["name"])
+        if m:
+            groups.setdefault(m.group(1), {"total": int(m.group(3)), "parts": {}})["parts"][int(m.group(2))] = f
+    for name, g in groups.items():
+        parts = [g["parts"].get(i) for i in range(1, g["total"] + 1)]
+        if all(parts) and parts[0]["id"] not in done:
+            cands.append((max(x.get("createdTime", "") for x in parts), name, parts))
+        elif not all(parts):
+            log(f"[{ch['name']}] {name}: erst {len(g['parts'])}/{g['total']} Teile da - warte")
+    if not cands:
         log(f"[{ch['name']}] kein neues Video im Ordner")
         return None
-    v = videos[0]
-    base = os.path.splitext(v["name"])[0]
+    cands.sort(key=lambda c: c[0])
+    _, vname, vparts = cands[0]
+    v = {"id": vparts[0]["id"], "name": vname, "size": sum(int(x.get("size", 0)) for x in vparts)}
+    base = os.path.splitext(vname)[0]
     side = by_base.get(base, {})
     title = clean_title(v["name"])
     log(f"[{ch['name']}] lade hoch: {title} ({int(v.get('size', 0)) / 1e6:.1f} MB)")
     yt_tok = access_token(ch["token_env"])
-    vpath = download(drive_tok, v["id"], os.path.join(tmp, "video.mp4"))
+    vpath = os.path.join(tmp, "video.mp4")
+    with open(vpath, "wb") as out:
+        for i, part in enumerate(vparts):
+            out.write(open(download(drive_tok, part["id"], os.path.join(tmp, f"part{i}")), "rb").read())
     if ".txt" in side:
         desc = open(download(drive_tok, side[".txt"]["id"], os.path.join(tmp, "desc.txt")), encoding="utf-8-sig").read()
     else:
@@ -161,6 +271,37 @@ def process_channel(key, ch, drive_tok, st, tmp):
     if m:
         tags = [t.strip() for t in m.group(1).split(",") if t.strip()]
         desc = desc.replace(m.group(0), "").strip()
+    m = re.search(r"^TITLE:(.*)$", desc, flags=re.M)
+    if m:
+        if m.group(1).strip():
+            title = m.group(1).strip().replace("<", "").replace(">", "")[:100]
+        desc = desc.replace(m.group(0), "").strip()
+    side_meta = {}
+    for fld in ("KIND", "FORMAT", "PLAYLIST", "COMMENT", "SERIES"):
+        m = re.search(rf"^{fld}:(.*)$", desc, flags=re.M)
+        if m:
+            side_meta[fld.lower()] = m.group(1).strip()
+            desc = desc.replace(m.group(0), "").strip()
+    kind = side_meta.get("kind") or ("long" if (len(vparts) > 1 or any(e in side for e in (".jpg", ".jpeg", ".png"))) else "short")
+    lang = ch["language"]
+    playlist = side_meta.get("playlist", "")
+    pl_id = None
+    if playlist:
+        try:
+            pl_id = get_playlist(yt_tok, st, key, playlist, lang)
+        except Exception as e:
+            log("  (Playlist nicht moeglich:", str(e)[:200], ")")
+    if kind == "short" and playlist:
+        longs = [it for it in done.values() if it.get("kind") == "long" and it.get("playlist") == playlist]
+        if longs:
+            longs.sort(key=lambda it: it.get("at", ""))
+            desc = link_line(lang, longs[-1]["video"]) + "\n\n" + desc
+        elif pl_id:
+            desc = desc + "\n\n" + {"de": "▶ Mehr dazu: ", "en": "▶ More like this: "}[lang if lang in ("de", "en") else "en"] + \
+                f"https://www.youtube.com/playlist?list={pl_id}"
+    # no visible AI note in the description (owner's wish) - the official containsSyntheticMedia flag stays set
+    desc = re.sub(r"(?im)^.*(KI-Unterst|mit KI|AI assistance|made with AI|AI-generated|KI-generiert).*\n?", "", desc).strip()
+    tags = fit_tags(tags)
     meta = {"snippet": {"title": title, "description": desc[:4900], "tags": tags[:30], "categoryId": "27",
                         "defaultLanguage": ch["language"], "defaultAudioLanguage": ch["language"]},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
@@ -169,7 +310,21 @@ def process_channel(key, ch, drive_tok, st, tmp):
     vid = res["id"]
     priv = res.get("status", {}).get("privacyStatus")
     log(f"  -> https://youtu.be/{vid}  Sichtbarkeit: {priv}  uploadStatus: {res.get('status', {}).get('uploadStatus')}")
-    done[v["id"]] = {"video": vid, "title": title, "at": datetime.datetime.utcnow().isoformat() + "Z"}
+    done[v["id"]] = {"video": vid, "title": title, "at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
+                     "kind": kind, "format": side_meta.get("format", ""), "playlist": playlist, "series": side_meta.get("series", "")}
+    save_state(st)
+    if pl_id:
+        try:
+            add_to_playlist(yt_tok, pl_id, vid); log("  Playlist:", playlist)
+        except Exception as e:
+            log("  (Playlist-Eintrag fehlgeschlagen:", str(e)[:200], ")")
+    if side_meta.get("comment"):
+        try:
+            post_comment(yt_tok, vid, side_meta["comment"]); log("  Kommentar gepostet")
+        except Exception as e:
+            log("  (Kommentar fehlgeschlagen:", str(e)[:200], ")")
+    if kind == "long" and playlist:
+        add_link_to_old_shorts(yt_tok, st, key, playlist, vid, lang)
     save_state(st)
     for ext in (".jpg", ".jpeg", ".png"):
         if ext in side:
@@ -177,7 +332,7 @@ def process_channel(key, ch, drive_tok, st, tmp):
             break
     if ".srt" in side:
         add_captions(yt_tok, vid, download(drive_tok, side[".srt"]["id"], os.path.join(tmp, "subs.srt")), ch["language"])
-    for f in [v] + [side[e] for e in side if e not in VIDEO_EXT]:
+    for f in vparts + [side[e] for e in side if e not in VIDEO_EXT]:
         if not trash(drive_tok, f["id"]):
             log("  (Hinweis: konnte", f["name"], "nicht in den Papierkorb legen)")
     if priv != "public":
@@ -185,17 +340,34 @@ def process_channel(key, ch, drive_tok, st, tmp):
     return vid
 
 
+def uploads_on(st, day, tz):
+    """Number of uploads per channel (and total) on a local day, from state.json."""
+    per = {}
+    for key, items in st.get("uploaded", {}).items():
+        for it in items.values():
+            try:
+                t = datetime.datetime.fromisoformat(it["at"].replace("Z", "+00:00")).astimezone(tz)
+            except Exception:
+                continue
+            if t.date() == day:
+                per[key] = per.get(key, 0) + 1
+    return per
+
+
 def main():
+    """GitHub delays/drops scheduled runs by hours, so we do NOT require an exact hour.
+    Rule: between first slot and 23:59 local time, a channel gets one upload per run as long as
+    its uploads today < number of slots already reached today (catch-up), max MAX_PER_DAY in total (API quota)."""
     force = os.environ.get("FORCE", "").lower() in ("1", "true", "yes", "ja")
     only = os.environ.get("CHANNEL", "beide").strip().lower()
-    now = datetime.datetime.now(ZoneInfo(CFG["timezone"]))
-    if not force and now.hour not in CFG["slots"]:
-        log(f"Lokale Zeit {now:%H:%M} ist kein Upload-Zeitpunkt {CFG['slots']} - nichts zu tun.")
-        return 0
+    tz = ZoneInfo(CFG["timezone"])
+    now = datetime.datetime.now(tz)
+    reached = sum(1 for h in CFG["slots"] if now.hour >= h)
     st = load_state()
-    slot_key = f"{now:%Y-%m-%d}-{now.hour:02d}"
-    if not force and st.get("last_slot") == slot_key:
-        log("Dieser Zeitpunkt wurde schon bearbeitet.")
+    today = uploads_on(st, now.date(), tz)
+    max_day = int(CFG.get("max_per_day", 5))
+    if not force and reached == 0:
+        log(f"Lokale Zeit {now:%H:%M}: vor dem ersten Upload-Zeitpunkt {CFG['slots']} - nichts zu tun.")
         return 0
     drive_tok = access_token("DRIVE_REFRESH" if os.environ.get("DRIVE_REFRESH", "").strip() else "YT_REFRESH_KANAL1")
     tmp = os.path.join(HERE, "_tmp")
@@ -204,13 +376,19 @@ def main():
     for key, ch in CFG["channels"].items():
         if only not in ("beide", "both", "", key):
             continue
+        n = today.get(key, 0)
+        if not force and n >= reached:
+            log(f"[{ch['name']}] heute schon {n} Upload(s), fällig {reached} - nichts zu tun.")
+            continue
+        if not force and sum(today.values()) >= max_day:
+            log(f"Tageslimit {max_day} Uploads erreicht (API-Kontingent) - Rest morgen.")
+            break
         try:
-            process_channel(key, ch, drive_tok, st, tmp)
+            if process_channel(key, ch, drive_tok, st, tmp):
+                today[key] = n + 1
         except Exception as e:
             log(f"FEHLER [{ch['name']}]: {e}")
             errors.append(f"{ch['name']}: {e}")
-    if not force:
-        st["last_slot"] = slot_key
     save_state(st)
     if errors:
         log("\n".join(errors))

@@ -1,6 +1,11 @@
 {
   "timezone": "Europe/Vienna",
-  "slots": [12, 17, 20],
+  "slots": [
+    10,
+    12,
+    17,
+    20
+  ],
   "channels": {
     "kanal1": {
       "name": "Wurzelwerk.Mathe",
@@ -8,7 +13,53 @@
       "token_env": "YT_REFRESH_KANAL1",
       "language": "de",
       "description_template": "desc_kanal1.txt",
-      "tags": ["mathe", "nachhilfe", "schule", "mathetricks", "lernen", "klassenarbeit", "wurzelwerk mathe"]
+      "tags": [
+        "mathe",
+        "nachhilfe",
+        "schule",
+        "mathetricks",
+        "lernen",
+        "klassenarbeit",
+        "wurzelwerk mathe"
+      ],
+      "playlists": [
+        [
+          "Mathe-Rätsel & Logik",
+          "rätsel|raetsel|logik|geburtstag|wichtel|geschenke|rentier|lebkuchen|\\? ?6 ?\\?|km/h|schnitt"
+        ],
+        [
+          "Wahrscheinlichkeit",
+          "wahrscheinlich|würfel|zufall|ziegen"
+        ],
+        [
+          "Prozentrechnung",
+          "%|prozent|rabatt|zins|netto|mwst"
+        ],
+        [
+          "Brüche – Fehler & Tricks",
+          "bruch|brüche|½|⅓|⅖|¼|\\d/\\d"
+        ],
+        [
+          "Potenzen & Wurzeln",
+          "potenz|wurzel|√|²|³|⁰|⁻|\\^"
+        ],
+        [
+          "Gleichungen & Funktionen",
+          "gleichung|funktion|regression|3x|umstellen|waage"
+        ],
+        [
+          "Geometrie & Pythagoras",
+          "pythagoras|sinus|kosinus|tangens|sin |cos|tan|zoll|baum|dreieck|kreis|fläche"
+        ],
+        [
+          "Punkt vor Strich & Vorzeichen",
+          "punkt vor strich|minus|vorzeichen|−|6 : 2|klammer"
+        ],
+        [
+          "Kopfrechen-Tricks",
+          "trick|im kopf|kopfrechn|·|sekunden"
+        ]
+      ]
     },
     "kanal2": {
       "name": "RootWork Math",
@@ -16,7 +67,54 @@
       "token_env": "YT_REFRESH_KANAL2",
       "language": "en",
       "description_template": "desc_kanal2.txt",
-      "tags": ["math", "maths", "math tricks", "algebra", "homework help", "learning", "rootwork math"]
+      "tags": [
+        "math",
+        "maths",
+        "math tricks",
+        "algebra",
+        "homework help",
+        "learning",
+        "rootwork math"
+      ],
+      "playlists": [
+        [
+          "Math Riddles & Logic",
+          "riddle|logic|snail|chessboard|squares|puzzle"
+        ],
+        [
+          "Probability",
+          "probab|doors|monty|birthday|dice|chance"
+        ],
+        [
+          "Money Math",
+          "credit|penny|\\$|money|interest|price|discount|tax"
+        ],
+        [
+          "Percentages",
+          "%|percent"
+        ],
+        [
+          "Fractions",
+          "fraction|½|⅓|¼|\\d/\\d|÷ ½"
+        ],
+        [
+          "Exponents & Roots",
+          "exponent|power|root|√|²|³|⁰|⁻|scientific notation"
+        ],
+        [
+          "Algebra & Equations",
+          "algebra|equation|binomial|quadratic|\\(a\\+b\\)|\\(x"
+        ],
+        [
+          "Order of Operations (PEMDAS)",
+          "pemdas|order of operations|÷ 2|3 \\+ 4|8 ÷"
+        ],
+        [
+          "Mental Math Tricks",
+          "trick|in your head|seconds|×|squar|last digit"
+        ]
+      ]
     }
-  }
+  },
+  "max_per_day": 5
 }
