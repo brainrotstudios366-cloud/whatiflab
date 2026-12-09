@@ -20,9 +20,11 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_KANAL1: ${{ secrets.YT_REFRESH_KANAL1 }}
           YT_REFRESH_KANAL2: ${{ secrets.YT_REFRESH_KANAL2 }}
-        run: python tools/yt_autopilot/stats.py
+        run: |
+          python tools/yt_autopilot/stats.py
+          python tools/yt_autopilot/backfill.py || true
       - name: Save
         run: |
           git config user.name "yt-autopilot"; git config user.email "yt-autopilot@users.noreply.github.com"
-          git add tools/yt_autopilot/stats.json
+          git add tools/yt_autopilot/stats.json tools/yt_autopilot/backfill.json
           git diff --cached --quiet || (git commit -m "yt-autopilot: stats" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done)

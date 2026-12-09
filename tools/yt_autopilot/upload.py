@@ -150,6 +150,81 @@ def add_captions(tok, vid, path, lang):
     log("  Untertitel:", r.status_code, "" if r.ok else r.text[:300])
 
 
+YT = "https://www.googleapis.com/youtube/v3"
+
+
+def yt_call(tok, method, path, params=None, body=None):
+    r = requests.request(method, f"{YT}/{path}", params=params, json=body,
+                         headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"{path} {r.status_code} {r.text[:300]}")
+    return r.json()
+
+
+def get_playlist(tok, st, key, name, lang):
+    """Find or create a public playlist with this title; ids are cached in state.json."""
+    cache = st.setdefault("playlists", {}).setdefault(key, {})
+    if name in cache:
+        return cache[name]
+    page = None
+    while True:
+        q = {"part": "snippet", "mine": "true", "maxResults": 50}
+        if page:
+            q["pageToken"] = page
+        j = yt_call(tok, "GET", "playlists", q)
+        for it in j.get("items", []):
+            cache.setdefault(it["snippet"]["title"], it["id"])
+        page = j.get("nextPageToken")
+        if not page:
+            break
+    if name not in cache:
+        desc = {"de": f"{name} – kurz und einfach erklärt. Jeden Tag neue Mathe-Tricks, Fehler-Checks und Rätsel.",
+                "en": f"{name} – explained short and simple. New math tricks, mistake checks and riddles every day."}[lang if lang in ("de", "en") else "en"]
+        j = yt_call(tok, "POST", "playlists", {"part": "snippet,status"},
+                    {"snippet": {"title": name[:150], "description": desc, "defaultLanguage": lang},
+                     "status": {"privacyStatus": "public"}})
+        cache[name] = j["id"]
+        log("  Playlist neu angelegt:", name)
+    return cache[name]
+
+
+def add_to_playlist(tok, pl, vid):
+    yt_call(tok, "POST", "playlistItems", {"part": "snippet"},
+            {"snippet": {"playlistId": pl, "resourceId": {"kind": "youtube#video", "videoId": vid}}})
+
+
+def post_comment(tok, vid, text):
+    yt_call(tok, "POST", "commentThreads", {"part": "snippet"},
+            {"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": text[:1000]}}}})
+
+
+def link_line(lang, long_vid):
+    return {"de": f"▶ Ganzes Video dazu: https://youtu.be/{long_vid}",
+            "en": f"▶ Full video: https://youtu.be/{long_vid}"}[lang if lang in ("de", "en") else "en"]
+
+
+def add_link_to_old_shorts(tok, st, key, playlist, long_vid, lang, limit=3):
+    """After a long video went up: put a link to it into the newest shorts of the same playlist (max 3, quota)."""
+    done = st["uploaded"].get(key, {})
+    shorts = [it for it in done.values() if it.get("kind") == "short" and it.get("playlist") == playlist and not it.get("linked")]
+    shorts.sort(key=lambda it: it.get("at", ""), reverse=True)
+    for it in shorts[:limit]:
+        try:
+            j = yt_call(tok, "GET", "videos", {"part": "snippet", "id": it["video"]})
+            if not j.get("items"):
+                continue
+            sn = j["items"][0]["snippet"]
+            if "youtu.be/" + long_vid not in sn.get("description", ""):
+                sn["description"] = (link_line(lang, long_vid) + "\n\n" + sn.get("description", ""))[:4900]
+                body = {"id": it["video"], "snippet": {k: sn[k] for k in ("title", "description", "categoryId", "tags",
+                        "defaultLanguage", "defaultAudioLanguage") if k in sn}}
+                yt_call(tok, "PUT", "videos", {"part": "snippet"}, body)
+            it["linked"] = long_vid
+            log("  Short verknuepft:", it["title"][:60], "->", long_vid)
+        except Exception as e:
+            log("  (Verknuepfen fehlgeschlagen:", str(e)[:200], ")")
+
+
 def process_channel(key, ch, drive_tok, st, tmp):
     files = list_folder(drive_tok, ch["drive_folder"])
     done = st["uploaded"].setdefault(key, {})
@@ -201,6 +276,29 @@ def process_channel(key, ch, drive_tok, st, tmp):
         if m.group(1).strip():
             title = m.group(1).strip().replace("<", "").replace(">", "")[:100]
         desc = desc.replace(m.group(0), "").strip()
+    side_meta = {}
+    for fld in ("KIND", "FORMAT", "PLAYLIST", "COMMENT", "SERIES"):
+        m = re.search(rf"^{fld}:(.*)$", desc, flags=re.M)
+        if m:
+            side_meta[fld.lower()] = m.group(1).strip()
+            desc = desc.replace(m.group(0), "").strip()
+    kind = side_meta.get("kind") or ("long" if (len(vparts) > 1 or any(e in side for e in (".jpg", ".jpeg", ".png"))) else "short")
+    lang = ch["language"]
+    playlist = side_meta.get("playlist", "")
+    pl_id = None
+    if playlist:
+        try:
+            pl_id = get_playlist(yt_tok, st, key, playlist, lang)
+        except Exception as e:
+            log("  (Playlist nicht moeglich:", str(e)[:200], ")")
+    if kind == "short" and playlist:
+        longs = [it for it in done.values() if it.get("kind") == "long" and it.get("playlist") == playlist]
+        if longs:
+            longs.sort(key=lambda it: it.get("at", ""))
+            desc = link_line(lang, longs[-1]["video"]) + "\n\n" + desc
+        elif pl_id:
+            desc = desc + "\n\n" + {"de": "▶ Mehr dazu: ", "en": "▶ More like this: "}[lang if lang in ("de", "en") else "en"] + \
+                f"https://www.youtube.com/playlist?list={pl_id}"
     # no visible AI note in the description (owner's wish) - the official containsSyntheticMedia flag stays set
     desc = re.sub(r"(?im)^.*(KI-Unterst|mit KI|AI assistance|made with AI|AI-generated|KI-generiert).*\n?", "", desc).strip()
     tags = fit_tags(tags)
@@ -212,7 +310,21 @@ def process_channel(key, ch, drive_tok, st, tmp):
     vid = res["id"]
     priv = res.get("status", {}).get("privacyStatus")
     log(f"  -> https://youtu.be/{vid}  Sichtbarkeit: {priv}  uploadStatus: {res.get('status', {}).get('uploadStatus')}")
-    done[v["id"]] = {"video": vid, "title": title, "at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")}
+    done[v["id"]] = {"video": vid, "title": title, "at": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
+                     "kind": kind, "format": side_meta.get("format", ""), "playlist": playlist, "series": side_meta.get("series", "")}
+    save_state(st)
+    if pl_id:
+        try:
+            add_to_playlist(yt_tok, pl_id, vid); log("  Playlist:", playlist)
+        except Exception as e:
+            log("  (Playlist-Eintrag fehlgeschlagen:", str(e)[:200], ")")
+    if side_meta.get("comment"):
+        try:
+            post_comment(yt_tok, vid, side_meta["comment"]); log("  Kommentar gepostet")
+        except Exception as e:
+            log("  (Kommentar fehlgeschlagen:", str(e)[:200], ")")
+    if kind == "long" and playlist:
+        add_link_to_old_shorts(yt_tok, st, key, playlist, vid, lang)
     save_state(st)
     for ext in (".jpg", ".jpeg", ".png"):
         if ext in side:

@@ -21,6 +21,7 @@ if v["codec_name"] != "h264" or (v["width"], v["height"]) != want: errs.append(f
 if not a or a[0]["codec_name"] != "aac": errs.append("audio not AAC")
 if not LONG and dur >= 59.5: errs.append(f"duration {dur:.1f}s >= 59.5")
 if LONG and dur < 480 and not os.environ.get("ALLOW_SHORT"): errs.append(f"duration {dur:.1f}s < 8:00")
+if not LONG and dur > 40: print(f"WARNING: short is {dur:.1f}s - data: shorts <= 35 s get ~2.5x more views; shorten the script")
 if errs: sys.exit("ERROR: " + "; ".join(errs))
 tim = json.load(open(os.path.join(wd, "vo", "timing.json")))
 VO = [(l["t0"], l["t1"]) for l in tim["lines"]]
@@ -85,7 +86,16 @@ foot = {"de": "👍 Like + 🔔 Abo für jeden Tag neue Mathe-Tricks.",
         "en": "👍 Like + 🔔 Subscribe for new math tricks every day."}[lang]
 foot_long = {"de": "👍 Like + 🔔 Abo – jeden Tag neue Mathe-Themen und hilfreiche Tipps.",
              "en": "👍 Like + 🔔 Subscribe – new math topics and helpful tips every day."}[lang]
-desc = spec.get("description", "").strip() + ("\n\n" + chapters if chapters else "") + "\n\n" + (foot_long if LONG else foot) + "\n\n" + " ".join(hs) + "\n\nTITLE: " + yt_title + "\nTAGS: " + ", ".join(tags) + "\n"
+series = spec.get("series", "").strip()
+first = spec.get("description", "").strip()
+if series: first += "\n" + ("Serie: " if lang == "de" else "Series: ") + series
+comment = spec.get("comment", "").strip() or {"de": "Was hast du zuerst gedacht? Schreib deine Antwort hier rein 👇",
+                                               "en": "What was your first answer? Drop it below 👇"}[lang]
+meta = {"KIND": "long" if LONG else "short", "FORMAT": spec.get("format", spec.get("long_type", "")), "PLAYLIST": spec.get("playlist", ""),
+        "COMMENT": comment.replace("\n", " "), "SERIES": series}
+if not meta["PLAYLIST"]: print("WARNING: no 'playlist' in spec (use one of config.json playlists)")
+desc = first + ("\n\n" + chapters if chapters else "") + "\n\n" + (foot_long if LONG else foot) + "\n\n" + " ".join(hs) + "\n\nTITLE: " + yt_title + "\nTAGS: " + ", ".join(tags) + "\n" + \
+    "".join(f"{k}: {v}\n" for k, v in meta.items() if v)
 os.makedirs(out, exist_ok=True)
 mp4 = os.path.abspath(os.path.join(out, fname + ".mp4")); txt = os.path.abspath(os.path.join(out, fname + ".txt"))
 shutil.copy(src, mp4); open(txt, "w", encoding="utf-8").write(desc)
