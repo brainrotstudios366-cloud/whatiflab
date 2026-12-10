@@ -93,6 +93,15 @@
     "format": "",
     "playlist": "",
     "series": ""
+   },
+   "1Ymxy1m_h4i7AI_wgPVbGFKiUffAkkftS": {
+    "video": "IhjLX5EwXvE",
+    "title": "2 Würfel: Chance auf eine 6 = 1/3? FALSCH! ❌ Fast alle addieren #7 #wahrscheinlichkeit #mathefehler",
+    "at": "2026-12-10T16:05:00.489031Z",
+    "kind": "short",
+    "format": "falsch",
+    "playlist": "Wahrscheinlichkeit",
+    "series": "Mathe-Fehler des Tages #7"
    }
   },
   "kanal2": {
@@ -189,6 +198,18 @@
     "playlist": "",
     "series": ""
    }
+  }
+ },
+ "playlists": {
+  "kanal1": {
+   "Geometrie & Pythagoras": "PLZz-3Zemsccw",
+   "Punkt vor Strich & Vorzeichen": "PLTzNNS5ZrwoE",
+   "Prozentrechnung": "PLa2slYMm6SMw",
+   "Potenzen & Wurzeln": "PLf6480FUXmaA",
+   "Kopfrechen-Tricks": "PLFZluw8P1Ffs",
+   "Mathe-Rätsel & Logik": "PLSvZBAz0BXyg",
+   "Gleichungen & Funktionen": "PLOf2G1azNONE",
+   "Wahrscheinlichkeit": "PLXKuQcE0VPxI"
   }
  }
 }
