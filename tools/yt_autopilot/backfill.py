@@ -3,7 +3,7 @@
 Runs from the nightly stats workflow, max LIMIT videos per channel per run (YouTube quota). Progress in state.json 'sorted'."""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from upload import access_token, load_state, get_playlist, add_to_playlist, yt_call, CFG, HERE, log
+from upload import access_token, load_state, get_playlist, add_to_playlist, yt_call, short_title, CFG, HERE, log
 
 LIMIT = int(os.environ.get("BACKFILL_LIMIT", "15"))
 BF = os.path.join(HERE, "backfill.json")   # own file: the upload loop commits state.json at the same time
@@ -45,4 +45,21 @@ for key, ch in CFG["channels"].items():
             log("FEHLER", title[:50], str(e)[:160])
             if "quota" in str(e).lower(): break
     json.dump(st, open(BF, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # Shorts uploaded with a bare '#Shorts' title -> title gets the 3 topic hashtags from the description (max 10 per night)
+    done_rt = st.setdefault("retitled", {}).setdefault(key, [])
+    todo = [v for v, t in vids if "#shorts" in t.lower() and v not in done_rt][:10]
+    for vid in todo:
+        try:
+            sn = yt_call(tok, "GET", "videos", {"part": "snippet", "id": vid})["items"][0]["snippet"]
+            nt = short_title(sn["title"], sn.get("description", ""))
+            if nt != sn["title"]:
+                body = {"id": vid, "snippet": {k: sn[k] for k in ("title", "description", "categoryId", "tags",
+                        "defaultLanguage", "defaultAudioLanguage") if k in sn}}
+                body["snippet"]["title"] = nt
+                yt_call(tok, "PUT", "videos", {"part": "snippet"}, body)
+                log(f"[{ch['name']}] neuer Titel: {nt}")
+            done_rt.append(vid)
+        except Exception as e:
+            log("FEHLER Titel", vid, str(e)[:160])
+            if "quota" in str(e).lower(): break
     log(f"[{ch['name']}] {n} einsortiert, noch offen: {sum(1 for v, _ in vids if v not in sorted_)}")

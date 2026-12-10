@@ -98,7 +98,9 @@ Shorts-Regeln:
   **Reihenfolge zählt – die ersten 3 erscheinen über dem Titel:** 1) das konkrete Thema (#bruchrechnen / #quadraticequation),
   2) Format/Nutzen (#kopfrechnen / #mathetricks / #mathquiz), 3) Kanal-Kern (#mathe / #math); danach 2–3 Unterthemen/Varianten
   (#brüche #kehrwert), 2 Zielgruppe (#klasse7 #matheabi / #highschoolmath #satmath), 1–2 breite (#mathematik #lernen bzw. #maths #mathhelp).
-  `#shorts` setzt finalize.py selbst an Position 3. Mehr als 15 → YouTube ignoriert alle (finalize kürzt auf 12).
+  **Titel von Shorts:** Der Shorts-Player zeigt die Hashtags aus dem TITEL, nicht aus der Beschreibung → `finalize.py` hängt die ersten 3 Hashtags
+  (ohne #shorts) an den Titel an, z. B. „68 · 9 = ? Im Kopf in 3 Sekunden #kopfrechnen #mathetricks #mathe“. Deshalb `title` ohne „#Shorts“ und ≤ 65 Zeichen,
+  die ersten 3 Hashtags müssen die besten Suchbegriffe sein. `#shorts` setzt finalize.py nur in der Beschreibung an Position 3. Mehr als 15 → YouTube ignoriert alle (finalize kürzt auf 12).
   `tags`: 12–20 Suchbegriffe (Thema, Varianten, Schulstufe, Kanalname). Beides muss zum konkreten Thema passen.
 - Ton (`tone`) gelegentlich variieren (z. B. „verschwörerisch-spannend“, „Quizshow-Moderator“, „ruhig-erklärend mit Aha-Moment“) – Stimme bleibt Puck.
 

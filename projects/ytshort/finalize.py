@@ -61,9 +61,7 @@ def file_title(t):
     t = re.sub(r"\s+", " ", t).strip()
     return t[:90].rstrip(" -") if LONG else t[:90 - len(" #Shorts")].rstrip(" -") + " #Shorts"
 
-yt_title = spec["title"].strip()
-if not LONG and "#shorts" not in yt_title.lower() and len(yt_title) <= 91: yt_title += " #Shorts"
-yt_title = yt_title.replace("<", "").replace(">", "")[:100]
+yt_title = re.sub(r"\s*#shorts\b", "", spec["title"].strip(), flags=re.I).replace("<", "").replace(">", "")
 fname = file_title(spec.get("file_title") or spec["title"])
 
 tags, total = [], 0
@@ -81,6 +79,11 @@ for h in spec.get("hashtags", []) + ([] if LONG else ["#shorts"]):
 if not LONG and "#shorts" in [x.lower() for x in hs]:
     hs = [x for x in hs if x.lower() != "#shorts"]; hs.insert(min(2, len(hs)), "#shorts")
 hs = hs[:12]
+# Shorts player shows the TITLE hashtags (not the description) -> title = hook + the 3 most specific topic hashtags, no '#Shorts'
+if not LONG:
+    for h in [x for x in hs if x.lower() != "#shorts"][:3]:
+        if h.lower() not in yt_title.lower() and len(yt_title) + 1 + len(h) <= 100: yt_title += " " + h
+yt_title = yt_title[:100]
 # (KI-Kennzeichnung erfolgt NUR ueber das offizielle YouTube-Flag containsSyntheticMedia im Uploader – nicht im Text, Wunsch des Besitzers)
 foot = {"de": "👍 Like + 🔔 Abo für jeden Tag neue Mathe-Tricks.",
         "en": "👍 Like + 🔔 Subscribe for new math tricks every day."}[lang]

@@ -203,6 +203,20 @@ def post_comment(tok, vid, text):
             {"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": text[:1000]}}}})
 
 
+def short_title(title, desc):
+    """Shorts player shows the hashtags of the TITLE, not the description -> replace '#Shorts' by the 3 most specific
+    topic hashtags from the description (e.g. '... #kopfrechnen #mathetricks #mathe'), within YouTube's 100 chars."""
+    base = re.sub(r"\s*#shorts\b", "", title, flags=re.I).strip()
+    if len(re.findall(r"#\w+", base)) >= 2:
+        return base[:100]
+    tags = [h for h in re.findall(r"#\w+", desc) if h.lower() != "#shorts" and h.lower() not in base.lower()]
+    out = base
+    for h in tags[:3]:
+        if len(out) + 1 + len(h) <= 100:
+            out += " " + h
+    return out[:100]
+
+
 def link_line(lang, long_vid):
     return {"de": f"▶ Ganzes Video dazu: https://youtu.be/{long_vid}",
             "en": f"▶ Full video: https://youtu.be/{long_vid}"}[lang if lang in ("de", "en") else "en"]
@@ -304,6 +318,8 @@ def process_channel(key, ch, drive_tok, st, tmp):
         elif pl_id:
             desc = desc + "\n\n" + {"de": "▶ Mehr dazu: ", "en": "▶ More like this: "}[lang if lang in ("de", "en") else "en"] + \
                 f"https://www.youtube.com/playlist?list={pl_id}"
+    if kind == "short":
+        title = short_title(title, desc)
     # no visible AI note in the description (owner's wish) - the official containsSyntheticMedia flag stays set
     desc = re.sub(r"(?im)^.*(KI-Unterst|mit KI|AI assistance|made with AI|AI-generated|KI-generiert).*\n?", "", desc).strip()
     tags = fit_tags(tags)
