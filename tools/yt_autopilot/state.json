@@ -102,6 +102,15 @@
     "format": "falsch",
     "playlist": "Wahrscheinlichkeit",
     "series": "Mathe-Fehler des Tages #7"
+   },
+   "1ZsrHRilmPqHi45lHLvnZKkS2CGDk-Xcq": {
+    "video": "zRZ5gVW3iP4",
+    "title": "68 · 9 = ? Im Kopf in 3 Sekunden – der Mal-9-Trick #4 #kopfrechnen #mathetricks",
+    "at": "2026-12-11T09:06:04.841694Z",
+    "kind": "short",
+    "format": "trick",
+    "playlist": "Kopfrechen-Tricks",
+    "series": "Kopfrechen-Trick #4"
    }
   },
   "kanal2": {
@@ -197,6 +206,15 @@
     "format": "",
     "playlist": "",
     "series": ""
+   },
+   "17GMd6oRVPSO8-z67npZl2B8AMPTBvah9": {
+    "video": "OFhcke7q1Wo",
+    "title": "15% of $48 in 2 seconds? The 10% + half trick #2 #percentages #mentalmath",
+    "at": "2026-12-11T09:06:09.699722Z",
+    "kind": "short",
+    "format": "trick",
+    "playlist": "Percentages",
+    "series": "Mental Math Trick #2"
    }
   }
  },
@@ -210,6 +228,17 @@
    "Mathe-Rätsel & Logik": "PLSvZBAz0BXyg",
    "Gleichungen & Funktionen": "PLOf2G1azNONE",
    "Wahrscheinlichkeit": "PLXKuQcE0VPxI"
+  },
+  "kanal2": {
+   "Order of Operations (PEMDAS)": "PLL6H50D5zoao",
+   "Mental Math Tricks": "PLRsvBCci-ae0",
+   "Percentages": "PLEaHaY_FXdNs",
+   "Math Riddles & Logic": "PLdxvBAl-ycH0",
+   "Algebra & Equations": "PLLdHJ4Mx5T7A",
+   "Fractions": "PLR2PQ3Rpl6Oc",
+   "Money Math": "PLUgvlkREs3Zo",
+   "Probability": "PLWC4CLmpW7qY",
+   "Exponents & Roots": "PLUWLbQsfnnko"
   }
  }
 }
