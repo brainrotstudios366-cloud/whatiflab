@@ -62,6 +62,7 @@ def file_title(t):
     return t[:90].rstrip(" -") if LONG else t[:90 - len(" #Shorts")].rstrip(" -") + " #Shorts"
 
 yt_title = re.sub(r"\s*#shorts\b", "", spec["title"].strip(), flags=re.I).replace("<", "").replace(">", "")
+yt_title = re.sub(r"\s*#\d+\b", "", yt_title).strip()  # no series number '#4' in the title (would be a hashtag) - it is in the description
 fname = file_title(spec.get("file_title") or spec["title"])
 
 tags, total = [], 0

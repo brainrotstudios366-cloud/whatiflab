@@ -75,6 +75,51 @@
     "video": "ykoUmhVWF1I",
     "title": "98 · 97 = ? In 3 Sekunden im Kopf – der 100er-Trick #Shorts",
     "at": "2026-12-09T16:02:38.970633Z"
+   },
+   "1x8vAofi5sXkm4IJ6D04Bwh3BsG8mAl1F": {
+    "video": "mmfWEp1J07w",
+    "title": "Nach 20 % Rabatt nur 40 € – vorher 48 €? Fast alle liegen FALSCH #Shorts",
+    "at": "2026-12-10T09:03:42.113122Z",
+    "kind": "short",
+    "format": "",
+    "playlist": "",
+    "series": ""
+   },
+   "1xKfgW0-MhaZ4albjQo4lzfhSZZn2Xmxx": {
+    "video": "RH390uL3syY",
+    "title": "Textaufgaben mit Gleichungssystemen – 5 Rätsel vom leichten Level bis zum Boss 🧩",
+    "at": "2026-12-10T11:04:04.124532Z",
+    "kind": "long",
+    "format": "",
+    "playlist": "",
+    "series": ""
+   },
+   "1Ymxy1m_h4i7AI_wgPVbGFKiUffAkkftS": {
+    "video": "IhjLX5EwXvE",
+    "title": "2 Würfel: Chance auf eine 6 = 1/3? FALSCH! ❌ Fast alle addieren #7 #wahrscheinlichkeit #mathefehler",
+    "at": "2026-12-10T16:05:00.489031Z",
+    "kind": "short",
+    "format": "falsch",
+    "playlist": "Wahrscheinlichkeit",
+    "series": "Mathe-Fehler des Tages #7"
+   },
+   "1ZsrHRilmPqHi45lHLvnZKkS2CGDk-Xcq": {
+    "video": "zRZ5gVW3iP4",
+    "title": "68 · 9 = ? Im Kopf in 3 Sekunden – der Mal-9-Trick #4 #kopfrechnen #mathetricks",
+    "at": "2026-12-11T09:06:04.841694Z",
+    "kind": "short",
+    "format": "trick",
+    "playlist": "Kopfrechen-Tricks",
+    "series": "Kopfrechen-Trick #4"
+   },
+   "1-I5xp__HfrSxTDhDryDJFm6ybzycP3HP": {
+    "video": "bIczqogj2_8",
+    "title": "9 − 3 : ⅓ + 1 = 9? FALSCH! Fast alle teilen falsch #punktvorstrich #mathefehler",
+    "at": "2026-12-11T11:06:30.774506Z",
+    "kind": "short",
+    "format": "falsch",
+    "playlist": "Punkt vor Strich & Vorzeichen",
+    "series": "Mathe-Fehler des Tages #8"
    }
   },
   "kanal2": {
@@ -152,7 +197,66 @@
     "video": "-g2HQwDxzzs",
     "title": "50 + 50 − 25 × 0 + 2 + 2 = 4? WRONG! Most people miss this #Shorts",
     "at": "2026-12-09T16:02:43.731191Z"
+   },
+   "19ERm8F1EECkwFNlD6bh72MOEhUC08eFS": {
+    "video": "b8Pzkca2lIg",
+    "title": "How often do clock hands overlap in 12 hours? NOT 12! #Shorts",
+    "at": "2026-12-10T09:03:47.075949Z",
+    "kind": "short",
+    "format": "",
+    "playlist": "",
+    "series": ""
+   },
+   "1F73jjrJapsKlrDi36pQxVNNm2JAv80ky": {
+    "video": "WFfPpkBFiuM",
+    "title": "Square Roots in Your Head: Textbook vs. Shortcut (√5184 in 5 Seconds!)",
+    "at": "2026-12-10T11:04:25.029333Z",
+    "kind": "long",
+    "format": "",
+    "playlist": "",
+    "series": ""
+   },
+   "17GMd6oRVPSO8-z67npZl2B8AMPTBvah9": {
+    "video": "OFhcke7q1Wo",
+    "title": "15% of $48 in 2 seconds? The 10% + half trick #2 #percentages #mentalmath",
+    "at": "2026-12-11T09:06:09.699722Z",
+    "kind": "short",
+    "format": "trick",
+    "playlist": "Percentages",
+    "series": "Mental Math Trick #2"
+   },
+   "1vTq8n8XDfPRaa0YYU2QGRuVh2urW2nPz": {
+    "video": "mFdPS7suviA",
+    "title": "5 machines, 5 minutes, 5 widgets – 100 machines? Most say 100 minutes #6 #mathriddle #logicpuzzle",
+    "at": "2026-12-11T11:06:36.683378Z",
+    "kind": "short",
+    "format": "raetsel",
+    "playlist": "Math Riddles & Logic",
+    "series": "Math Riddle #6"
    }
+  }
+ },
+ "playlists": {
+  "kanal1": {
+   "Geometrie & Pythagoras": "PLZz-3Zemsccw",
+   "Punkt vor Strich & Vorzeichen": "PLTzNNS5ZrwoE",
+   "Prozentrechnung": "PLa2slYMm6SMw",
+   "Potenzen & Wurzeln": "PLf6480FUXmaA",
+   "Kopfrechen-Tricks": "PLFZluw8P1Ffs",
+   "Mathe-Rätsel & Logik": "PLSvZBAz0BXyg",
+   "Gleichungen & Funktionen": "PLOf2G1azNONE",
+   "Wahrscheinlichkeit": "PLXKuQcE0VPxI"
+  },
+  "kanal2": {
+   "Order of Operations (PEMDAS)": "PLL6H50D5zoao",
+   "Mental Math Tricks": "PLRsvBCci-ae0",
+   "Percentages": "PLEaHaY_FXdNs",
+   "Math Riddles & Logic": "PLdxvBAl-ycH0",
+   "Algebra & Equations": "PLLdHJ4Mx5T7A",
+   "Fractions": "PLR2PQ3Rpl6Oc",
+   "Money Math": "PLUgvlkREs3Zo",
+   "Probability": "PLWC4CLmpW7qY",
+   "Exponents & Roots": "PLUWLbQsfnnko"
   }
  }
 }

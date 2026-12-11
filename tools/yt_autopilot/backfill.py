@@ -47,7 +47,7 @@ for key, ch in CFG["channels"].items():
     json.dump(st, open(BF, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     # Shorts uploaded with a bare '#Shorts' title -> title gets the 3 topic hashtags from the description (max 10 per night)
     done_rt = st.setdefault("retitled", {}).setdefault(key, [])
-    todo = [v for v, t in vids if "#shorts" in t.lower() and v not in done_rt][:10]
+    todo = [v for v, t in vids if ("#shorts" in t.lower() and v not in done_rt) or re.search(r"#\d+\b", t)][:10]
     for vid in todo:
         try:
             sn = yt_call(tok, "GET", "videos", {"part": "snippet", "id": vid})["items"][0]["snippet"]
@@ -58,7 +58,7 @@ for key, ch in CFG["channels"].items():
                 body["snippet"]["title"] = nt
                 yt_call(tok, "PUT", "videos", {"part": "snippet"}, body)
                 log(f"[{ch['name']}] neuer Titel: {nt}")
-            done_rt.append(vid)
+            if vid not in done_rt: done_rt.append(vid)
         except Exception as e:
             log("FEHLER Titel", vid, str(e)[:160])
             if "quota" in str(e).lower(): break

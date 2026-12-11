@@ -207,6 +207,7 @@ def short_title(title, desc):
     """Shorts player shows the hashtags of the TITLE, not the description -> replace '#Shorts' by the 3 most specific
     topic hashtags from the description (e.g. '... #kopfrechnen #mathetricks #mathe'), within YouTube's 100 chars."""
     base = re.sub(r"\s*#shorts\b", "", title, flags=re.I).strip()
+    base = re.sub(r"\s*#\d+\b", "", base).strip()   # series numbers like '#4' would become a useless hashtag
     if len(re.findall(r"#\w+", base)) >= 2:
         return base[:100]
     tags = [h for h in re.findall(r"#\w+", desc) if h.lower() != "#shorts" and h.lower() not in base.lower()]
