@@ -156,6 +156,15 @@
     "format": "trick",
     "playlist": "Kopfrechen-Tricks",
     "series": "Kopfrechen-Trick #6"
+   },
+   "1Ojv2Ks_B9vQuYavCe4ayc7-B_cAPgjUk": {
+    "video": "SmFnzpUZD3s",
+    "title": "(2 + 8) / 2 = 8? FALSCH! Aus Summen kürzen #bruchrechnen #mathefehler",
+    "at": "2026-12-13T09:00:26.808359Z",
+    "kind": "short",
+    "format": "falsch",
+    "playlist": "Brüche – Fehler & Tricks",
+    "series": "Mathe-Fehler des Tages #10"
    }
   },
   "kanal2": {
@@ -287,6 +296,15 @@
     "format": "falsch",
     "playlist": "Percentages",
     "series": "Math Mistake of the Day #4"
+   },
+   "1bATn1JXo-yB4eya4jFLRZTGQfEViYkYO": {
+    "video": "180T0cG_hvc",
+    "title": "A clock strikes 6 in 5 seconds. How long for 12? Most say 10 #mathriddle #mathquiz",
+    "at": "2026-12-13T09:00:32.765827Z",
+    "kind": "short",
+    "format": "quiz",
+    "playlist": "Math Riddles & Logic",
+    "series": "Math Riddle #7"
    }
   }
  },
@@ -299,7 +317,8 @@
    "Kopfrechen-Tricks": "PLFZluw8P1Ffs",
    "Mathe-Rätsel & Logik": "PLSvZBAz0BXyg",
    "Gleichungen & Funktionen": "PLOf2G1azNONE",
-   "Wahrscheinlichkeit": "PLXKuQcE0VPxI"
+   "Wahrscheinlichkeit": "PLXKuQcE0VPxI",
+   "Brüche – Fehler & Tricks": "PLFNeSTT_2Dbo"
   },
   "kanal2": {
    "Order of Operations (PEMDAS)": "PLL6H50D5zoao",
