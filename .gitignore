@@ -9,3 +9,7 @@ node_modules/
 
 tools/yt_autopilot/_tmp/
 out/
+
+# worksheet build output
+projects/worksheets/**/*.html
+__pycache__/
