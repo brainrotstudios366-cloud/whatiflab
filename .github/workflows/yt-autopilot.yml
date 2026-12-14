@@ -50,9 +50,17 @@ jobs:
           while [ $(date +%s) -lt $end ]; do
             if [ $first = 1 ]; then FORCE=$FORCE_FIRST; else FORCE=false; fi; first=0
             FORCE=$FORCE python tools/yt_autopilot/upload.py || echo "Upload-Fehler (siehe oben)"
+            # nightly stats (GitHub often drops the yt-stats cron): once per day after 22:00 Vienna
+            today=$(TZ=Europe/Vienna date +%F); hour=$(TZ=Europe/Vienna date +%H)
+            last=$(python -c "import json;print(json.load(open('tools/yt_autopilot/stats.json'))['at'][:10])" 2>/dev/null || echo none)
+            if [ "$hour" -ge 22 ] && [ "$last" != "$(date -u +%F)" ]; then
+              python tools/yt_autopilot/stats.py || true
+              python tools/yt_autopilot/backfill.py || true
+              git add tools/yt_autopilot/stats.json tools/yt_autopilot/backfill.json
+            fi
             git add tools/yt_autopilot/state.json
             if ! git diff --cached --quiet; then
-              git commit -q -m "yt-autopilot: state update"
+              git commit -q -m "yt-autopilot: state/stats update"
               for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
             fi
             sleep 600
