@@ -201,6 +201,15 @@
     "format": "lang-fehler-countdown",
     "playlist": "Prozentrechnung",
     "series": ""
+   },
+   "1YLwre0z05MbXqpceT7GbDHyP0htsoZgD": {
+    "video": "kx269cJgK2k",
+    "title": "2 · 3² = 36? FALSCH! Potenz kommt vor Punkt #potenzen #mathefehler",
+    "at": "2026-12-15T09:04:36.904931Z",
+    "kind": "short",
+    "format": "falsch",
+    "playlist": "Potenzen & Wurzeln",
+    "series": "Mathe-Fehler des Tages #12"
    }
   },
   "kanal2": {
@@ -377,6 +386,15 @@
     "format": "falsch",
     "playlist": "Algebra & Equations",
     "series": "Math Mistake of the Day #5"
+   },
+   "1SOH_oXNoAwnA8y-aWooqx5R5vKM-8y5k": {
+    "video": "gpfdHoGmPCs",
+    "title": "3x + 5 = 20. What is 6x + 5? Most people say 40 #algebra #mathquiz",
+    "at": "2026-12-15T09:04:41.542957Z",
+    "kind": "short",
+    "format": "quiz",
+    "playlist": "Algebra & Equations",
+    "series": "Math Riddle #9"
    }
   }
  },
