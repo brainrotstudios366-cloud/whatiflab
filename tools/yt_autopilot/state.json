@@ -246,6 +246,15 @@
     "format": "lang-mythos-check",
     "playlist": "Gleichungen & Funktionen",
     "series": ""
+   },
+   "1YWwORE2PultP-HDZUcHBQdFvGMZUzIKu": {
+    "video": "ciobgrh7JIE",
+    "title": "x² = 25, also x = 5? FALSCH! Fast alle vergessen eine Lösung #quadratischegleichungen #mathefehler",
+    "at": "2026-12-17T09:08:37.443756Z",
+    "kind": "short",
+    "format": "falsch",
+    "playlist": "Gleichungen & Funktionen",
+    "series": "Mathe-Fehler des Tages #14"
    }
   },
   "kanal2": {
@@ -349,7 +358,8 @@
     "kind": "short",
     "format": "trick",
     "playlist": "Percentages",
-    "series": "Mental Math Trick #2"
+    "series": "Mental Math Trick #2",
+    "linked": "1pF79K3rvO0"
    },
    "1vTq8n8XDfPRaa0YYU2QGRuVh2urW2nPz": {
     "video": "mFdPS7suviA",
@@ -376,7 +386,8 @@
     "kind": "short",
     "format": "falsch",
     "playlist": "Percentages",
-    "series": "Math Mistake of the Day #4"
+    "series": "Math Mistake of the Day #4",
+    "linked": "1pF79K3rvO0"
    },
    "1bATn1JXo-yB4eya4jFLRZTGQfEViYkYO": {
     "video": "180T0cG_hvc",
@@ -467,6 +478,15 @@
     "format": "quiz",
     "playlist": "Math Riddles & Logic",
     "series": "Math Riddle #11"
+   },
+   "13ZnyfRJGtR0TXsCIfUt0v1M6_9PZjbLz": {
+    "video": "1pF79K3rvO0",
+    "title": "Percentages: Percent Change, Multipliers & Reverse Percentages (GCSE & SAT, with Practice)",
+    "at": "2026-12-17T09:08:50.158044Z",
+    "kind": "long",
+    "format": "long",
+    "playlist": "Percentages",
+    "series": ""
    }
   }
  },
