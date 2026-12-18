@@ -33,11 +33,12 @@ derselben Playlist. Danach legt es die Drive-Dateien in den Papierkorb. Jeden Ab
   Grund: lange Videos hatten bisher Ø 25–90 Aufrufe; weniger Masse = weniger Risiko „inauthentic content“, dafür jedes gezielt auf ein Suchthema.
   Pro Kanal ≈ 14 Shorts + 3 lange/Woche. Uploader max. 5/Tag (API-Kontingent inkl. Playlist/Kommentar). Keine `.srt` hochladen (Untertitel eingebrannt).
 
-## Was funktioniert (Daten 09.12.2026 – `perf.py` zeigt den aktuellen Stand)
-- Wurzelwerk.Mathe: `falsch` Ø ≈ 990 Aufrufe ≫ `trick` ≈ 700 ≫ Story/Alltag/Rätsel lang ≈ 260–290. Kurz + FALSCH-Stempel gewinnt.
-- RootWork Math: alle kurzen Formate ≈ 1.150–1.400; Rätsel mit Kommentar-Frage bringt die meisten Kommentare (Schachbrett: 18).
+## Was funktioniert (Daten 18.12.2026 – `perf.py` zeigt den aktuellen Stand)
+- Wurzelwerk.Mathe: **Kopfrechen-Trick** Ø ≈ 1.000 Aufrufe (21·19, 24·15, 47·101, 43·47 je 1.050–1.260) ≫ `falsch` ≈ 400 (fällt: 196–620). → Bis auf Weiteres **beide** DE-Shorts als Kopfrechen-Trick (verschiedene Tricks, leicht + schwer); `falsch` höchstens 1×/Woche.
+- RootWork Math: Rätsel mit „Most people say …“ und FALSCH/WRONG gleich stark ≈ 850–1.050; Rätsel bringen die meisten Kommentare. Mix beibehalten.
+- Shorts ≤ 30 s laufen am besten; > 40 s klar schwächer.
 - Abo-Quote nur ≈ 0,1 % → Serien, Playlists, Abo-Satz am Ende, Link zum langen Video.
-- Lange Videos laufen nur über die Suche → Suchtitel statt kreativer Titel.
+- Lange Videos laufen nur über die Suche (bisher 2–15 Aufrufe in der ersten Woche) → Suchtitel statt kreativer Titel; Bewertung Ende Dezember.
 
 ## Ablauf
 ### 0. Setup
