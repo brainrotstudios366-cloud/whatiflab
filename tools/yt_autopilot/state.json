@@ -292,6 +292,15 @@
     "format": "lang-lehrer-vs-schueler",
     "playlist": "Gleichungen & Funktionen",
     "series": ""
+   },
+   "1LZwreAE0p5qUPfvgvl3AAq89rvE_KcR8": {
+    "video": "8xWnN41eTXY",
+    "title": "1 Pizza 32 cm = 2 Pizzen 16 cm? FALSCH! Fast alle irren sich #kreisfläche #mathefehler",
+    "at": "2026-12-19T09:03:47.325705Z",
+    "kind": "short",
+    "format": "falsch",
+    "playlist": "Geometrie & Pythagoras",
+    "series": "Mathe-Fehler des Tages #16"
    }
   },
   "kanal2": {
@@ -478,7 +487,8 @@
     "kind": "short",
     "format": "quiz",
     "playlist": "Algebra & Equations",
-    "series": "Math Riddle #9"
+    "series": "Math Riddle #9",
+    "linked": "i6qD3_0BJfw"
    },
    "1zCHLcXfGBlP0l_BO0q6EhLFh_o6EljKb": {
     "video": "rkm3yJIC1Os",
@@ -505,7 +515,8 @@
     "kind": "short",
     "format": "falsch",
     "playlist": "Algebra & Equations",
-    "series": "Math Mistake of the Day #6"
+    "series": "Math Mistake of the Day #6",
+    "linked": "i6qD3_0BJfw"
    },
    "1Z8uKRxs2eZnPXUEUHvWE_r19PcEw0loG": {
     "video": "IQjWn3IEwns",
@@ -550,7 +561,8 @@
     "kind": "short",
     "format": "falsch",
     "playlist": "Algebra & Equations",
-    "series": "Math Mistake of the Day #7"
+    "series": "Math Mistake of the Day #7",
+    "linked": "i6qD3_0BJfw"
    },
    "1llLoG4kdTMRcChIwk9rNGRhljqGOeK1w": {
     "video": "zlWmXGD1XMM",
@@ -560,6 +572,15 @@
     "format": "quiz",
     "playlist": "Math Riddles & Logic",
     "series": "Math Riddle #13"
+   },
+   "10rHQS5N3RMK5oOV1pOe2wHKL2_yc7mbg": {
+    "video": "i6qD3_0BJfw",
+    "title": "Slope of a Line & y = mx + b – Step by Step (GCSE & SAT, with Practice)",
+    "at": "2026-12-19T09:03:58.312605Z",
+    "kind": "long",
+    "format": "lang-level-system",
+    "playlist": "Algebra & Equations",
+    "series": ""
    }
   }
  },
