@@ -505,7 +505,8 @@
     "kind": "short",
     "format": "falsch",
     "playlist": "Algebra & Equations",
-    "series": "Math Mistake of the Day #5"
+    "series": "Math Mistake of the Day #5",
+    "linked": "SBtJ9D6yGi0"
    },
    "1SOH_oXNoAwnA8y-aWooqx5R5vKM-8y5k": {
     "video": "gpfdHoGmPCs",
@@ -634,7 +635,8 @@
     "kind": "short",
     "format": "falsch",
     "playlist": "Algebra & Equations",
-    "series": "Math Mistake of the Day #8"
+    "series": "Math Mistake of the Day #8",
+    "linked": "SBtJ9D6yGi0"
    },
    "1HpNwB6n8jdNbo3IQIq5sReO1XX_J_PHQ": {
     "video": "h4iE7jPqm7c",
@@ -644,6 +646,15 @@
     "format": "quiz",
     "playlist": "Math Riddles & Logic",
     "series": "Math Riddle #15"
+   },
+   "11Kz03ZPMXJvU5pzYlz1gdrO13YbjZN1K": {
+    "video": "SBtJ9D6yGi0",
+    "title": "Simultaneous Equations – Substitution & Elimination Step by Step (GCSE & SAT)",
+    "at": "2026-12-20T16:07:30.917874Z",
+    "kind": "long",
+    "format": "alltags-story",
+    "playlist": "Algebra & Equations",
+    "series": ""
    }
   }
  },
