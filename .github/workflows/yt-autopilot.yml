@@ -42,6 +42,7 @@ jobs:
           DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
           CHANNEL: ${{ github.event.inputs.channel || 'beide' }}
           FORCE_FIRST: ${{ github.event.inputs.force || 'false' }}
+          PAGES_BRANCH: ccr-16e2688a-4mgjuf   # GitHub-Pages-Quelle (Settings -> Pages); "" wenn auf main /docs umgestellt
         run: |
           git config user.name "yt-autopilot"
           git config user.email "yt-autopilot@users.noreply.github.com"
@@ -66,6 +67,7 @@ jobs:
               git commit -q -m "yt-autopilot: state/stats update"
               for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
             fi
+            bash tools/lernpakete/mirror_pages.sh || echo "Pages-Spiegel-Fehler"
             sleep 600
           done
       - name: Naechste Schleife starten

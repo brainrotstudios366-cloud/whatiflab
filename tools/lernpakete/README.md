@@ -3,7 +3,7 @@
 Ziel: mehr Abos. Jedes Video verlinkt ein kostenloses PDF-Lernpaket (Erklärung, Musterbeispiele, ~20 Übungen, alle Lösungen, Spickzettel).
 Kein Verkauf, keine Anmeldung, kein Name des Owners – nur die Marken Wurzelwerk (DE) / RootWork (EN).
 
-Öffentlich (GitHub Pages aus `docs/`):
+Öffentlich (GitHub Pages; Quelle ist derzeit der Branch `ccr-16e2688a-4mgjuf` /docs, `mirror_pages.sh` spiegelt main/docs dorthin):
 - DE-Übersicht: https://brainrotstudios366-cloud.github.io/whatiflab/lernpakete/
 - EN-Übersicht: https://brainrotstudios366-cloud.github.io/whatiflab/study-packs/
 - PDFs: `…/whatiflab/lernpakete/<slug>.pdf`
