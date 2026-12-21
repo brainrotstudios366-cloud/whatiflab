@@ -209,7 +209,8 @@
     "kind": "short",
     "format": "falsch",
     "playlist": "Potenzen & Wurzeln",
-    "series": "Mathe-Fehler des Tages #12"
+    "series": "Mathe-Fehler des Tages #12",
+    "linked": "BOP_Mwzfea4"
    },
    "1vJkxlowJ_wvA2SmP7E33dvVaP73kmLm8": {
     "video": "lWqI6XMGJ5A",
@@ -227,7 +228,8 @@
     "kind": "short",
     "format": "falsch",
     "playlist": "Potenzen & Wurzeln",
-    "series": "Mathe-Fehler des Tages #13"
+    "series": "Mathe-Fehler des Tages #13",
+    "linked": "BOP_Mwzfea4"
    },
    "1LmV0rp0dgtUMEcJ5kGdz-zcMXjwdSLLB": {
     "video": "2IcM_mYEO58",
@@ -336,7 +338,8 @@
     "kind": "short",
     "format": "falsch",
     "playlist": "Potenzen & Wurzeln",
-    "series": "Mathe-Fehler des Tages #18"
+    "series": "Mathe-Fehler des Tages #18",
+    "linked": "BOP_Mwzfea4"
    },
    "1wyNYXoueaT_TLvF66Cvf0xkykHUw_6x7": {
     "video": "bLOMGVnaffs",
@@ -346,6 +349,15 @@
     "format": "trick",
     "playlist": "Kopfrechen-Tricks",
     "series": "Kopfrechen-Trick #15"
+   },
+   "10MNAKeJYTSXH3DGMQFJKQewL-pdp7qIq": {
+    "video": "BOP_Mwzfea4",
+    "title": "Potenzgesetze einfach erklärt – alle 5 Regeln (Klasse 9, mit Übungen)",
+    "at": "2026-12-21T16:00:49.230285Z",
+    "kind": "long",
+    "format": "lang-klassiker-3-uebungen",
+    "playlist": "Potenzen & Wurzeln",
+    "series": ""
    }
   },
   "kanal2": {
