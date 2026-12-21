@@ -1,0 +1,40 @@
+{
+ "packs": [
+  {
+   "slug": "lineare-funktionen",
+   "channel": "kanal1",
+   "lang": "de",
+   "playlist": "Gleichungen & Funktionen",
+   "title": "Lineare Funktionen",
+   "file": "lineare-funktionen.pdf",
+   "date": "2026-12-18"
+  },
+  {
+   "slug": "kopfrechen-tricks",
+   "channel": "kanal1",
+   "lang": "de",
+   "playlist": "Kopfrechen-Tricks",
+   "title": "Kopfrechen-Tricks",
+   "file": "kopfrechen-tricks.pdf",
+   "date": "2026-12-21"
+  },
+  {
+   "slug": "linear-functions",
+   "channel": "kanal2",
+   "lang": "en",
+   "playlist": "Algebra & Equations",
+   "title": "Linear Functions",
+   "file": "linear-functions.pdf",
+   "date": "2026-12-18"
+  },
+  {
+   "slug": "mental-math-tricks",
+   "channel": "kanal2",
+   "lang": "en",
+   "playlist": "Mental Math Tricks",
+   "title": "Mental Math Tricks",
+   "file": "mental-math-tricks.pdf",
+   "date": "2026-12-21"
+  }
+ ]
+}

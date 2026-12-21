@@ -3,9 +3,10 @@
 Runs from the nightly stats workflow, max LIMIT videos per channel per run (YouTube quota). Progress in state.json 'sorted'."""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from upload import access_token, load_state, get_playlist, add_to_playlist, yt_call, short_title, CFG, HERE, log
+from upload import access_token, load_state, get_playlist, add_to_playlist, yt_call, short_title, CFG, HERE, log, packs
 
 LIMIT = int(os.environ.get("BACKFILL_LIMIT", "15"))
+PACK_LIMIT = int(os.environ.get("PACK_LIMIT", "6"))   # descriptions per channel per night that get the study-pack link
 BF = os.path.join(HERE, "backfill.json")   # own file: the upload loop commits state.json at the same time
 try:
     st = json.load(open(BF, encoding="utf-8"))
@@ -62,4 +63,33 @@ for key, ch in CFG["channels"].items():
         except Exception as e:
             log("FEHLER Titel", vid, str(e)[:160])
             if "quota" in str(e).lower(): break
+    # study-pack link (📘 line) into older descriptions: long videos first, then newest shorts; max PACK_LIMIT per night
+    if packs:
+        linked = st.setdefault("packlinked", {}).setdefault(key, {})
+        order = [v for v, _ in vids if in_state.get(v, {}).get("kind") == "long"] + [v for v, _ in vids]
+        m, seen = 0, set()
+        for vid in order:
+            if vid in seen or m >= PACK_LIMIT:
+                continue
+            seen.add(vid)
+            title = dict(vids).get(vid, "")
+            pl = in_state.get(vid, {}).get("playlist") or next((nm for nm, rx in rules if re.search(rx, title, re.I)), "")
+            line = packs.link_line(key, pl)
+            if linked.get(vid) == line:
+                continue
+            try:
+                sn = yt_call(tok, "GET", "videos", {"part": "snippet", "id": vid})["items"][0]["snippet"]
+                nd = packs.put_line(sn.get("description", ""), line)[:4900]
+                if nd != sn.get("description", ""):
+                    body = {"id": vid, "snippet": {k: sn[k] for k in ("title", "description", "categoryId", "tags",
+                            "defaultLanguage", "defaultAudioLanguage") if k in sn}}
+                    body["snippet"]["description"] = nd
+                    yt_call(tok, "PUT", "videos", {"part": "snippet"}, body)
+                    m += 1
+                linked[vid] = line
+            except Exception as e:
+                log("FEHLER Lernpaket-Link", vid, str(e)[:160])
+                if "quota" in str(e).lower(): break
+        log(f"[{ch['name']}] Lernpaket-Link in {m} Beschreibung(en) ergaenzt, offen: {sum(1 for v, _ in vids if v not in linked)}")
+        json.dump(st, open(BF, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     log(f"[{ch['name']}] {n} einsortiert, noch offen: {sum(1 for v, _ in vids if v not in sorted_)}")

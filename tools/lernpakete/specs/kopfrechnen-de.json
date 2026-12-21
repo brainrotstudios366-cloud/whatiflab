@@ -1,0 +1,79 @@
+{
+  "lang": "de", "channel": "kanal1", "playlist": "Kopfrechen-Tricks", "slug": "kopfrechen-tricks",
+  "title": "Kopfrechen-Tricks", "subtitle": "Das komplette Lernpaket",
+  "tagline": "6 Tricks • Musterbeispiele • 20 Übungen • alle Lösungen",
+  "audience": "Für alle ab der 5. Schulstufe – und für jeden, der schneller rechnen will",
+  "sections": [
+    {"heading": "Mal 5 und mal 25", "blocks": [
+      {"p": "Mal 5 ist dasselbe wie <b>mal 10 und dann halbieren</b>, denn 5 = 10 : 2. Mal 25 ist <b>mal 100 und dann durch 4</b>, denn 25 = 100 : 4."},
+      {"formula": "x · 5 = x · 10 : 2"},
+      {"formula": "x · 25 = x · 100 : 4"},
+      {"box": "example", "title": "Musterbeispiel", "lines": ["48 · 5 = 480 : 2 = <b>240</b>", "36 · 25 = 3600 : 4 = <b>900</b>"],
+       "checks": ["48*5 == 240", "36*25 == 900"]}
+    ]},
+    {"heading": "Mal 11", "blocks": [
+      {"p": "Bei einer zweistelligen Zahl schreibst du die beiden Ziffern auseinander und setzt ihre <b>Summe in die Mitte</b>."},
+      {"box": "example", "title": "Musterbeispiel", "lines": ["26 · 11: 2 _ 6, in die Mitte 2 + 6 = 8 → <b>286</b>"], "checks": ["26*11 == 286"]},
+      {"box": "warn", "title": "Achtung, Übertrag!", "lines": ["Ist die Summe 10 oder mehr, kommt die Eins zur vorderen Ziffer dazu.", "78 · 11: 7 + 8 = 15 → 7+1 | 5 | 8 = <b>858</b>"], "checks": ["78*11 == 858"]}
+    ]},
+    {"heading": "Quadrate von Zahlen mit Endziffer 5", "blocks": [
+      {"p": "Nimm die Zahl vor der 5, multipliziere sie mit ihrem <b>Nachfolger</b> und hänge <b>25</b> an."},
+      {"box": "example", "title": "Musterbeispiel", "lines": ["35²: 3 · 4 = 12, dann 25 anhängen → <b>1225</b>", "105²: 10 · 11 = 110 → <b>11025</b>"],
+       "checks": ["35**2 == 1225", "105**2 == 11025"]},
+      {"box": "tip", "title": "Gleiche Zehner, Einer ergeben zusammen 10", "lines": ["Der Trick klappt auch bei 62 · 68 (6 = 6 und 2 + 8 = 10): 6 · 7 = 42, dann 2 · 8 = 16 anhängen → <b>4216</b>.", "Wichtig: Das Einer-Produkt immer zweistellig schreiben (1 · 9 = 09)."],
+       "checks": ["62*68 == 4216", "41*49 == 2009"]}
+    ]},
+    {"heading": "Zahlen knapp unter 100", "blocks": [
+      {"p": "Schreib auf, wie weit beide Zahlen von 100 entfernt sind. Vorne steht 100 minus <b>beide Abstände</b>, hinten das <b>Produkt der Abstände</b> (zweistellig)."},
+      {"box": "example", "title": "Musterbeispiel", "lines": ["97 · 96: Abstände 3 und 4", "vorne: 100 − 3 − 4 = 93, hinten: 3 · 4 = 12 → <b>9312</b>"], "checks": ["97*96 == 9312"]},
+      {"p": "Knapp <b>über</b> 100 geht es genauso, nur mit Plus: 103 · 104 → 100 + 3 + 4 = 107, 3 · 4 = 12 → 10712."}
+    ]},
+    {"heading": "Der Plus-Minus-Trick", "blocks": [
+      {"p": "Liegen zwei Zahlen <b>gleich weit</b> links und rechts von einer runden Zahl, rechnest du: runde Zahl zum Quadrat minus Abstand zum Quadrat."},
+      {"formula": "(a − b) · (a + b) = a² − b²"},
+      {"box": "example", "title": "Musterbeispiel", "lines": ["48 · 52 = (50 − 2) · (50 + 2) = 2500 − 4 = <b>2496</b>"], "checks": ["48*52 == 2496", "(50-2)*(50+2) == 50**2 - 2**2"]}
+    ]}
+  ],
+  "exercises": [
+    {"group": "A) Mal 5 und mal 25", "items": [
+      {"q": "64 · 5", "a": "640 : 2 = 320", "check": "64*5 == 320"},
+      {"q": "84 · 25", "a": "8400 : 4 = 2100", "check": "84*25 == 2100"},
+      {"q": "126 · 5", "a": "1260 : 2 = 630", "check": "126*5 == 630"},
+      {"q": "48 · 25", "a": "4800 : 4 = 1200", "check": "48*25 == 1200"}
+    ]},
+    {"group": "B) Mal 11", "items": [
+      {"q": "54 · 11", "a": "5 | 5+4 | 4 = 594", "check": "54*11 == 594"},
+      {"q": "36 · 11", "a": "3 | 3+6 | 6 = 396", "check": "36*11 == 396"},
+      {"q": "95 · 11", "a": "9+5 = 14 → 9+1 | 4 | 5 = 1045", "check": "95*11 == 1045"},
+      {"q": "67 · 11", "a": "6+7 = 13 → 6+1 | 3 | 7 = 737", "check": "67*11 == 737"}
+    ]},
+    {"group": "C) Endziffer 5 und Einer-Summe 10", "items": [
+      {"q": "75²", "a": "7 · 8 = 56, 25 anhängen → 5625", "check": "75**2 == 5625"},
+      {"q": "45²", "a": "4 · 5 = 20 → 2025", "check": "45**2 == 2025"},
+      {"q": "84 · 86", "a": "8 · 9 = 72, 4 · 6 = 24 → 7224", "check": "84*86 == 7224"},
+      {"q": "71 · 79", "a": "7 · 8 = 56, 1 · 9 = 09 → 5609", "check": "71*79 == 5609"}
+    ]},
+    {"group": "D) Knapp an 100", "items": [
+      {"q": "98 · 93", "a": "100 − 2 − 7 = 91, 2 · 7 = 14 → 9114", "check": "98*93 == 9114"},
+      {"q": "99 · 95", "a": "100 − 1 − 5 = 94, 1 · 5 = 05 → 9405", "check": "99*95 == 9405"},
+      {"q": "96 · 94", "a": "100 − 4 − 6 = 90, 4 · 6 = 24 → 9024", "check": "96*94 == 9024"},
+      {"q": "102 · 107", "a": "100 + 2 + 7 = 109, 2 · 7 = 14 → 10914", "check": "102*107 == 10914"}
+    ]},
+    {"group": "E) Plus-Minus-Trick", "items": [
+      {"q": "39 · 41", "a": "40² − 1² = 1600 − 1 = 1599", "check": "39*41 == 1599"},
+      {"q": "57 · 63", "a": "60² − 3² = 3600 − 9 = 3591", "check": "57*63 == 3591"},
+      {"q": "28 · 32", "a": "30² − 2² = 900 − 4 = 896", "check": "28*32 == 896"},
+      {"q": "195 · 205", "a": "200² − 5² = 40000 − 25 = 39975", "check": "195*205 == 39975"}
+    ]}
+  ],
+  "cheatsheet": [
+    ["· 5", "· 10, dann halbieren"],
+    ["· 25", "· 100, dann durch 4"],
+    ["· 11 (zweistellig)", "Ziffern auseinander, Summe in die Mitte (Übertrag beachten)"],
+    ["…5²", "Zahl vor der 5 · Nachfolger, dann 25 anhängen"],
+    ["Gleiche Zehner, Einer = 10", "Zehner · (Zehner + 1), dann Einer · Einer zweistellig anhängen"],
+    ["Knapp unter 100", "100 − beide Abstände | Abstand · Abstand"],
+    ["Gleich weit von runder Zahl", "(a − b)(a + b) = a² − b²"]
+  ],
+  "outro": "Jeden Tag neue Mathe-Tricks auf YouTube: Wurzelwerk.Mathe. Viel Erfolg beim nächsten Test!"
+}

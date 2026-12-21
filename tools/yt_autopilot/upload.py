@@ -15,6 +15,11 @@ recorded in state.json so nothing is ever uploaded twice.
 import datetime, json, os, re, sys, time, uuid
 from zoneinfo import ZoneInfo
 import requests
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lernpakete"))
+try:
+    import packs   # free study packs (GitHub Pages) -> link in every description
+except Exception:  # never block uploads because of the study packs
+    packs = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
@@ -319,6 +324,11 @@ def process_channel(key, ch, drive_tok, st, tmp):
         elif pl_id:
             desc = desc + "\n\n" + {"de": "▶ Mehr dazu: ", "en": "▶ More like this: "}[lang if lang in ("de", "en") else "en"] + \
                 f"https://www.youtube.com/playlist?list={pl_id}"
+    if packs:
+        try:
+            desc = packs.put_line(desc, packs.link_line(key, playlist))
+        except Exception as e:
+            log("  (Lernpaket-Link nicht moeglich:", str(e)[:200], ")")
     if kind == "short":
         title = short_title(title, desc)
     # no visible AI note in the description (owner's wish) - the official containsSyntheticMedia flag stays set
@@ -340,9 +350,16 @@ def process_channel(key, ch, drive_tok, st, tmp):
             add_to_playlist(yt_tok, pl_id, vid); log("  Playlist:", playlist)
         except Exception as e:
             log("  (Playlist-Eintrag fehlgeschlagen:", str(e)[:200], ")")
-    if side_meta.get("comment"):
+    comment = side_meta.get("comment", "")
+    if packs:
         try:
-            post_comment(yt_tok, vid, side_meta["comment"]); log("  Kommentar gepostet")
+            line = packs.link_line(key, playlist)
+            comment = (comment + "\n\n" + line).strip() if (comment or kind == "long") else comment
+        except Exception:
+            pass
+    if comment:
+        try:
+            post_comment(yt_tok, vid, comment); log("  Kommentar gepostet")
         except Exception as e:
             log("  (Kommentar fehlgeschlagen:", str(e)[:200], ")")
     if kind == "long" and playlist:

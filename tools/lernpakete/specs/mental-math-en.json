@@ -1,0 +1,79 @@
+{
+  "lang": "en", "channel": "kanal2", "playlist": "Mental Math Tricks", "slug": "mental-math-tricks",
+  "title": "Mental Math Tricks", "subtitle": "The Complete Study Pack",
+  "tagline": "6 tricks • worked examples • 20 exercises • all solutions",
+  "audience": "For grade 5 and up – and for anyone who wants to calculate faster",
+  "sections": [
+    {"heading": "Times 5 and times 25", "blocks": [
+      {"p": "Times 5 is the same as <b>times 10, then halve</b>, because 5 = 10 ÷ 2. Times 25 is <b>times 100, then divide by 4</b>, because 25 = 100 ÷ 4."},
+      {"formula": "x × 5 = x × 10 ÷ 2"},
+      {"formula": "x × 25 = x × 100 ÷ 4"},
+      {"box": "example", "title": "Worked example", "lines": ["48 × 5 = 480 ÷ 2 = <b>240</b>", "36 × 25 = 3600 ÷ 4 = <b>900</b>"],
+       "checks": ["48*5 == 240", "36*25 == 900"]}
+    ]},
+    {"heading": "Times 11", "blocks": [
+      {"p": "For a two-digit number, split the two digits apart and put their <b>sum in the middle</b>."},
+      {"box": "example", "title": "Worked example", "lines": ["26 × 11: 2 _ 6, middle 2 + 6 = 8 → <b>286</b>"], "checks": ["26*11 == 286"]},
+      {"box": "warn", "title": "Watch out: carry!", "lines": ["If the sum is 10 or more, add the 1 to the front digit.", "78 × 11: 7 + 8 = 15 → 7+1 | 5 | 8 = <b>858</b>"], "checks": ["78*11 == 858"]}
+    ]},
+    {"heading": "Squaring numbers that end in 5", "blocks": [
+      {"p": "Take the number in front of the 5, multiply it by the <b>next number up</b>, then write <b>25</b> after it."},
+      {"box": "example", "title": "Worked example", "lines": ["35²: 3 × 4 = 12, then add 25 → <b>1225</b>", "105²: 10 × 11 = 110 → <b>11025</b>"],
+       "checks": ["35**2 == 1225", "105**2 == 11025"]},
+      {"box": "tip", "title": "Same tens digit, ones digits add up to 10", "lines": ["The trick also works for 62 × 68 (6 = 6 and 2 + 8 = 10): 6 × 7 = 42, then add 2 × 8 = 16 → <b>4216</b>.", "Important: always write the ones product with two digits (1 × 9 = 09)."],
+       "checks": ["62*68 == 4216", "41*49 == 2009"]}
+    ]},
+    {"heading": "Numbers just below 100", "blocks": [
+      {"p": "Write down how far each number is from 100. The front part is 100 minus <b>both distances</b>, the back part is the <b>product of the distances</b> (two digits)."},
+      {"box": "example", "title": "Worked example", "lines": ["97 × 96: distances 3 and 4", "front: 100 − 3 − 4 = 93, back: 3 × 4 = 12 → <b>9312</b>"], "checks": ["97*96 == 9312"]},
+      {"p": "Just <b>above</b> 100 works the same way with plus: 103 × 104 → 100 + 3 + 4 = 107, 3 × 4 = 12 → 10712."}
+    ]},
+    {"heading": "The plus-minus trick", "blocks": [
+      {"p": "If two numbers are <b>equally far</b> below and above a round number: round number squared minus distance squared."},
+      {"formula": "(a − b) × (a + b) = a² − b²"},
+      {"box": "example", "title": "Worked example", "lines": ["48 × 52 = (50 − 2) × (50 + 2) = 2500 − 4 = <b>2496</b>"], "checks": ["48*52 == 2496", "(50-2)*(50+2) == 50**2 - 2**2"]}
+    ]}
+  ],
+  "exercises": [
+    {"group": "A) Times 5 and times 25", "items": [
+      {"q": "64 × 5", "a": "640 ÷ 2 = 320", "check": "64*5 == 320"},
+      {"q": "84 × 25", "a": "8400 ÷ 4 = 2100", "check": "84*25 == 2100"},
+      {"q": "126 × 5", "a": "1260 ÷ 2 = 630", "check": "126*5 == 630"},
+      {"q": "48 × 25", "a": "4800 ÷ 4 = 1200", "check": "48*25 == 1200"}
+    ]},
+    {"group": "B) Times 11", "items": [
+      {"q": "54 × 11", "a": "5 | 5+4 | 4 = 594", "check": "54*11 == 594"},
+      {"q": "36 × 11", "a": "3 | 3+6 | 6 = 396", "check": "36*11 == 396"},
+      {"q": "95 × 11", "a": "9+5 = 14 → 9+1 | 4 | 5 = 1045", "check": "95*11 == 1045"},
+      {"q": "67 × 11", "a": "6+7 = 13 → 6+1 | 3 | 7 = 737", "check": "67*11 == 737"}
+    ]},
+    {"group": "C) Ending in 5 and ones adding to 10", "items": [
+      {"q": "75²", "a": "7 × 8 = 56, add 25 → 5625", "check": "75**2 == 5625"},
+      {"q": "45²", "a": "4 × 5 = 20 → 2025", "check": "45**2 == 2025"},
+      {"q": "84 × 86", "a": "8 × 9 = 72, 4 × 6 = 24 → 7224", "check": "84*86 == 7224"},
+      {"q": "71 × 79", "a": "7 × 8 = 56, 1 × 9 = 09 → 5609", "check": "71*79 == 5609"}
+    ]},
+    {"group": "D) Close to 100", "items": [
+      {"q": "98 × 93", "a": "100 − 2 − 7 = 91, 2 × 7 = 14 → 9114", "check": "98*93 == 9114"},
+      {"q": "99 × 95", "a": "100 − 1 − 5 = 94, 1 × 5 = 05 → 9405", "check": "99*95 == 9405"},
+      {"q": "96 × 94", "a": "100 − 4 − 6 = 90, 4 × 6 = 24 → 9024", "check": "96*94 == 9024"},
+      {"q": "102 × 107", "a": "100 + 2 + 7 = 109, 2 × 7 = 14 → 10914", "check": "102*107 == 10914"}
+    ]},
+    {"group": "E) Plus-minus trick", "items": [
+      {"q": "39 × 41", "a": "40² − 1² = 1600 − 1 = 1599", "check": "39*41 == 1599"},
+      {"q": "57 × 63", "a": "60² − 3² = 3600 − 9 = 3591", "check": "57*63 == 3591"},
+      {"q": "28 × 32", "a": "30² − 2² = 900 − 4 = 896", "check": "28*32 == 896"},
+      {"q": "195 × 205", "a": "200² − 5² = 40000 − 25 = 39975", "check": "195*205 == 39975"}
+    ]}
+  ],
+  "cheatsheet": [
+    ["× 5", "× 10, then halve"],
+    ["× 25", "× 100, then divide by 4"],
+    ["× 11 (two digits)", "split the digits, sum in the middle (watch the carry)"],
+    ["…5²", "number before the 5 × next number, then add 25"],
+    ["Same tens, ones add to 10", "tens × (tens + 1), then ones × ones as two digits"],
+    ["Just below 100", "100 − both distances | distance × distance"],
+    ["Equally far from a round number", "(a − b)(a + b) = a² − b²"]
+  ],
+  "outro": "New math tricks every day on YouTube: RootWork Math. Good luck on your next test!"
+}

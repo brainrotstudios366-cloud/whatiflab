@@ -152,3 +152,8 @@ NICHT stärker komprimieren. Der Uploader auf GitHub setzt die Teile wieder zusa
   „⚠️ YT-Autopilot Problem:“ + kurze Ursache auf Deutsch + was trotzdem geklappt hat; zusätzlich `PushNotification` (falls verfügbar) mit derselben Kurzinfo.
   Nie still abbrechen.
 - Nichts committen/pushen (Lauf ist zustandslos, Zustand liegt in Drive). Keine mp4/wav ins Repo.
+
+## Gratis-Lernpakete (seit 21.12.2026)
+Jedes Video verlinkt ein kostenloses PDF-Lernpaket (📘-Zeile in Beschreibung + Kommentar), Ziel: Abo-Quote rauf.
+Wöchentliche Aufgabe „Lernpaket-Autopilot“ erzeugt je Kanal ein Paket, die Upload-Schleife veröffentlicht es über GitHub Pages.
+Alles Weitere: `tools/lernpakete/README.md`. Neue Videos brauchen dafür nichts – der Link kommt automatisch über die PLAYLIST-Zeile.

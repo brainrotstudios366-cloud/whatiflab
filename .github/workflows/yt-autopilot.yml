@@ -50,6 +50,9 @@ jobs:
           while [ $(date +%s) -lt $end ]; do
             if [ $first = 1 ]; then FORCE=$FORCE_FIRST; else FORCE=false; fi; first=0
             FORCE=$FORCE python tools/yt_autopilot/upload.py || echo "Upload-Fehler (siehe oben)"
+            # free study packs: publish new PDFs from Drive "Lernpakete (Autopilot)" to GitHub Pages (docs/)
+            python tools/lernpakete/sync.py || echo "Lernpaket-Sync-Fehler (siehe oben)"
+            git add docs/lernpakete docs/study-packs tools/lernpakete/registry.json 2>/dev/null || true
             # nightly stats (GitHub often drops the yt-stats cron): once per day after 22:00 Vienna
             today=$(TZ=Europe/Vienna date +%F); hour=$(TZ=Europe/Vienna date +%H)
             last=$(python -c "import json;print(json.load(open('tools/yt_autopilot/stats.json'))['at'][:10])" 2>/dev/null || echo none)
