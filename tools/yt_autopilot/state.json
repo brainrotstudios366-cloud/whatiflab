@@ -385,6 +385,15 @@
     "format": "falsch",
     "playlist": "Brüche – Fehler & Tricks",
     "series": "Mathe-Fehler des Tages #20"
+   },
+   "1uJ0_kxK4kkVO_psh4P0S906ad6W4fdrY": {
+    "video": "fJpYcb74dOk",
+    "title": "37 · 24 = ? Im Kopf in 3 Sekunden – der 111er-Trick #kopfrechnen #mathetricks",
+    "at": "2026-12-23T11:09:09.877919Z",
+    "kind": "short",
+    "format": "trick",
+    "playlist": "Kopfrechen-Tricks",
+    "series": "Kopfrechen-Trick #17"
    }
   },
   "kanal2": {
@@ -738,7 +747,8 @@
     "kind": "short",
     "format": "falsch",
     "playlist": "Fractions",
-    "series": "Math Mistake of the Day #9"
+    "series": "Math Mistake of the Day #9",
+    "linked": "fkppufIdvc8"
    },
    "1iM06iF8k6QzYEo3nqCWa2UPLHq2GGLWh": {
     "video": "ZvG_dt-DIMY",
@@ -766,6 +776,15 @@
     "format": "raetsel",
     "playlist": "Math Riddles & Logic",
     "series": "Math Riddle #18"
+   },
+   "1_BNEflYBQyGCQ1o605sH5Fd-2XT4TnMW": {
+    "video": "fkppufIdvc8",
+    "title": "How to Solve Ratio Problems – Step by Step (GCSE & SAT Math, with Practice)",
+    "at": "2026-12-23T11:09:20.660360Z",
+    "kind": "long",
+    "format": "lang-fehler-countdown",
+    "playlist": "Fractions",
+    "series": ""
    }
   }
  },
