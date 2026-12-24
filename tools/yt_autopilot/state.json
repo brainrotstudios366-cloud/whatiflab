@@ -405,6 +405,15 @@
     "format": "level-system",
     "playlist": "Potenzen & Wurzeln",
     "series": ""
+   },
+   "18Zvl3OYHJJfH9tQoLa7v7hARtL7o10lC": {
+    "video": "bSQ9thMTjM0",
+    "title": "8 : 0,5 = 4? FALSCH! Fast alle halbieren hier #dezimalzahlen #mathefehler",
+    "at": "2026-12-24T09:03:48.843214Z",
+    "kind": "short",
+    "format": "falsch",
+    "playlist": "Brüche – Fehler & Tricks",
+    "series": "Mathe-Fehler des Tages #21"
    }
   },
   "kanal2": {
@@ -796,6 +805,15 @@
     "format": "lang-fehler-countdown",
     "playlist": "Fractions",
     "series": ""
+   },
+   "1JF-9P9mgNsH0pTmTpp_zJW7YvDrTxmXp": {
+    "video": "olnPIKXZVMs",
+    "title": "9.11 is bigger than 9.9? WRONG! The decimal trap #decimals #mathmistakes",
+    "at": "2026-12-24T09:03:53.919051Z",
+    "kind": "short",
+    "format": "falsch",
+    "playlist": "Fractions",
+    "series": "Math Mistake of the Day #10"
    }
   }
  },
