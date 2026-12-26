@@ -30,7 +30,7 @@ derselben Playlist. Danach legt es die Drive-Dateien in den Papierkorb. Jeden Ab
 ## Plan pro Lauf (geändert 09.12.2026 nach Auswertung, vom Besitzer freigegeben)
 - **Lauf „SHORTS“ (täglich 06:40):** 2 Shorts Kanal 1 (DE) + 2 Shorts Kanal 2 (EN).
 - **Lauf „LANG“ (Mo–Sa 12:17):** EIN langes Video – **Mo/Mi/Fr Kanal 1 (DE), Di/Do/Sa Kanal 2 (EN)**, So frei.
-  Grund: lange Videos hatten bisher Ø 25–90 Aufrufe; weniger Masse = weniger Risiko „inauthentic content“, dafür jedes gezielt auf ein Suchthema.
+  Lange Videos sind dem Owner WICHTIG (Watchtime fürs Partnerprogramm). Aufbau-Typ fest nach Wochentag (siehe „Lange Videos – Strategie“).
   Pro Kanal ≈ 14 Shorts + 3 lange/Woche. Uploader max. 5/Tag (API-Kontingent inkl. Playlist/Kommentar). Keine `.srt` hochladen (Untertitel eingebrannt).
 
 ## Was funktioniert (Daten 26.12.2026 – `perf.py` zeigt den aktuellen Stand)
@@ -105,14 +105,33 @@ Shorts-Regeln:
   `tags`: 12–20 Suchbegriffe (Thema, Varianten, Schulstufe, Kanalname). Beides muss zum konkreten Thema passen.
 - Ton (`tone`) gelegentlich variieren (z. B. „verschwörerisch-spannend“, „Quizshow-Moderator“, „ruhig-erklärend mit Aha-Moment“) – Stimme bleibt Puck.
 
-Lange Videos (`"mode": "long"`): **Suchthema statt Gag** – Titel so, wie Schüler suchen: „Bruchrechnen einfach erklärt – Klasse 6 (mit Übungen)“,
-„Prozentrechnung: alle Formeln in 10 Minuten“, EN „How to Add Fractions – Step by Step (with Practice)“, „SAT Math: 7 Traps …“. Hauptsuchwort vorne im Titel,
-im 1. Satz der Beschreibung und in den ersten 20 s der VO („In diesem Video lernst du … – mit 3 Übungen.“). Thema bevorzugt passend zu einer Playlist,
-in der schon Shorts liegen (die bekommen automatisch den Link). 55–65 Zeilen (≈ 8:00–10:00), 6–10 Sections mit `chapter`, mindestens 2 Übungen (Countdown 10–15 s),
-1–2 Profi-Tipps, Mid-CTA-Section (`type:"cta"`, Zeile z. B. „Kurze Pause: Wenn dir das bis hier hilft, lass ein Like da und abonnier – jede Woche neue
-Mathe-Themen und hilfreiche Tipps.“) bei 45–55 %, End-Section (`type:"end"`) mit Zusammenfassung + Teaser + Abo. `thumb` mit 2 kurzen großen Zeilen,
-einer Formel und einem Stempel. Aufbau jedes Mal anders (rotieren): Fehler-Countdown, Mythos-Check, Level-System (leicht→schwer), Alltags-Story,
-Rätsel-Challenge, Klassiker mit 3 Übungen, „Lehrer vs. Schüler“-Vergleich. Englische Videos ebenfalls eigene Variation.
+Lange Videos (`"mode": "long"`) – **Strategie ab 28.12.2026** (Daten 26.12.: reine Schul-Erklärvideos „X einfach erklärt – Klasse 7“
+bekommen nach 1–3 Wochen 0–7 Aufrufe – die Suche wird von großen Kanälen beherrscht, deutsche Suchvolumen für solche Begriffe sind winzig;
+kleine Kanäle wachsen dagegen mit langen **Quiz-/Challenge-** und **Trick-Sammel**-Videos, die über „Vorgeschlagen/Startseite“ laufen und genau
+das Publikum unserer erfolgreichen Shorts treffen – vidIQ-Outlier: „99% FAIL This Math Quiz – Easy to Impossible“, „5 Impossible Calculations
+You Can Do in Your Head“, „Kannst du diese Bruchrechnung im Kopf lösen?“, „Wie hoch ist der rote Balken? – Mathe RÄTSEL“ je 3–400× über Kanalschnitt).
+Typ nach Wochentag (`TZ=Europe/Vienna date +%u`):
+- **CHALLENGE (Mo K1 / Di K2):** 20–25 Aufgaben in 4 Levels (leicht → mittel → schwer → „unmöglich“), jede Aufgabe groß im Bild + Countdown
+  (`secs` 5–8, Level 4: 10), dann Lösung + 1 Satz Trick. Zuschauer zählen Punkte; Level-Übergänge mit „Wer noch alle hat: …“; am Ende
+  Punkte-Skala („18–20: Kopfrechen-Genie …“) + „Schreib deine Punktzahl in die Kommentare“. Aufgaben aus unseren stärksten Short-Themen
+  (`perf.py`). Titel: DE „Kopfrechen-Challenge: Schaffst du 20/20? (leicht → unmöglich)“, „Nur 3 % schaffen alle 20 – Mathe-Quiz ohne Taschenrechner“;
+  EN „Mental Math Quiz: Can You Get 20/20? (Easy to Impossible)“, „99% Fail This Math Quiz – No Calculator“. Playlist: Kopfrechen-Tricks / Mental Math Tricks
+  (oder Rätsel). `long_type`: "challenge". `comment`: „Wie viele Punkte hattest du? 👇“.
+- **SAMMLUNG (Mi K1 / Do K2):** die Langfassung dessen, was als Short viral ging: „Die 10 Mathe-Fallen, auf die fast ALLE reinfallen“,
+  „12 Kopfrechen-Tricks, mit denen du wie ein Genie aussiehst“, EN „10 Math Mistakes Almost Everyone Makes“, „7 Mental Math Tricks Faster Than a Calculator“.
+  Je Punkt: Falle/Trick zeigen → Zuschauer raten lassen (Countdown 5 s) → warum → Mini-Übung. Top-Themen aus `perf.py` nehmen. `long_type`: "sammlung".
+- **SUCHTHEMA (Fr K1 / Sa K2):** gezielt auf eine Suche mit wenig Konkurrenz – vorher Suchbegriffe prüfen (WebSearch; falls vidIQ-Tools
+  verfügbar `vidiq_keyword_research`, Ziel: Wettbewerb ≤ 40). DE: Oberstufe/Abitur/Matura statt Unterstufe (z. B. „Extremwertaufgaben mit
+  Nebenbedingung – Abi-Aufgabe Schritt für Schritt“, „Kurvendiskussion komplett – Abitur 2027“); EN: Klassenstufen-/Prüfungs-Long-Tail
+  („Math Quiz for Grade 7“, „Mental Math Quiz“, „SAT Math: …“, „GCSE Maths: …“). Hauptsuchwort vorne im Titel + 1. Satz Beschreibung. `long_type`: "suche".
+Für ALLE langen Videos:
+- **Erste 15 s = Hook, kein „In diesem Video lernst du …“**: sofort Aufgabe 1 / steile Behauptung („Nur 3 % schaffen alle 20. Frage 1 – 10 Sekunden.“),
+  danach ein Satz Versprechen. Alle 30–60 s ein neuer Reiz (Level, Countdown, Stempel, Profi-Tipp).
+- **Thumbnail:** max. 3 Wörter, riesig, starker Kontrast (z. B. „20/20?“, „99 % FALSCH“, „GENIE-TRICK“), eine große Aufgabe + Stempel/Pfeil; Karoheft bleibt Hintergrund.
+- 55–70 Zeilen (≈ 8:00–11:00), 6–10 Sections mit `chapter` (bei CHALLENGE: Level 1–4), Mid-CTA-Section (`type:"cta"`, „Kurze Pause: Wenn dir das bis hier
+  hilft, lass ein Like da und abonnier – jede Woche neue Mathe-Challenges.“) bei 45–55 %, End-Section (`type:"end"`) mit Zusammenfassung + Teaser aufs
+  nächste lange Video + Abo. Playlist immer die, in der die stärksten Shorts zum Thema liegen (der Uploader verlinkt das lange Video dann automatisch in diesen Shorts).
+- Englische Videos ebenfalls eigene Variation (andere Aufgaben, andere Reihenfolge), nie 1:1 übersetzen.
 
 ### 5. Bauen + Selbstkontrolle (Pflicht)
 ```
