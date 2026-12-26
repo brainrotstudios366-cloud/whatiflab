@@ -459,6 +459,15 @@
     "format": "trick",
     "playlist": "Kopfrechen-Tricks",
     "series": "Kopfrechen-Trick #20"
+   },
+   "1f8a_-WabUN93QGDPLKX5TNvkTSXudfO5": {
+    "video": "2NM8o8QArzA",
+    "title": "7 + 7 : 7 + 7 · 7 − 7 = 56? FALSCH! Fast alle irren #punktvorstrich #mathefehler",
+    "at": "2026-12-26T11:03:27.573396Z",
+    "kind": "short",
+    "format": "falsch",
+    "playlist": "Punkt vor Strich & Vorzeichen",
+    "series": "Mathe-Fehler des Tages #23"
    }
   },
   "kanal2": {
@@ -905,6 +914,15 @@
     "format": "falsch",
     "playlist": "Fractions",
     "series": "Math Mistake of the Day #11"
+   },
+   "1HMvv6iEucujTp97qUhRW-1kgPPsaeMJZ": {
+    "video": "4yWdP2lSQlE",
+    "title": "A 99% accurate test says you're sick. Most people say 99% #probability #mathriddle",
+    "at": "2026-12-26T11:03:32.216203Z",
+    "kind": "short",
+    "format": "quiz",
+    "playlist": "Probability",
+    "series": "Math Riddle #21"
    }
   }
  },
