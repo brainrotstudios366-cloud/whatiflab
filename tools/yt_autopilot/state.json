@@ -477,6 +477,15 @@
     "format": "falsch",
     "playlist": "Punkt vor Strich & Vorzeichen",
     "series": "Mathe-Fehler des Tages #24"
+   },
+   "1Yte3fqt0V7Kx7KcIBn2GwYQkuLJbiBet": {
+    "video": "WwmehEi2HPo",
+    "title": "1 + 2 + 3 + … + 100 = ? Im Kopf in 5 Sekunden #kopfrechnen #mathetricks",
+    "at": "2026-12-27T11:08:26.645644Z",
+    "kind": "short",
+    "format": "trick",
+    "playlist": "Kopfrechen-Tricks",
+    "series": "Kopfrechen-Trick #21"
    }
   },
   "kanal2": {
@@ -922,7 +931,8 @@
     "kind": "short",
     "format": "falsch",
     "playlist": "Fractions",
-    "series": "Math Mistake of the Day #11"
+    "series": "Math Mistake of the Day #11",
+    "linked": "BHkRjWbBWoY"
    },
    "1HMvv6iEucujTp97qUhRW-1kgPPsaeMJZ": {
     "video": "4yWdP2lSQlE",
@@ -950,6 +960,15 @@
     "format": "raetsel",
     "playlist": "Math Riddles & Logic",
     "series": "Math Riddle #22"
+   },
+   "1EbgMHOPPQU2iOopDs4gNN2AtjjVwuKbD": {
+    "video": "BHkRjWbBWoY",
+    "title": "Fractions, Decimals & Percents – How to Convert Step by Step (with Practice)",
+    "at": "2026-12-27T11:08:35.182570Z",
+    "kind": "long",
+    "format": "mythos-check",
+    "playlist": "Fractions",
+    "series": ""
    }
   }
  },
