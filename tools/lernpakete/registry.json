@@ -19,6 +19,15 @@
    "date": "2026-12-21"
   },
   {
+   "slug": "potenzen-wurzeln",
+   "channel": "kanal1",
+   "lang": "de",
+   "playlist": "Potenzen & Wurzeln",
+   "title": "Potenzen & Wurzeln",
+   "file": "potenzen-wurzeln.pdf",
+   "date": "2026-12-27"
+  },
+  {
    "slug": "linear-functions",
    "channel": "kanal2",
    "lang": "en",
@@ -35,6 +44,15 @@
    "title": "Mental Math Tricks",
    "file": "mental-math-tricks.pdf",
    "date": "2026-12-21"
+  },
+  {
+   "slug": "math-riddles-logic",
+   "channel": "kanal2",
+   "lang": "en",
+   "playlist": "Math Riddles & Logic",
+   "title": "Math Riddles & Logic",
+   "file": "math-riddles-logic.pdf",
+   "date": "2026-12-27"
   }
  ]
 }
