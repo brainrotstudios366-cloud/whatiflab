@@ -75,6 +75,11 @@ Was du daraus ableitest, kurz in die Themenliste schreiben (Zeile `# Erkenntnis 
 - Bewährt (Daten des Owners): Fehler-/Provokations-Titel („… = ? FALSCH!“, „Fast alle sagen …“), Minus-/Vorzeichen-Fallen, Punkt-vor-Strich-Köder,
   Prozent-Fallen, Brüche, Potenzen, Kopfrechen-Tricks, Logik-Rätsel. Neutrale Titel laufen schlecht.
 
+### 2c. Gesundheits-Check (nur Lauf SHORTS, ganz am Anfang)
+`python3 tools/yt_autopilot/health.py` (im Repo, nach dem Checkout von main). Keine Ausgabe = alles ok. Jede Zeile = Problem
+(YouTube-Uploader hängt, Reels fehlen auf Instagram, Upload-Schleife steht) → Videos trotzdem bauen, aber die Abschlusszeile beginnt mit
+„⚠️ YT-Autopilot Problem:“ + die Zeilen von health.py + PushNotification.
+
 ### 3. Formate rotieren (6 Short-Formate)
 `falsch` (Fehler-Check mit FALSCH-Stempel) · `trick` (Kopfrechen-Trick + „Jetzt du“) · `raetsel` (Rätsel mit Countdown) ·
 `mythos` (WAHR/FALSCH-Verdict) · `quiz` (3 Antworten + Countdown + Auflösung) · `alltag` (Alltags-Mathe: Pizza, Rabatt, Handyvertrag …).
