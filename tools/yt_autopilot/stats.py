@@ -16,7 +16,7 @@ for key, ch in CFG["channels"].items():
         r = requests.get(f"{API}/channels", params={"part": "statistics,snippet,contentDetails", "mine": "true"}, headers=h, timeout=30)
         res["channel_status"] = r.status_code
         if r.ok and r.json().get("items"):
-            it = r.json()["items"][0]; res["channel"] = {"title": it["snippet"]["title"], **it["statistics"]}
+            it = r.json()["items"][0]; res["channel"] = {"title": it["snippet"]["title"], "id": it["id"], "handle": it["snippet"].get("customUrl", ""), **it["statistics"]}
         else:
             res["channel_error"] = r.text[:300]
         ids = [v["video"] for v in st.get("uploaded", {}).get(key, {}).values()]
