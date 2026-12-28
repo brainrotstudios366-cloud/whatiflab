@@ -12,10 +12,18 @@ st = U.load_state()
 posted = st.setdefault("ig_posted", {})
 drive_tok = U.access_token("DRIVE_REFRESH" if os.environ.get("DRIVE_REFRESH", "").strip() else "YT_REFRESH_KANAL1")
 files = U.list_folder(drive_tok, ch["drive_folder"])
+if not [f for f in files if f["name"].lower().endswith(".mp4")]:
+    # nothing waiting -> re-use the newest short that is already on YouTube (Drive trash keeps it 30 days)
+    r = U.requests.get(U.DRIVE, params={"q": f"'{ch['drive_folder']}' in parents and trashed=true",
+                                        "fields": "files(id,name,mimeType,createdTime,size)", "orderBy": "createdTime desc",
+                                        "pageSize": 40}, headers={"Authorization": f"Bearer {drive_tok}"}, timeout=60)
+    r.raise_for_status()
+    files = list(reversed(r.json().get("files", [])))
+    print("Drive-Ordner leer - nehme den neuesten bereits hochgeladenen Short aus dem Papierkorb")
 names = {f["name"]: f for f in files}
 cands = sorted([f for f in files if f["name"].lower().endswith(".mp4") and f["id"] not in posted
                 and int(f.get("size", 0)) < 15e6 and os.path.splitext(f["name"])[0] + ".txt" in names],
-               key=lambda f: f.get("createdTime", ""))
+               key=lambda f: f.get("createdTime", ""), reverse=True)
 if not cands:
     print("Kein wartender Short im Drive-Ordner"); sys.exit(1)
 f = cands[0]
