@@ -5,6 +5,12 @@ on:
       channel:
         description: kanal1 oder kanal2
         default: kanal1
+      media:
+        description: optional Reel-Media-ID fuer Test-Kommentar
+        default: ""
+      question:
+        description: optional Frage fuer den Test-Kommentar
+        default: ""
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -19,4 +25,4 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           IG_TOKEN_KANAL1: ${{ secrets.IG_TOKEN_KANAL1 }}
           IG_TOKEN_KANAL2: ${{ secrets.IG_TOKEN_KANAL2 }}
-        run: python tools/yt_autopilot/insta.py ${{ github.event.inputs.channel }}
+        run: python tools/yt_autopilot/insta.py "${{ github.event.inputs.channel }}" "${{ github.event.inputs.media }}" "${{ github.event.inputs.question }}"

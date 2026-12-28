@@ -141,7 +141,7 @@ def post_reel(key, path, cap):
 
 def comment_text(question, lang, handle=""):
     """First comment under a reel: the viewer question, styled."""
-    q = (question or "").strip() or ({"de": "Hättest du's gewusst? 🤔", "en": "Did you know this? 🤔"}[lang if lang == "de" else "en"])
+    q = re.sub(r"\s*👇\s*$", "", (question or "").strip()) or ({"de": "Hättest du's gewusst? 🤔", "en": "Did you know this? 🤔"}[lang if lang == "de" else "en"])
     if lang == "de":
         lines = [f"🧠 {q}", "", "👇 Schreib deine Antwort – ehrlich, ohne Taschenrechner!",
                  f"➕ Folge {handle or 'uns'} für jeden Tag einen neuen Mathe-Trick ✏️"]
@@ -184,4 +184,10 @@ def check(key):
 
 if __name__ == "__main__":
     import sys
-    sys.exit(check(sys.argv[1] if len(sys.argv) > 1 else "kanal1"))
+    k = sys.argv[1] if len(sys.argv) > 1 else "kanal1"
+    rc = check(k)
+    if len(sys.argv) > 2 and sys.argv[2]:   # optional: media id -> post the styled comment under it (test)
+        q = sys.argv[3] if len(sys.argv) > 3 else ""
+        lang = CFG["channels"][k]["language"]
+        print("Kommentar-ID:", comment(k, sys.argv[2], comment_text(q, lang, CFG["channels"][k].get("instagram_handle", ""))))
+    sys.exit(rc)
