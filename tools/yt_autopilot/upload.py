@@ -17,6 +17,10 @@ from zoneinfo import ZoneInfo
 import requests
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lernpakete"))
 try:
+    import insta   # Instagram Reels cross-posting (skipped without IG_TOKEN_* secret)
+except Exception:
+    insta = None
+try:
     import packs   # free study packs (GitHub Pages) -> link in every description
 except Exception:  # never block uploads because of the study packs
     packs = None
@@ -369,6 +373,13 @@ def process_channel(key, ch, drive_tok, st, tmp):
         if ext in side:
             set_thumbnail(yt_tok, vid, download(drive_tok, side[ext]["id"], os.path.join(tmp, "thumb" + ext)))
             break
+    if kind == "short" and insta:
+        try:
+            mid = insta.post_reel(key, vpath, insta.caption(title, desc, lang))
+            if mid:
+                done[v["id"]]["ig"] = mid; save_state(st); log("  Instagram-Reel gepostet:", mid)
+        except Exception as e:
+            log("  (Instagram fehlgeschlagen:", str(e)[:300], ")")
     if ".srt" in side:
         add_captions(yt_tok, vid, download(drive_tok, side[".srt"]["id"], os.path.join(tmp, "subs.srt")), ch["language"])
     for f in vparts + [side[e] for e in side if e not in VIDEO_EXT]:
