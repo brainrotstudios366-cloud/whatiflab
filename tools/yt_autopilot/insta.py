@@ -139,6 +139,28 @@ def post_reel(key, path, cap):
     return p.json()["id"]
 
 
+def comment_text(question, lang, handle=""):
+    """First comment under a reel: the viewer question, styled."""
+    q = (question or "").strip() or ({"de": "Hättest du's gewusst? 🤔", "en": "Did you know this? 🤔"}[lang if lang == "de" else "en"])
+    if lang == "de":
+        lines = [f"🧠 {q}", "", "👇 Schreib deine Antwort – ehrlich, ohne Taschenrechner!",
+                 f"➕ Folge {handle or 'uns'} für jeden Tag einen neuen Mathe-Trick ✏️"]
+    else:
+        lines = [f"🧠 {q}", "", "👇 Drop your answer – no calculator!",
+                 f"➕ Follow {handle or 'us'} for a new math trick every day ✏️"]
+    return "\n".join(lines)[:2000]
+
+
+def comment(key, media_id, text):
+    tok = token(key)
+    if not tok or not media_id:
+        return None
+    r = requests.post(f"{_base(tok)}/{media_id}/comments", data={"message": text, "access_token": tok}, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"Kommentar: {r.status_code} {r.text[:300]}")
+    return r.json().get("id")
+
+
 def check(key):
     """Diagnose without posting: token type, validity/expiry, account name, publishing quota."""
     tok = token(key)

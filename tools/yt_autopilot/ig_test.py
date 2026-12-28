@@ -33,10 +33,15 @@ desc = open(U.download(drive_tok, names[os.path.splitext(f["name"])[0] + ".txt"]
             encoding="utf-8-sig").read()
 m = re.search(r"^TITLE:(.*)$", desc, flags=re.M)
 title = m.group(1).strip() if m else U.clean_title(f["name"])
+mc = re.search(r"^COMMENT:(.*)$", desc, flags=re.M)
+question = mc.group(1).strip() if mc else ""
 desc = re.sub(r"(?m)^(TITLE|TAGS|KIND|FORMAT|PLAYLIST|COMMENT|SERIES):.*$\n?", "", desc).strip()
 cap = insta.caption(title, desc, ch["language"])
 print("Video:", f["name"], "\n--- Caption ---\n" + cap + "\n---")
 mid = insta.post_reel(key, vpath, cap)
 print("Instagram-Reel veroeffentlicht, Media-ID:", mid)
+ctext = insta.comment_text(question, ch["language"], ch.get("instagram_handle", ""))
+print("Kommentar:\n" + ctext)
+print("Kommentar-ID:", insta.comment(key, mid, ctext))
 posted[f["id"]] = mid
 U.save_state(st)

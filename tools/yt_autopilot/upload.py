@@ -378,6 +378,11 @@ def process_channel(key, ch, drive_tok, st, tmp):
             mid = insta.post_reel(key, vpath, insta.caption(title, desc, lang))
             if mid:
                 done[v["id"]]["ig"] = mid; save_state(st); log("  Instagram-Reel gepostet:", mid)
+                try:
+                    insta.comment(key, mid, insta.comment_text(side_meta.get("comment", ""), lang, ch.get("instagram_handle", "")))
+                    log("  Instagram-Kommentar gepostet")
+                except Exception as e:
+                    log("  (Instagram-Kommentar fehlgeschlagen:", str(e)[:200], ")")
         except Exception as e:
             log("  (Instagram fehlgeschlagen:", str(e)[:300], ")")
     if ".srt" in side:
