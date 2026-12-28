@@ -373,7 +373,7 @@ def process_channel(key, ch, drive_tok, st, tmp):
         if ext in side:
             set_thumbnail(yt_tok, vid, download(drive_tok, side[ext]["id"], os.path.join(tmp, "thumb" + ext)))
             break
-    if kind == "short" and insta:
+    if kind == "short" and insta and v["id"] not in st.get("ig_posted", {}):
         try:
             mid = insta.post_reel(key, vpath, insta.caption(title, desc, lang))
             if mid:
