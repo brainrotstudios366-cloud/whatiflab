@@ -149,6 +149,10 @@ python3 $P/new_short.py spec.json $W && cd $W && python3 fake_vo.py . && ./make.
 ```
 → `sheet.jpg` mit Read ansehen: nichts abgeschnitten/überlappend, Text lesbar, Mathe korrekt, keine `ERR`/`WORD?`/`OVERFLOW`/`STEP?`.
 Spec im Work-Dir anpassen und `python3 $P/new_short.py spec.json $W` erneut ausführen, bis es passt.
+**Stimme – Gratis-Ersatz (Owner will kein Geld mehr ausgeben, Stand 28.12.2026):** VOR der ersten TTS-Zeile `credits_balance_get` (Speko).
+Guthaben < 0,40 $ ODER Speko fehlt/`audio_synthesize` scheitert 2× → statt Speko + collect_tts: `python3 $P/free_tts.py $W de` (bzw. `en`) –
+kostenlose Offline-Stimme (Piper, lädt sich beim ersten Mal selbst von PyPI/GitHub). Das ist KEIN Problem-Fall: normale ✅-Zeile mit Zusatz „(Gratis-Stimme)“.
+Bei der Gratis-Stimme Zahlen im `say` immer als Wörter schreiben und Sätze kurz halten (klingt sonst monoton).
 Dann TTS: `date +%s%3N` merken → **Speko `audio_synthesize` eine Zeile pro Aufruf, nacheinander (nicht parallel)**, Body exakt wie von `new_short.py` ausgegeben
 (`voice:"Puck"`, `constraints.allowedProviders.tts:["google-tts"]`, `instructions` = Ton) → `python3 collect_tts.py . <marker>` → `./make.sh preview` erneut ansehen
 (Timing: Elemente erscheinen passend zum gesprochenen Wort) → `./make.sh render` (Shorts ≈ 5 min: im Vordergrund mit timeout 600000;
