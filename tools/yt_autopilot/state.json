@@ -458,7 +458,8 @@
     "kind": "short",
     "format": "trick",
     "playlist": "Kopfrechen-Tricks",
-    "series": "Kopfrechen-Trick #20"
+    "series": "Kopfrechen-Trick #20",
+    "linked": "CS7vTRpX-sY"
    },
    "1f8a_-WabUN93QGDPLKX5TNvkTSXudfO5": {
     "video": "2NM8o8QArzA",
@@ -485,7 +486,8 @@
     "kind": "short",
     "format": "trick",
     "playlist": "Kopfrechen-Tricks",
-    "series": "Kopfrechen-Trick #21"
+    "series": "Kopfrechen-Trick #21",
+    "linked": "CS7vTRpX-sY"
    },
    "1e9b2PLHyzeNhr3Dj2u_G0-XzabJuKhJG": {
     "video": "_yzlMPMP7fs",
@@ -503,7 +505,17 @@
     "kind": "short",
     "format": "trick",
     "playlist": "Kopfrechen-Tricks",
-    "series": "Kopfrechen-Trick #22"
+    "series": "Kopfrechen-Trick #22",
+    "linked": "CS7vTRpX-sY"
+   },
+   "1mA7j2OVZAv52kxTJZCZUGiV-KLCz5_Oi": {
+    "video": "CS7vTRpX-sY",
+    "title": "Kopfrechen-Challenge: Schaffst du 20/20? (leicht → unmöglich)",
+    "at": "2026-12-28T16:04:39.322484Z",
+    "kind": "long",
+    "format": "challenge",
+    "playlist": "Kopfrechen-Tricks",
+    "series": "Kopfrechen-Challenge"
    }
   },
   "kanal2": {
