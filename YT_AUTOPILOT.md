@@ -78,6 +78,15 @@ Was du daraus ableitest, kurz in die Themenliste schreiben (Zeile `# Erkenntnis 
 ### 3. Formate rotieren (6 Short-Formate)
 `falsch` (Fehler-Check mit FALSCH-Stempel) · `trick` (Kopfrechen-Trick + „Jetzt du“) · `raetsel` (Rätsel mit Countdown) ·
 `mythos` (WAHR/FALSCH-Verdict) · `quiz` (3 Antworten + Countdown + Auflösung) · `alltag` (Alltags-Mathe: Pizza, Rabatt, Handyvertrag …).
+**NEU – `richtig` (TEST 29.12.2026–04.01.2027: pro Kanal täglich GENAU 1 Short `richtig`, der andere = bestes Format laut perf.py).**
+Vorbild: Fitness-Reels „SEITHEBEN RICHTIG – Schulter statt Nacken“ (48k), „RUDERN RICHTIG – 3 Fixes für den Lat“ (25k) – zwei riesige Wörter,
+ein klares Bild, ein rotes Versprechen-Kästchen, eine knallige Farbe pro Video, Thema = Fehler, den man SELBST macht.
+Umsetzung: `hook.text` = THEMA + RICHTIG in zwei riesigen Wörtern (DE „BRÜCHE RICHTIG“, „PROZENT RICHTIG“, „KÜRZEN RICHTIG“; EN „FRACTIONS RIGHT“,
+„PERCENT RIGHT“), `size` 150–170, `hook.kicker` = Versprechen („3 Fixes für die nächste Arbeit“, „Nie wieder Vorzeichenfehler“, EN „3 fixes for your next test“).
+Zeile 0 nennt den typischen Fehler, dann **genau 3 nummerierte Fixes** (je `eq` + `check`, Fix-Nummer groß), am Ende `stamp` „RICHTIG ✓“ / „RIGHT ✓“
+in `green` und `sticky` mit Merksatz. Pro Video eine knallige Akzentfarbe (grün #0CA678, blau #1C7ED6, rot #D63A3A, orange #F08C00), nicht 2× hintereinander gleich.
+Titel: DE „Brüche RICHTIG kürzen – 3 Fixes, die fast keiner kennt“, EN „Fractions the RIGHT way – 3 fixes almost nobody knows“.
+Serie: K1 „Mathe RICHTIG #N“, K2 „Math the RIGHT Way #N“. Nach dem Test: in perf.py vergleichen; ist `richtig` ≥ Kanalschnitt → fest in die Rotation.
 Akzentfarben rotieren (z. B. #E8590C #7B2FF7 #0CA678 #1C7ED6 #D6336C #F08C00 #2B8A3E #D63A3A), Musik `calm|upbeat|puzzle` wechseln.
 
 ### 4. Spec schreiben (pro Video eine JSON-Datei, siehe README + examples)
