@@ -11,6 +11,23 @@ import requests
 HERE = os.path.dirname(os.path.abspath(__file__))
 STORE = os.path.join(HERE, "ig_tokens.json")
 GRAPH = "https://graph.instagram.com"
+FB_GRAPH = "https://graph.facebook.com/v23.0"
+CFG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
+
+
+def _base(tok):
+    """IG... tokens (Instagram Login) -> graph.instagram.com; EAA... tokens (Facebook/Unified Login) -> graph.facebook.com."""
+    return GRAPH if tok.startswith("IG") else FB_GRAPH
+
+
+def _uid(key, tok):
+    if not tok.startswith("IG"):
+        uid = str(CFG["channels"][key].get("instagram_id", "")).strip()
+        if uid:
+            return uid
+    me = requests.get(f"{_base(tok)}/me", params={"fields": "user_id,username", "access_token": tok}, timeout=60)
+    me.raise_for_status()
+    return me.json().get("user_id") or me.json()["id"]
 
 
 def _fernet():
@@ -49,7 +66,7 @@ def token(key):
         ent = {"src": src, "refreshed": ""}
     last = ent.get("refreshed", "")
     now = datetime.datetime.now(datetime.timezone.utc)
-    if not last or (now - datetime.datetime.fromisoformat(last)).days >= 6:
+    if tok.startswith("IG") and (not last or (now - datetime.datetime.fromisoformat(last)).days >= 6):
         try:
             r = requests.get(f"{GRAPH}/refresh_access_token",
                              params={"grant_type": "ig_refresh_token", "access_token": tok}, timeout=60)
@@ -95,10 +112,9 @@ def post_reel(key, path, cap):
     tok = token(key)
     if not tok:
         return None
-    me = requests.get(f"{GRAPH}/me", params={"fields": "user_id,username", "access_token": tok}, timeout=60)
-    me.raise_for_status()
-    uid = me.json().get("user_id") or me.json()["id"]
-    r = requests.post(f"{GRAPH}/{uid}/media", data={"media_type": "REELS", "upload_type": "resumable",
+    uid = _uid(key, tok)
+    B = _base(tok)
+    r = requests.post(f"{B}/{uid}/media", data={"media_type": "REELS", "upload_type": "resumable",
                                                      "caption": cap, "share_to_feed": "true", "access_token": tok}, timeout=60)
     if not r.ok:
         raise RuntimeError(f"Container: {r.status_code} {r.text[:300]}")
@@ -109,7 +125,7 @@ def post_reel(key, path, cap):
     if not u.ok:
         raise RuntimeError(f"Upload: {u.status_code} {u.text[:300]}")
     for _ in range(60):
-        s = requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code,status", "access_token": tok}, timeout=60).json()
+        s = requests.get(f"{B}/{cid}", params={"fields": "status_code,status", "access_token": tok}, timeout=60).json()
         if s.get("status_code") == "FINISHED":
             break
         if s.get("status_code") in ("ERROR", "EXPIRED"):
@@ -117,7 +133,33 @@ def post_reel(key, path, cap):
         time.sleep(10)
     else:
         raise RuntimeError("Verarbeitung dauert zu lange")
-    p = requests.post(f"{GRAPH}/{uid}/media_publish", data={"creation_id": cid, "access_token": tok}, timeout=120)
+    p = requests.post(f"{B}/{uid}/media_publish", data={"creation_id": cid, "access_token": tok}, timeout=120)
     if not p.ok:
         raise RuntimeError(f"Veroeffentlichen: {p.status_code} {p.text[:300]}")
     return p.json()["id"]
+
+
+def check(key):
+    """Diagnose without posting: token type, validity/expiry, account name, publishing quota."""
+    tok = token(key)
+    if not tok:
+        print(f"{key}: kein IG_TOKEN_{key.upper()} gesetzt"); return 1
+    B = _base(tok)
+    print(f"{key}: Token-Typ {'Instagram-Login' if B == GRAPH else 'Facebook/Unified-Login'}, Laenge {len(tok)}")
+    if B == FB_GRAPH:
+        d = requests.get(f"{FB_GRAPH}/debug_token", params={"input_token": tok, "access_token": tok}, timeout=60).json()
+        dd = d.get("data", d)
+        exp = dd.get("expires_at"); dexp = dd.get("data_access_expires_at")
+        f = lambda t: "nie" if not t else datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m-%d")
+        print(f"  gueltig={dd.get('is_valid')} typ={dd.get('type')} laeuft_ab={f(exp)} datenzugriff_bis={f(dexp)} scopes={dd.get('scopes')}")
+    uid = _uid(key, tok)
+    a = requests.get(f"{B}/{uid}", params={"fields": "username,media_count", "access_token": tok}, timeout=60)
+    print("  Konto:", a.status_code, a.text[:300])
+    q = requests.get(f"{B}/{uid}/content_publishing_limit", params={"fields": "config,quota_usage", "access_token": tok}, timeout=60)
+    print("  Posting-Limit:", q.status_code, q.text[:300])
+    return 0 if a.ok else 1
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(check(sys.argv[1] if len(sys.argv) > 1 else "kanal1"))

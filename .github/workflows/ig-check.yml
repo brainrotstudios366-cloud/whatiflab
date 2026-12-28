@@ -1,0 +1,22 @@
+name: IG-Check
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: kanal1 oder kanal2
+        default: kanal1
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests cryptography
+      - name: Instagram-Verbindung pruefen (postet nichts)
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          IG_TOKEN_KANAL1: ${{ secrets.IG_TOKEN_KANAL1 }}
+          IG_TOKEN_KANAL2: ${{ secrets.IG_TOKEN_KANAL2 }}
+        run: python tools/yt_autopilot/insta.py ${{ github.event.inputs.channel }}
