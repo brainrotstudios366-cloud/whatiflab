@@ -5,6 +5,8 @@ on:
       channel:
         description: kanal1 oder kanal2
         default: kanal1
+permissions:
+  contents: write
 jobs:
   post:
     runs-on: ubuntu-latest
