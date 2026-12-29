@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok verbunden</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;background:#fbfaf4;color:#1d3b6e;line-height:1.6}
+code{display:block;word-break:break-all;background:#fff;border:2px dashed #1d6fe0;padding:14px;font-size:18px;border-radius:8px}h1{color:#2a9d4b}</style></head>
+<body><h1>TikTok-Freigabe</h1><div id="o"></div>
+<script>
+const p=new URLSearchParams(location.search), o=document.getElementById('o');
+if(p.get('code')){o.innerHTML='<p>Fertig! Kopiere diesen Code und schick ihn Claude im Chat (er gilt nur ein paar Minuten und funktioniert nur zusammen mit dem geheimen Schlüssel):</p><code>'+p.get('code').replace(/</g,'')+'</code><p>Konto-Hinweis: '+(p.get('state')||'').replace(/</g,'')+'</p>';}
+else{o.innerHTML='<p>Kein Code erhalten: '+(p.get('error_description')||p.get('error')||'unbekannt').replace(/</g,'')+'</p>';}
+</script></body></html>
