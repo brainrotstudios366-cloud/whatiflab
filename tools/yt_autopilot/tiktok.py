@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STORE = os.path.join(HERE, "tt_tokens.json")
 API = "https://open.tiktokapis.com/v2"
 REDIRECT = "https://brainrotstudios366-cloud.github.io/whatiflab/tiktok/callback.html"
-SCOPES = "user.info.basic,video.upload"
+SCOPES = "user.info.basic,video.upload,video.publish"
 
 
 def _f():
@@ -72,6 +72,30 @@ def upload_draft(key, path):
     if u.status_code not in (200, 201):
         raise RuntimeError(f"TikTok upload: {u.status_code} {u.text[:300]}")
     return j["data"]["publish_id"]
+
+
+def post_direct(key, path, caption):
+    """Direct Post with caption. Uses the most public privacy level TikTok allows for this app
+    (unaudited apps: SELF_ONLY). Returns (publish_id, privacy) or None when not configured."""
+    tok = token(key)
+    if not tok:
+        return None
+    H = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8"}
+    ci = requests.post(f"{API}/post/publish/creator_info/query/", headers=H, json={}, timeout=60).json()
+    opts = ci.get("data", {}).get("privacy_level_options") or ["SELF_ONLY"]
+    priv = next((o for o in ("PUBLIC_TO_EVERYONE", "MUTUAL_FOLLOW_FRIENDS", "FOLLOWER_OF_CREATOR", "SELF_ONLY") if o in opts), opts[0])
+    data = open(path, "rb").read(); n = len(data)
+    r = requests.post(f"{API}/post/publish/video/init/", headers=H, json={
+        "post_info": {"title": caption[:2200], "privacy_level": priv, "disable_duet": False, "disable_comment": False,
+                      "disable_stitch": False, "is_aigc": True},
+        "source_info": {"source": "FILE_UPLOAD", "video_size": n, "chunk_size": n, "total_chunk_count": 1}}, timeout=60)
+    j = r.json()
+    if j.get("error", {}).get("code") not in (None, "ok"):
+        raise RuntimeError(f"TikTok direct init: {r.status_code} {str(j)[:300]}")
+    u = requests.put(j["data"]["upload_url"], data=data, headers={"Content-Type": "video/mp4", "Content-Range": f"bytes 0-{n - 1}/{n}"}, timeout=600)
+    if u.status_code not in (200, 201):
+        raise RuntimeError(f"TikTok upload: {u.status_code} {u.text[:300]}")
+    return j["data"]["publish_id"], priv
 
 
 if __name__ == "__main__":
