@@ -121,5 +121,7 @@
     }
   },
   "lernpakete_folder": "1zyk2iBPBA18Ib4qjmk7VvzVTDm9K8sFT",
-  "max_per_day": 5
+  "max_per_day": 5,
+  "tiktok_enabled": false,
+  "tiktok_note": "Pausiert 29.12.2026: ungepruefte TikTok-Apps duerfen nur Entwuerfe (kamen nicht an) oder auf private Konten posten. Nach App-Review auf true setzen und upload_draft durch post_direct ersetzen."
 }

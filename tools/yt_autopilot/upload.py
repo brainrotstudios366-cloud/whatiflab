@@ -430,7 +430,7 @@ def process_channel(key, ch, drive_tok, st, tmp):
                         log("  (Facebook-Kommentar fehlgeschlagen:", str(e)[:200], ")")
         except Exception as e:
             log("  (Facebook fehlgeschlagen:", str(e)[:300], ")")
-    if kind == "short" and tiktok and not done[v["id"]].get("tt"):
+    if kind == "short" and tiktok and CFG.get("tiktok_enabled") and not done[v["id"]].get("tt"):
         try:
             pid = tiktok.upload_draft(key, vpath)
             if pid:
