@@ -1,0 +1,33 @@
+name: TT-Setup
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: url | exchange | check
+        default: url
+      channel:
+        default: kanal2
+      code:
+        description: Code von der Callback-Seite (nur bei exchange)
+        default: ""
+permissions:
+  contents: write
+jobs:
+  tt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests cryptography
+      - name: TikTok
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+          CODE: ${{ github.event.inputs.code }}
+        run: |
+          python tools/yt_autopilot/tiktok.py "${{ github.event.inputs.cmd }}" "${{ github.event.inputs.channel }}" "$CODE"
+          git config user.name "yt-autopilot"; git config user.email "yt-autopilot@users.noreply.github.com"
+          if [ -f tools/yt_autopilot/tt_tokens.json ]; then git add tools/yt_autopilot/tt_tokens.json; git diff --cached --quiet || (git commit -qm "tiktok: tokens (encrypted)" && git pull -q --rebase && git push -q); fi
