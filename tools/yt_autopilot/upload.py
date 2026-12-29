@@ -17,6 +17,10 @@ from zoneinfo import ZoneInfo
 import requests
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lernpakete"))
 try:
+    import tiktok   # TikTok drafts (skipped until tt_tokens.json exists)
+except Exception:
+    tiktok = None
+try:
     import fb   # Facebook Page Reels (skipped until fb_tokens.json exists)
 except Exception:
     fb = None
@@ -93,6 +97,30 @@ def download(tok, fid, path):
             for chunk in r.iter_content(1 << 20):
                 f.write(chunk)
     return path
+
+
+TT_NOTE_FOLDER = "13JH_35N-_bhym9UHJGsfad7rEtAZ42PN"   # YT-Autopilot folder in Drive
+
+
+def tiktok_note(tok, name, text):
+    """Put the TikTok caption on top of a copy-paste text file in Drive (drafts can't carry a caption)."""
+    q = f"'{TT_NOTE_FOLDER}' in parents and name='{name}' and trashed=false"
+    r = requests.get(DRIVE, params={"q": q, "fields": "files(id)"}, headers={"Authorization": f"Bearer {tok}"}, timeout=60).json()
+    old, fid = "", (r.get("files") or [{}])[0].get("id")
+    if fid:
+        old = requests.get(f"{DRIVE}/{fid}", params={"alt": "media"}, headers={"Authorization": f"Bearer {tok}"}, timeout=60).text
+    body = (text + "\n\n" + "=" * 30 + "\n\n" + old)[:60000]
+    up = "https://www.googleapis.com/upload/drive/v3/files"
+    if fid:
+        requests.patch(f"{up}/{fid}", params={"uploadType": "media"}, data=body.encode("utf-8"),
+                       headers={"Authorization": f"Bearer {tok}", "Content-Type": "text/plain; charset=utf-8"}, timeout=60).raise_for_status()
+    else:
+        meta = json.dumps({"name": name, "parents": [TT_NOTE_FOLDER], "mimeType": "text/plain"})
+        bnd = "ttnote" + uuid.uuid4().hex
+        payload = (f"--{bnd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n--{bnd}\r\n"
+                   f"Content-Type: text/plain; charset=UTF-8\r\n\r\n{body}\r\n--{bnd}--").encode("utf-8")
+        requests.post(up, params={"uploadType": "multipart"}, data=payload,
+                      headers={"Authorization": f"Bearer {tok}", "Content-Type": f"multipart/related; boundary={bnd}"}, timeout=60).raise_for_status()
 
 
 def trash(tok, fid):
@@ -402,6 +430,16 @@ def process_channel(key, ch, drive_tok, st, tmp):
                         log("  (Facebook-Kommentar fehlgeschlagen:", str(e)[:200], ")")
         except Exception as e:
             log("  (Facebook fehlgeschlagen:", str(e)[:300], ")")
+    if kind == "short" and tiktok and not done[v["id"]].get("tt"):
+        try:
+            pid = tiktok.upload_draft(key, vpath)
+            if pid:
+                done[v["id"]]["tt"] = pid; save_state(st); log("  TikTok-Entwurf hochgeladen:", pid)
+                tcap = insta.caption(title, desc, lang).replace("Link in der Bio", "Link im Profil").replace("link in bio", "link in profile") if insta else title
+                stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%d.%m. %H:%M UTC")
+                tiktok_note(drive_tok, f"TikTok-Texte {ch['name']} (zum Kopieren).txt", f"[{stamp}] {title}\n\n{tcap}")
+        except Exception as e:
+            log("  (TikTok fehlgeschlagen:", str(e)[:300], ")")
     if ".srt" in side:
         add_captions(yt_tok, vid, download(drive_tok, side[".srt"]["id"], os.path.join(tmp, "subs.srt")), ch["language"])
     for f in vparts + [side[e] for e in side if e not in VIDEO_EXT]:

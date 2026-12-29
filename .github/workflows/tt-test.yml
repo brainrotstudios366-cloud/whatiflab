@@ -1,0 +1,28 @@
+name: TT-Test
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        default: kanal2
+permissions:
+  contents: write
+jobs:
+  tt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests cryptography
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KANAL1: ${{ secrets.YT_REFRESH_KANAL1 }}
+          DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+        run: |
+          python tools/yt_autopilot/tt_test.py ${{ github.event.inputs.channel }}
+          git config user.name "yt-autopilot"; git config user.email "yt-autopilot@users.noreply.github.com"
+          git add tools/yt_autopilot/tt_tokens.json; git diff --cached --quiet || (git commit -qm "tiktok: tokens (encrypted)" && git pull -q --rebase && git push -q)

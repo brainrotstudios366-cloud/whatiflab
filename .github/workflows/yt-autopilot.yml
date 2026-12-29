@@ -42,6 +42,8 @@ jobs:
           DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
           IG_TOKEN_KANAL1: ${{ secrets.IG_TOKEN_KANAL1 }}
           IG_TOKEN_KANAL2: ${{ secrets.IG_TOKEN_KANAL2 }}
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
           CHANNEL: ${{ github.event.inputs.channel || 'beide' }}
           FORCE_FIRST: ${{ github.event.inputs.force || 'false' }}
           PAGES_BRANCH: ccr-16e2688a-4mgjuf   # GitHub-Pages-Quelle (Settings -> Pages); "" wenn auf main /docs umgestellt
@@ -67,6 +69,7 @@ jobs:
             git add tools/yt_autopilot/state.json
             [ -f tools/yt_autopilot/ig_tokens.json ] && git add tools/yt_autopilot/ig_tokens.json
             [ -f tools/yt_autopilot/fb_tokens.json ] && git add tools/yt_autopilot/fb_tokens.json
+            [ -f tools/yt_autopilot/tt_tokens.json ] && git add tools/yt_autopilot/tt_tokens.json
             if ! git diff --cached --quiet; then
               git commit -q -m "yt-autopilot: state/stats update"
               for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
