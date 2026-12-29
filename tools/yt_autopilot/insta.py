@@ -37,7 +37,9 @@ def _uid(key, tok):
                         return iba["id"]
             except Exception as e:
                 print("  ID-Suche Fehler", e)
-    me = requests.get(f"{_base(tok)}/me", params={"fields": "user_id,username", "access_token": tok}, timeout=60)
+    flds = "user_id,username" if tok.startswith("IG") else "id,username"
+    me = requests.get(f"{_base(tok)}/me", params={"fields": flds, "access_token": tok}, timeout=60)
+    print("  /me:", me.status_code, me.text[:200])
     me.raise_for_status()
     return me.json().get("user_id") or me.json()["id"]
 
