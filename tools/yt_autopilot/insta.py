@@ -25,6 +25,18 @@ def _uid(key, tok):
         uid = str(CFG["channels"][key].get("instagram_id", "")).strip()
         if uid:
             return uid
+    if not tok.startswith("IG"):   # Facebook/Unified token without configured id: find the IG account behind it
+        for url, prm in ((f"{FB_GRAPH}/me/accounts", {"fields": "instagram_business_account{id,username}"}),
+                         (f"{FB_GRAPH}/me", {"fields": "instagram_business_account{id,username}"})):
+            try:
+                r = requests.get(url, params={**prm, "access_token": tok}, timeout=60).json()
+                print("  ID-Suche", url.rsplit("/", 1)[-1], str(r)[:300])
+                for it in (r.get("data") or [r]):
+                    iba = it.get("instagram_business_account") if isinstance(it, dict) else None
+                    if iba and iba.get("id"):
+                        return iba["id"]
+            except Exception as e:
+                print("  ID-Suche Fehler", e)
     me = requests.get(f"{_base(tok)}/me", params={"fields": "user_id,username", "access_token": tok}, timeout=60)
     me.raise_for_status()
     return me.json().get("user_id") or me.json()["id"]
