@@ -89,6 +89,13 @@ if __name__ == "__main__":
         if "access_token" not in j:
             print("Fehler:", r.status_code, str(j)[:400]); sys.exit(1)
         _store(key, j); print("OK, Scopes:", j.get("scope"), "open_id:", j.get("open_id", "")[:6] + "…")
+    elif cmd == "status":
+        tok = token(key)
+        r = requests.post(f"{API}/post/publish/status/fetch/", headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8"},
+                          json={"publish_id": urllib.parse.unquote(sys.argv[3])}, timeout=60)
+        print("STATUS", r.status_code, r.text[:500])
+        r = requests.get(f"{API}/user/info/", params={"fields": "display_name,username"}, headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+        print("USER", r.status_code, r.text[:300])
     elif cmd == "check":
         tok = token(key)
         r = requests.get(f"{API}/user/info/", params={"fields": "display_name,username"}, headers={"Authorization": f"Bearer {tok}"}, timeout=60)
