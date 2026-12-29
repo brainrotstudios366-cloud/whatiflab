@@ -22,8 +22,12 @@ if not [f for f in files if f["name"].lower().endswith(".mp4")]:
     print("Drive-Ordner leer - nehme den neuesten bereits hochgeladenen Short aus dem Papierkorb")
 names = {f["name"]: f for f in files}
 cands = sorted([f for f in files if f["name"].lower().endswith(".mp4") and f["id"] not in posted
-                and int(f.get("size", 0)) < 15e6 and os.path.splitext(f["name"])[0] + ".txt" in names],
+                and int(f.get("size", 0)) < 300e6 and os.path.splitext(f["name"])[0] + ".txt" in names],
                key=lambda f: f.get("createdTime", ""), reverse=True)
+for x in files:
+    if x["name"].lower().endswith(".mp4"):
+        print(" -", x.get("createdTime", "")[:16], x["name"][:60], "gepostet" if x["id"] in posted else "", int(x.get("size", 0)) // 1000000, "MB",
+              "" if os.path.splitext(x["name"])[0] + ".txt" in names else "(ohne .txt)")
 if not cands:
     print("Kein wartender Short im Drive-Ordner"); sys.exit(1)
 f = cands[0]
