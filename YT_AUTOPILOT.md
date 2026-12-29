@@ -80,6 +80,16 @@ Was du daraus ableitest, kurz in die Themenliste schreiben (Zeile `# Erkenntnis 
 (YouTube-Uploader hängt, Reels fehlen auf Instagram, Upload-Schleife steht) → Videos trotzdem bauen, aber die Abschlusszeile beginnt mit
 „⚠️ YT-Autopilot Problem:“ + die Zeilen von health.py + PushNotification.
 
+### 2d. Kommentare beantworten (nur Lauf SHORTS, nach dem Gesundheits-Check)
+Drive-Ordner 13JH_35N-_bhym9UHJGsfad7rEtAZ42PN: Datei „Kommentare (offen).json" lesen (falls vorhanden; der Uploader aktualisiert sie alle ~2 h).
+Für jeden Kommentar eine Antwort schreiben – in der Sprache des Kommentars (Kanal 1 meist Deutsch, Kanal 2 Englisch), 1–2 kurze Sätze, freundlich,
+mit 0–2 Emojis, persönlich auf den Inhalt bezogen (Mathe immer mit python3 prüfen!): richtige Lösung → loben + kleine Zusatzfrage; falsche Lösung →
+freundlich korrigieren mit kurzem Tipp; Frage → kurz erklären; Lob → bedanken + nächstes Thema anteasern. Spam, Beleidigungen, Links, Werbung,
+persönliche Daten → `"reply": ""` (wird übersprungen). Nie „KI“/„Bot“ erwähnen, nie Links posten, keine Versprechen.
+Ergebnis als NEUE Datei „Kommentar-Antworten.json" in denselben Ordner (create_file, text/plain, disableConversionToGoogleType true):
+`[{"id": "<id>", "kanal": "kanal1|kanal2", "reply": "…"}]` – höchstens 15 Antworten, die mit den meisten Likes / neuesten zuerst.
+Liegt dort schon eine „Kommentar-Antworten.json", nichts tun (wird noch gepostet). Fehler hier sind KEIN Problem-Fall (nur kurz in der ✅-Zeile erwähnen).
+
 ### 3. Formate rotieren (6 Short-Formate)
 `falsch` (Fehler-Check mit FALSCH-Stempel) · `trick` (Kopfrechen-Trick + „Jetzt du“) · `raetsel` (Rätsel mit Countdown) ·
 `mythos` (WAHR/FALSCH-Verdict) · `quiz` (3 Antworten + Countdown + Auflösung) · `alltag` (Alltags-Mathe: Pizza, Rabatt, Handyvertrag …).

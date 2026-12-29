@@ -55,6 +55,7 @@ jobs:
           while [ $(date +%s) -lt $end ]; do
             if [ $first = 1 ]; then FORCE=$FORCE_FIRST; else FORCE=false; fi; first=0
             FORCE=$FORCE python tools/yt_autopilot/upload.py || echo "Upload-Fehler (siehe oben)"
+            python tools/yt_autopilot/comments.py || echo "Kommentar-Fehler (siehe oben)"
             # free study packs: publish new PDFs from Drive "Lernpakete (Autopilot)" to GitHub Pages (docs/)
             python tools/lernpakete/sync.py || echo "Lernpaket-Sync-Fehler (siehe oben)"
             git add docs/lernpakete docs/study-packs tools/lernpakete/registry.json 2>/dev/null || true
