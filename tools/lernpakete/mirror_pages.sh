@@ -8,7 +8,8 @@ W=/tmp/pages_mirror; rm -rf $W
 git fetch -q --depth 1 origin "$PB" || { echo "Pages-Branch $PB nicht gefunden"; exit 0; }
 git worktree add -q -f $W FETCH_HEAD
 mkdir -p $W/docs
-for d in lernpakete study-packs; do rm -rf $W/docs/$d; [ -d docs/$d ] && cp -r docs/$d $W/docs/; done
+for d in lernpakete study-packs mathe math; do rm -rf $W/docs/$d; [ -d docs/$d ] && cp -r docs/$d $W/docs/; done
+for f in sitemap.xml robots.txt; do [ -f docs/$f ] && cp docs/$f $W/docs/; done
 cd $W
 git add docs
 if ! git diff --cached --quiet; then

@@ -66,6 +66,7 @@ jobs:
               python tools/yt_autopilot/stats.py || true
               python tools/yt_autopilot/backfill.py || true
               git add tools/yt_autopilot/stats.json tools/yt_autopilot/backfill.json
+              python tools/site/build.py && git add docs/mathe docs/math docs/sitemap.xml docs/robots.txt || true
             fi
             git add tools/yt_autopilot/state.json
             [ -f tools/yt_autopilot/ig_tokens.json ] && git add tools/yt_autopilot/ig_tokens.json
