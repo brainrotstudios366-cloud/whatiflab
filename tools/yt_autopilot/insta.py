@@ -139,16 +139,23 @@ def post_reel(key, path, cap):
         return None
     uid = _uid(key, tok)
     B = _base(tok)
-    r = requests.post(f"{B}/{uid}/media", data={"media_type": "REELS", "upload_type": "resumable",
-                                                     "caption": cap, "share_to_feed": "true", "access_token": tok}, timeout=60)
-    if not r.ok:
-        raise RuntimeError(f"Container: {r.status_code} {r.text[:300]}")
-    cid, uri = r.json()["id"], r.json()["uri"]
     data = open(path, "rb").read()
-    u = requests.post(uri, data=data, headers={"Authorization": f"OAuth {tok}", "offset": "0",
-                                               "file_size": str(len(data))}, timeout=600)
-    if not u.ok:
-        raise RuntimeError(f"Upload: {u.status_code} {u.text[:300]}")
+    err = ""
+    for attempt in range(4):   # Meta's upload endpoint fails now and then (ProcessingFailedError) -> fresh container, retry
+        r = requests.post(f"{B}/{uid}/media", data={"media_type": "REELS", "upload_type": "resumable",
+                                                         "caption": cap, "share_to_feed": "true", "access_token": tok}, timeout=60)
+        if not r.ok:
+            raise RuntimeError(f"Container: {r.status_code} {r.text[:300]}")
+        cid, uri = r.json()["id"], r.json()["uri"]
+        u = requests.post(uri, data=data, headers={"Authorization": f"OAuth {tok}", "offset": "0",
+                                                   "file_size": str(len(data)), "Content-Type": "application/octet-stream"}, timeout=600)
+        if u.ok:
+            break
+        err = f"Upload: {u.status_code} {u.text[:300]}"
+        print(f"  (Instagram-Upload Versuch {attempt + 1} fehlgeschlagen: {err[:160]})")
+        time.sleep(20 * (attempt + 1))
+    else:
+        raise RuntimeError(err)
     for _ in range(60):
         s = requests.get(f"{B}/{cid}", params={"fields": "status_code,status", "access_token": tok}, timeout=60).json()
         if s.get("status_code") == "FINISHED":
