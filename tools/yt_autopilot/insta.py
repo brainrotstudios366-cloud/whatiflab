@@ -26,13 +26,24 @@ def _uid(key, tok):
         if uid:
             return uid
     if not tok.startswith("IG"):   # Facebook/Unified token without configured id: find the IG account behind it
+        want = str(CFG["channels"][key].get("instagram_handle", "")).lstrip("@").lower()
+        try:   # business portfolio -> its Instagram accounts (works for tokens made via "Unified login")
+            bs = requests.get(f"{FB_GRAPH}/me/businesses", params={"fields": "id,name,owned_instagram_accounts{id,username},instagram_accounts{id,username}", "access_token": tok}, timeout=60).json()
+            print("  ID-Suche businesses", str(bs)[:400])
+            for b in bs.get("data", []):
+                for fld in ("owned_instagram_accounts", "instagram_accounts"):
+                    for a in (b.get(fld) or {}).get("data", []):
+                        if not want or a.get("username", "").lower() == want:
+                            return a["id"]
+        except Exception as e:
+            print("  ID-Suche Fehler", e)
         for url, prm in ((f"{FB_GRAPH}/me/accounts", {"fields": "instagram_business_account{id,username}"}),
-                         (f"{FB_GRAPH}/me", {"fields": "instagram_business_account{id,username}"})):
+                         ("https://graph.instagram.com/me", {"fields": "user_id,username"})):
             try:
                 r = requests.get(url, params={**prm, "access_token": tok}, timeout=60).json()
                 print("  ID-Suche", url.rsplit("/", 1)[-1], str(r)[:300])
                 for it in (r.get("data") or [r]):
-                    iba = it.get("instagram_business_account") if isinstance(it, dict) else None
+                    iba = (it.get("instagram_business_account") or ({"id": it.get("user_id")} if it.get("user_id") else None)) if isinstance(it, dict) else None
                     if iba and iba.get("id"):
                         return iba["id"]
             except Exception as e:
