@@ -17,6 +17,10 @@ from zoneinfo import ZoneInfo
 import requests
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lernpakete"))
 try:
+    import fb   # Facebook Page Reels (skipped until fb_tokens.json exists)
+except Exception:
+    fb = None
+try:
     import insta   # Instagram Reels cross-posting (skipped without IG_TOKEN_* secret)
 except Exception:
     insta = None
@@ -385,6 +389,19 @@ def process_channel(key, ch, drive_tok, st, tmp):
                     log("  (Instagram-Kommentar fehlgeschlagen:", str(e)[:200], ")")
         except Exception as e:
             log("  (Instagram fehlgeschlagen:", str(e)[:300], ")")
+    if kind == "short" and fb and not done[v["id"]].get("fb"):
+        try:
+            fcap = insta.caption(title, desc, lang) if insta else title
+            fvid = fb.post_reel(key, vpath, fcap)
+            if fvid:
+                done[v["id"]]["fb"] = fvid; save_state(st); log("  Facebook-Reel gepostet:", fvid)
+                if insta:
+                    try:
+                        fb.comment(key, fvid, insta.comment_text(side_meta.get("comment", ""), lang, ch.get("instagram_handle", "")))
+                    except Exception as e:
+                        log("  (Facebook-Kommentar fehlgeschlagen:", str(e)[:200], ")")
+        except Exception as e:
+            log("  (Facebook fehlgeschlagen:", str(e)[:300], ")")
     if ".srt" in side:
         add_captions(yt_tok, vid, download(drive_tok, side[".srt"]["id"], os.path.join(tmp, "subs.srt")), ch["language"])
     for f in vparts + [side[e] for e in side if e not in VIDEO_EXT]:

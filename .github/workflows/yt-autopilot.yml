@@ -66,6 +66,7 @@ jobs:
             fi
             git add tools/yt_autopilot/state.json
             [ -f tools/yt_autopilot/ig_tokens.json ] && git add tools/yt_autopilot/ig_tokens.json
+            [ -f tools/yt_autopilot/fb_tokens.json ] && git add tools/yt_autopilot/fb_tokens.json
             if ! git diff --cached --quiet; then
               git commit -q -m "yt-autopilot: state/stats update"
               for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done

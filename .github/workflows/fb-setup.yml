@@ -1,0 +1,27 @@
+name: FB-Setup
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: setup (Token tauschen) oder check
+        default: setup
+permissions:
+  contents: write
+jobs:
+  fb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests cryptography
+      - name: Facebook-Seiten einrichten
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
+          FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = setup ]; then python tools/yt_autopilot/fb.py setup; else python tools/yt_autopilot/fb.py; fi
+          git config user.name "yt-autopilot"; git config user.email "yt-autopilot@users.noreply.github.com"
+          if [ -f tools/yt_autopilot/fb_tokens.json ]; then git add tools/yt_autopilot/fb_tokens.json; git diff --cached --quiet || (git commit -qm "fb: page tokens (encrypted)" && git pull -q --rebase && git push -q); fi
