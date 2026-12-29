@@ -12,7 +12,7 @@ st = U.load_state()
 posted = st.setdefault("ig_posted", {})
 drive_tok = U.access_token("DRIVE_REFRESH" if os.environ.get("DRIVE_REFRESH", "").strip() else "YT_REFRESH_KANAL1")
 files = U.list_folder(drive_tok, ch["drive_folder"])
-if not [f for f in files if f["name"].lower().endswith(".mp4")]:
+if not [f for f in files if f["name"].lower().endswith(".mp4") and f["id"] not in posted]:
     # nothing waiting -> re-use the newest short that is already on YouTube (Drive trash keeps it 30 days)
     r = U.requests.get(U.DRIVE, params={"q": f"'{ch['drive_folder']}' in parents and trashed=true",
                                         "fields": "files(id,name,mimeType,createdTime,size)", "orderBy": "createdTime desc",
