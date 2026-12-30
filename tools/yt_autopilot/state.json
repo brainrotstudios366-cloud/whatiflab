@@ -468,7 +468,8 @@
     "kind": "short",
     "format": "falsch",
     "playlist": "Punkt vor Strich & Vorzeichen",
-    "series": "Mathe-Fehler des Tages #23"
+    "series": "Mathe-Fehler des Tages #23",
+    "linked": "Ci0_QzdnFsE"
    },
    "185dKRdaQUeIb7PSMvcpXkvSKRNN-vQzB": {
     "video": "Sj2UeiYxAhY",
@@ -477,7 +478,8 @@
     "kind": "short",
     "format": "falsch",
     "playlist": "Punkt vor Strich & Vorzeichen",
-    "series": "Mathe-Fehler des Tages #24"
+    "series": "Mathe-Fehler des Tages #24",
+    "linked": "Ci0_QzdnFsE"
    },
    "1Yte3fqt0V7Kx7KcIBn2GwYQkuLJbiBet": {
     "video": "WwmehEi2HPo",
@@ -525,7 +527,8 @@
     "format": "richtig",
     "playlist": "Punkt vor Strich & Vorzeichen",
     "series": "Mathe RICHTIG #1",
-    "ig": "18128962523519958"
+    "ig": "18128962523519958",
+    "linked": "Ci0_QzdnFsE"
    },
    "1ZrMc0GpIS5N570fTxg_NIf5Uq8wFITwj": {
     "video": "M3IB0wr7wyE",
@@ -554,6 +557,15 @@
     "format": "trick",
     "playlist": "Kopfrechen-Tricks",
     "series": "Kopfrechen-Trick #23"
+   },
+   "14yFAxzMj6VNADYl4OKlNsjaYFIROJwtb": {
+    "video": "Ci0_QzdnFsE",
+    "title": "10 Mathe-Fallen, auf die fast ALLE reinfallen – schaffst du 10/10?",
+    "at": "2026-12-30T16:09:47.263854Z",
+    "kind": "long",
+    "format": "lang-sammlung",
+    "playlist": "Punkt vor Strich & Vorzeichen",
+    "series": ""
    }
   },
   "kanal2": {
