@@ -211,6 +211,11 @@ def check(key):
     print("  Konto:", a.status_code, a.text[:300])
     q = requests.get(f"{B}/{uid}/content_publishing_limit", params={"fields": "config,quota_usage", "access_token": tok}, timeout=60)
     print("  Posting-Limit:", q.status_code, q.text[:300])
+    m = requests.get(f"{B}/{uid}/media", params={"fields": "id,media_type,media_product_type,permalink,timestamp,caption", "limit": 25, "access_token": tok}, timeout=60)
+    for it in m.json().get("data", []) if m.ok else []:
+        print("  MEDIA", it.get("timestamp"), it.get("media_product_type"), it.get("permalink"), (it.get("caption") or "")[:50].replace("\n", " "))
+    if not m.ok:
+        print("  Media-Liste:", m.status_code, m.text[:300])
     return 0 if a.ok else 1
 
 
