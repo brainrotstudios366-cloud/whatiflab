@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T03:59:27.292410+00:00",
+ "at": "2026-12-30T02:14:14.171815+00:00",
  "channels": {
   "kanal1": {
    "name": "Wurzelwerk.Mathe",
@@ -9,10 +9,10 @@
     "title": "Wurzelwerk.Mathe💡📐",
     "id": "UC2qJe1O2xqoLGXR1M8enW9w",
     "handle": "@brainrotstudios-w7w",
-    "viewCount": "65639",
-    "subscriberCount": "73",
+    "viewCount": "67268",
+    "subscriberCount": "74",
     "hiddenSubscriberCount": false,
-    "videoCount": "104"
+    "videoCount": "106"
    },
    "videos_status": 200,
    "videos": [
@@ -36,7 +36,7 @@
      "duration": "PT32S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 1161,
+     "viewCount": 1162,
      "likeCount": 12,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -114,7 +114,7 @@
      "duration": "PT33S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 621,
+     "viewCount": 622,
      "likeCount": 2,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -257,7 +257,7 @@
      "duration": "PT31S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 572,
+     "viewCount": 574,
      "likeCount": 3,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -465,11 +465,11 @@
      "duration": "PT27S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 1202,
+     "viewCount": 1205,
      "likeCount": 14,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 3
+     "commentCount": 4
     },
     {
      "id": "_1580XhTq0s",
@@ -482,7 +482,7 @@
      "likeCount": 10,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 2
+     "commentCount": 3
     },
     {
      "id": "ap1BOUKOItE",
@@ -491,7 +491,7 @@
      "duration": "PT25S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 1048,
+     "viewCount": 1050,
      "likeCount": 12,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -534,7 +534,7 @@
      "likeCount": 10,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 7
+     "commentCount": 9
     },
     {
      "id": "L-oqHHk36Os",
@@ -560,7 +560,7 @@
      "likeCount": 24,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 3
+     "commentCount": 5
     },
     {
      "id": "kTRefpTWhNw",
@@ -586,7 +586,7 @@
      "likeCount": 8,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 3
+     "commentCount": 5
     },
     {
      "id": "BOP_Mwzfea4",
@@ -608,7 +608,7 @@
      "duration": "PT21S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 772,
+     "viewCount": 774,
      "likeCount": 4,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -621,11 +621,11 @@
      "duration": "PT26S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 1044,
+     "viewCount": 1049,
      "likeCount": 8,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 2
+     "commentCount": 3
     },
     {
      "id": "XRcG2109-5o",
@@ -673,7 +673,7 @@
      "duration": "PT27S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 1158,
+     "viewCount": 1160,
      "likeCount": 4,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -699,7 +699,7 @@
      "duration": "PT29S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 476,
+     "viewCount": 477,
      "likeCount": 3,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -712,11 +712,11 @@
      "duration": "PT26S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 930,
+     "viewCount": 932,
      "likeCount": 3,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 2
+     "commentCount": 3
     },
     {
      "id": "CquFEl-akv0",
@@ -738,7 +738,7 @@
      "duration": "PT28S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 492,
+     "viewCount": 500,
      "likeCount": 6,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -751,7 +751,7 @@
      "duration": "PT28S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 969,
+     "viewCount": 972,
      "likeCount": 8,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -764,11 +764,11 @@
      "duration": "PT30S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 802,
+     "viewCount": 837,
      "likeCount": 6,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 3
+     "commentCount": 5
     },
     {
      "id": "WwmehEi2HPo",
@@ -777,11 +777,11 @@
      "duration": "PT29S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 602,
-     "likeCount": 5,
+     "viewCount": 653,
+     "likeCount": 6,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 1
+     "commentCount": 3
     },
     {
      "id": "_yzlMPMP7fs",
@@ -790,8 +790,8 @@
      "duration": "PT31S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 116,
-     "likeCount": 1,
+     "viewCount": 210,
+     "likeCount": 3,
      "dislikeCount": 0,
      "favoriteCount": 0,
      "commentCount": 1
@@ -803,11 +803,11 @@
      "duration": "PT27S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 924,
+     "viewCount": 957,
      "likeCount": 12,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 2
+     "commentCount": 3
     },
     {
      "id": "CS7vTRpX-sY",
@@ -816,11 +816,37 @@
      "duration": "PT10M16S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 3,
+     "viewCount": 17,
      "likeCount": 0,
      "dislikeCount": 0,
      "favoriteCount": 0,
      "commentCount": 1
+    },
+    {
+     "id": "Yrra7lc5BCY",
+     "title": "Klammern RICHTIG auflösen – 3 Fixes gegen Punktverlust #klammernauflösen #mathetricks",
+     "published": "2026-12-29T09:05:47Z",
+     "duration": "PT36S",
+     "privacy": "public",
+     "auto": true,
+     "viewCount": 147,
+     "likeCount": 2,
+     "dislikeCount": 0,
+     "favoriteCount": 0,
+     "commentCount": 1
+    },
+    {
+     "id": "M3IB0wr7wyE",
+     "title": "3/4 · 2 = 6/8? FALSCH! Fast alle verdoppeln hier zu viel #bruchrechnen #mathefehler",
+     "published": "2026-12-29T11:06:49Z",
+     "duration": "PT27S",
+     "privacy": "public",
+     "auto": true,
+     "viewCount": 422,
+     "likeCount": 2,
+     "dislikeCount": 0,
+     "favoriteCount": 0,
+     "commentCount": 2
     },
     {
      "id": "VB7o5bqPoLs",
@@ -829,7 +855,7 @@
      "duration": "PT16S",
      "privacy": "public",
      "auto": false,
-     "viewCount": 849,
+     "viewCount": 851,
      "likeCount": 3,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -1232,7 +1258,7 @@
      "duration": "PT59S",
      "privacy": "public",
      "auto": false,
-     "viewCount": 395,
+     "viewCount": 397,
      "likeCount": 7,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -1297,7 +1323,7 @@
      "duration": "PT1M3S",
      "privacy": "public",
      "auto": false,
-     "viewCount": 42,
+     "viewCount": 43,
      "likeCount": 1,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -1323,7 +1349,7 @@
      "duration": "PT8M2S",
      "privacy": "public",
      "auto": false,
-     "viewCount": 36,
+     "viewCount": 37,
      "likeCount": 3,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -1378,10 +1404,10 @@
     "title": "RootWorkMath",
     "id": "UC5cGUJ4z6w43hsXXjJQ1uhA",
     "handle": "@rootworkmath",
-    "viewCount": "54066",
-    "subscriberCount": "37",
+    "viewCount": "54653",
+    "subscriberCount": "41",
     "hiddenSubscriberCount": false,
-    "videoCount": "72"
+    "videoCount": "75"
    },
    "videos_status": 200,
    "videos": [
@@ -1457,7 +1483,7 @@
      "duration": "PT36S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 1288,
+     "viewCount": 1292,
      "likeCount": 14,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -1613,11 +1639,11 @@
      "duration": "PT21S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 936,
+     "viewCount": 937,
      "likeCount": 2,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 7
+     "commentCount": 8
     },
     {
      "id": "mFdPS7suviA",
@@ -1665,7 +1691,7 @@
      "duration": "PT36S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 864,
+     "viewCount": 867,
      "likeCount": 5,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -1691,7 +1717,7 @@
      "duration": "PT37S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 1082,
+     "viewCount": 1083,
      "likeCount": 4,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -1743,7 +1769,7 @@
      "duration": "PT37S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 776,
+     "viewCount": 777,
      "likeCount": 7,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -1873,7 +1899,7 @@
      "duration": "PT22S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 1032,
+     "viewCount": 1033,
      "likeCount": 6,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -1890,7 +1916,7 @@
      "likeCount": 1,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 2
+     "commentCount": 3
     },
     {
      "id": "8l8newSiIgM",
@@ -1912,11 +1938,11 @@
      "duration": "PT32S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 1120,
+     "viewCount": 1123,
      "likeCount": 4,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 4
+     "commentCount": 6
     },
     {
      "id": "SBtJ9D6yGi0",
@@ -1925,7 +1951,7 @@
      "duration": "PT10M15S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 1,
+     "viewCount": 2,
      "likeCount": 0,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -1964,7 +1990,7 @@
      "duration": "PT25S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 770,
+     "viewCount": 773,
      "likeCount": 3,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -1977,11 +2003,11 @@
      "duration": "PT32S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 1106,
+     "viewCount": 1108,
      "likeCount": 8,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 4
+     "commentCount": 6
     },
     {
      "id": "MqX6iQ10kcg",
@@ -1990,7 +2016,7 @@
      "duration": "PT26S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 755,
+     "viewCount": 758,
      "likeCount": 9,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -2033,7 +2059,7 @@
      "likeCount": 9,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 7
+     "commentCount": 10
     },
     {
      "id": "bhApDyml7hY",
@@ -2055,7 +2081,7 @@
      "duration": "PT30S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 966,
+     "viewCount": 972,
      "likeCount": 6,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -2068,11 +2094,11 @@
      "duration": "PT25S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 1011,
+     "viewCount": 1012,
      "likeCount": 11,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 3
+     "commentCount": 4
     },
     {
      "id": "AZcka3JvqOI",
@@ -2081,7 +2107,7 @@
      "duration": "PT9M31S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 6,
+     "viewCount": 8,
      "likeCount": 0,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -2094,7 +2120,7 @@
      "duration": "PT28S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 1040,
+     "viewCount": 1047,
      "likeCount": 10,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -2120,11 +2146,11 @@
      "duration": "PT29S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 1036,
-     "likeCount": 15,
+     "viewCount": 1067,
+     "likeCount": 17,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 4
+     "commentCount": 7
     },
     {
      "id": "z-rZGV-Xmsg",
@@ -2133,7 +2159,7 @@
      "duration": "PT31S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 305,
+     "viewCount": 315,
      "likeCount": 1,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -2159,11 +2185,11 @@
      "duration": "PT28S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 904,
+     "viewCount": 1005,
      "likeCount": 9,
      "dislikeCount": 0,
      "favoriteCount": 0,
-     "commentCount": 2
+     "commentCount": 3
     },
     {
      "id": "5JpKzjUWLJ0",
@@ -2172,8 +2198,8 @@
      "duration": "PT34S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 663,
-     "likeCount": 5,
+     "viewCount": 916,
+     "likeCount": 6,
      "dislikeCount": 0,
      "favoriteCount": 0,
      "commentCount": 1
@@ -2185,11 +2211,50 @@
      "duration": "PT30S",
      "privacy": "public",
      "auto": true,
-     "viewCount": 537,
-     "likeCount": 3,
+     "viewCount": 870,
+     "likeCount": 6,
      "dislikeCount": 0,
      "favoriteCount": 0,
      "commentCount": 3
+    },
+    {
+     "id": "dQmE-qaTcgw",
+     "title": "36 × 15 = ? In your head in 3 seconds – the ×15 trick #mentalmath #mathtricks",
+     "published": "2026-12-29T09:06:31Z",
+     "duration": "PT25S",
+     "privacy": "public",
+     "auto": true,
+     "viewCount": 870,
+     "likeCount": 7,
+     "dislikeCount": 0,
+     "favoriteCount": 0,
+     "commentCount": 3
+    },
+    {
+     "id": "tSy4Vh-R-C4",
+     "title": "Percent the RIGHT way – 3 fixes almost nobody knows #percentages #mathtricks",
+     "published": "2026-12-29T11:07:46Z",
+     "duration": "PT35S",
+     "privacy": "public",
+     "auto": true,
+     "viewCount": 130,
+     "likeCount": 2,
+     "dislikeCount": 0,
+     "favoriteCount": 0,
+     "commentCount": 1
+    },
+    {
+     "id": "afSLgzkEnzw",
+     "title": "17 sheep, all but 9 run away – how many left? Most say 8 #mathriddle #mathquiz",
+     "published": "2026-12-29T16:09:36Z",
+     "duration": "PT32S",
+     "privacy": "public",
+     "auto": true,
+     "viewCount": 711,
+     "likeCount": 6,
+     "dislikeCount": 0,
+     "favoriteCount": 0,
+     "commentCount": 1
     },
     {
      "id": "CuiubZswntE",
@@ -2211,7 +2276,7 @@
      "duration": "PT21S",
      "privacy": "public",
      "auto": false,
-     "viewCount": 1444,
+     "viewCount": 1445,
      "likeCount": 8,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -2289,7 +2354,7 @@
      "duration": "PT20S",
      "privacy": "public",
      "auto": false,
-     "viewCount": 1896,
+     "viewCount": 1897,
      "likeCount": 12,
      "dislikeCount": 0,
      "favoriteCount": 0,
