@@ -536,6 +536,15 @@
     "playlist": "Brüche – Fehler & Tricks",
     "series": "Mathe-Fehler des Tages #26",
     "ig": "18237455200329014"
+   },
+   "1gnAt5ak6AMzd-VXfKrUbaeNYjx4FkmeV": {
+    "video": "T9wSfG1WldA",
+    "title": "Kommazahlen RICHTIG rechnen – 3 Fixes gegen Kommafehler #kommazahlen #mathetricks",
+    "at": "2026-12-30T09:05:26.883455Z",
+    "kind": "short",
+    "format": "richtig",
+    "playlist": "Kopfrechen-Tricks",
+    "series": "Mathe RICHTIG #2"
    }
   },
   "kanal2": {
@@ -963,7 +972,8 @@
     "kind": "short",
     "format": "trick",
     "playlist": "Mental Math Tricks",
-    "series": "Mental Math Trick #9"
+    "series": "Mental Math Trick #9",
+    "linked": "7WcyTyDMtN0"
    },
    "1CPFTnfbfX43RGbdcd6DngbfVOj2PY1mk": {
     "video": "AZcka3JvqOI",
@@ -1000,7 +1010,8 @@
     "kind": "short",
     "format": "trick",
     "playlist": "Mental Math Tricks",
-    "series": "Mental Math Trick #10"
+    "series": "Mental Math Trick #10",
+    "linked": "7WcyTyDMtN0"
    },
    "1RPmTckd8V7ld03fv8iNGdyKZeq8DSc6N": {
     "video": "z-rZGV-Xmsg",
@@ -1054,7 +1065,8 @@
     "kind": "short",
     "format": "trick",
     "playlist": "Mental Math Tricks",
-    "series": "Mental Math Trick #11"
+    "series": "Mental Math Trick #11",
+    "linked": "7WcyTyDMtN0"
    },
    "18v-nD7y-N4znmzoRcbu3tXJoikojfoWS": {
     "video": "tSy4Vh-R-C4",
@@ -1074,6 +1086,15 @@
     "format": "quiz",
     "playlist": "Math Riddles & Logic",
     "series": "Math Riddle #25"
+   },
+   "19n1uqGWNwBVHMNbj6_u-fhl3h5N54VGM": {
+    "video": "7WcyTyDMtN0",
+    "title": "Mental Math Quiz: Can You Get 20/20? (Easy to Impossible)",
+    "at": "2026-12-30T09:05:39.950957Z",
+    "kind": "long",
+    "format": "challenge",
+    "playlist": "Mental Math Tricks",
+    "series": ""
    }
   }
  },
