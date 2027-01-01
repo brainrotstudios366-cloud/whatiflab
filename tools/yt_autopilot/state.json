@@ -584,6 +584,15 @@
     "format": "falsch",
     "playlist": "Punkt vor Strich & Vorzeichen",
     "series": "Mathe-Fehler des Tages #27"
+   },
+   "1TnPSrBcJRHDSh-wcaosMyXGD5L9GWJSy": {
+    "video": "SxzZb1R72iU",
+    "title": "Prozent RICHTIG rechnen – 3 Fixes, die fast keiner kennt #prozentrechnung #mathetricks",
+    "at": "2027-01-01T09:03:03.681597Z",
+    "kind": "short",
+    "format": "richtig",
+    "playlist": "Prozentrechnung",
+    "series": "Mathe RICHTIG #4"
    }
   },
   "kanal2": {
@@ -1151,7 +1160,8 @@
     "kind": "short",
     "format": "falsch",
     "playlist": "Algebra & Equations",
-    "series": "Math Mistake of the Day #13"
+    "series": "Math Mistake of the Day #13",
+    "linked": "fPykXkydx5U"
    },
    "1P-NSfwncSpg17G7EddPpljNcy3Ol_kZG": {
     "video": "g7RoVl--aEQ",
@@ -1160,7 +1170,8 @@
     "kind": "short",
     "format": "richtig",
     "playlist": "Algebra & Equations",
-    "series": "Math the RIGHT Way #3"
+    "series": "Math the RIGHT Way #3",
+    "linked": "fPykXkydx5U"
    },
    "1yK0xTksZRxqCBFcxMDCWLHeGoJMAsW8F": {
     "video": "jkLeYcZpH7I",
@@ -1170,6 +1181,15 @@
     "format": "quiz",
     "playlist": "Math Riddles & Logic",
     "series": "Math Riddle #26"
+   },
+   "1cHJ_0N_e1nAS13ML-Gpk2SKT8KtoswTu": {
+    "video": "fPykXkydx5U",
+    "title": "10 Math Mistakes Almost Everyone Makes (Can You Get 10/10?)",
+    "at": "2027-01-01T09:03:15.295448Z",
+    "kind": "long",
+    "format": "sammlung",
+    "playlist": "Algebra & Equations",
+    "series": ""
    }
   }
  },
