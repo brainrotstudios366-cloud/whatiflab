@@ -49,7 +49,7 @@ Sonst: `mcp__claude-code-remote__add_repo` (owner `brainrotstudios366-cloud`, re
 cd <repo>; REPO=$(git rev-parse --show-toplevel)
 git fetch -q origin main && git checkout -q origin/main -- projects/ytshort YT_AUTOPILOT.md tools/yt_autopilot
 WORK=$HOME/work; mkdir -p $WORK
-python3 -c "import numpy, PIL.Image" 2>/dev/null || pip install -q numpy pillow   # manche Container haben ein kaputtes PIL
+python3 -c "import numpy, scipy.signal, PIL.Image" 2>/dev/null || pip install -q --break-system-packages numpy scipy pillow   # manche Container haben ein kaputtes PIL
 TZ=Europe/Vienna date '+%F %A %H:%M'
 ```
 **OUT-Ordner** (für die Drive-Uploads muss die Datei unter dem Arbeitsverzeichnis ODER im Scratchpad liegen): `OUT=<Scratchpad-Verzeichnis aus dem
@@ -104,6 +104,22 @@ Titel: DE „Brüche RICHTIG kürzen – 3 Fixes, die fast keiner kennt“, EN �
 Serie: K1 „Mathe RICHTIG #N“, K2 „Math the RIGHT Way #N“. Nach dem Test: in perf.py vergleichen; ist `richtig` ≥ Kanalschnitt → fest in die Rotation.
 Akzentfarben rotieren (z. B. #E8590C #7B2FF7 #0CA678 #1C7ED6 #D6336C #F08C00 #2B8A3E #D63A3A), Musik `calm|upbeat|puzzle` wechseln.
 
+### 3b. Look-Vergleich „Holz“ gegen „bisher“ (05.01.–18.01.2027, vom Besitzer am 02.01.2027 freigegeben)
+Pro Kanal und Tag GENAU 1 Short im **Holz-Look** (`"mode":"holz"`, `"format":"holz"`, Doku: README „Holz-Look“) + 1 Short im **bisherigen Look** (`fmt.js`).
+Anzahl bleibt bei 4 Shorts pro Lauf. Der Vergleich muss fair sein:
+- Beide Shorts eines Kanals: ähnlich leicht, ähnlich starkes Thema (Aufgabe mit Zahlen im Titel), ähnliche Länge. Der bisherige Look nimmt `falsch` oder `trick`, **kein `richtig`** mehr
+  (Test beendet: Kanal 1 Ø 249, Kanal 2 Ø 720 Aufrufe, klar unter Schnitt).
+- Reihenfolge beim Drive-Upload wechseln: gerades Datum Holz zuerst, ungerades Datum bisheriger Look zuerst (der Uploader nimmt das älteste Video zuerst).
+- Im Holz-Look: **12–20 s**, 5–6 Zeilen, Antwort erst im letzten Drittel, KEIN Outro und kein Folge-Button; letzte Zeile = kurze Aufgabe an die Zuschauer („Und jetzt du: …“),
+  die Folge-Bitte steht nur in Beschreibung/Kommentar. Nur Wörter sagen, die man braucht. Nicht „ohne Stift“ sagen (der Bleistift schreibt mit).
+- Stimme im Holz-Look: `Zubenelgenubi` (setzt `new_short.py`), EIN Aufruf für den ganzen Text, dann `split_tts.py`. Bisheriger Look: weiter Puck.
+- Würfel nur, wo sie etwas ZEIGEN: Prozent, Malnehmen (zerlegen, halbieren/verdoppeln, neuner = zehner − 1), Quadratzahlen, Summen, Brüche einer Menge, Differenzen. Regeln (Vorzeichen,
+  Klammern, Potenzen) ohne Würfel, nur Papier + Stift (`holz_ohne_wuerfel_de.json`). Höchstens ≈ 120 Würfel, `s` ≥ 46.
+- Abwechslung ist Pflicht: nie zweimal hintereinander gleicher `intro`, gleiche Farbe, gleiche Anordnung (Raster links + Rechnung rechts / Raster oben + Rechnung unten / zwei Blöcke).
+- Prüfen: Vorschau ohne `OFFPAGE`/`OVERLAP`; Würfelzahlen mit python3 nachrechnen; die ersten 0,5 s müssen sich bewegen und die Aufgabe ist ab Bild 0 lesbar.
+Scheitert der Holz-Look technisch, das Video im bisherigen Look bauen und in der Abschlusszeile als Problem nennen.
+Ab 19.01.2027: `perf.py` vergleichen (`holz` gegen `falsch`/`trick` seit 05.01.); bis der Besitzer entscheidet, 1:1 weitermachen.
+
 ### 4. Spec schreiben (pro Video eine JSON-Datei, siehe README + examples)
 Pflichtfelder für den Uploader (alle Videos): `"playlist"` = GENAU einer der Namen aus `tools/yt_autopilot/config.json` → `channels.<kanal>.playlists`
 (erste Spalte; nicht neu erfinden), `"comment"` = erster Kommentar unter dem Video (konkrete Frage zum Video, z. B. „Was hast du zuerst gerechnet – 1 oder 9? 👇“,
@@ -127,7 +143,7 @@ Shorts-Regeln:
   (ohne #shorts) an den Titel an, z. B. „68 · 9 = ? Im Kopf in 3 Sekunden #kopfrechnen #mathetricks #mathe“. Deshalb `title` ohne „#Shorts“, OHNE Seriennummer („#4“ wäre ein Hashtag) und ≤ 65 Zeichen,
   die ersten 3 Hashtags müssen die besten Suchbegriffe sein. `#shorts` setzt finalize.py nur in der Beschreibung an Position 3. Mehr als 15 → YouTube ignoriert alle (finalize kürzt auf 12).
   `tags`: 12–20 Suchbegriffe (Thema, Varianten, Schulstufe, Kanalname). Beides muss zum konkreten Thema passen.
-- Ton (`tone`) gelegentlich variieren (z. B. „verschwörerisch-spannend“, „Quizshow-Moderator“, „ruhig-erklärend mit Aha-Moment“) – Stimme bleibt Puck.
+- (Bisheriger Look) Ton (`tone`) gelegentlich variieren (z. B. „verschwörerisch-spannend“, „Quizshow-Moderator“, „ruhig-erklärend mit Aha-Moment“) – Stimme bleibt Puck.
 
 Lange Videos (`"mode": "long"`) – **Strategie ab 28.12.2026** (Daten 26.12.: reine Schul-Erklärvideos „X einfach erklärt – Klasse 7“
 bekommen nach 1–3 Wochen 0–7 Aufrufe – die Suche wird von großen Kanälen beherrscht, deutsche Suchvolumen für solche Begriffe sind winzig;

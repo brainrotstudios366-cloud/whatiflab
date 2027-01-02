@@ -1,0 +1,96 @@
+{
+ "slug": "example_holz_schrift_de",
+ "channel": "kanal1",
+ "lang": "de",
+ "mode": "holz",
+ "format": "holz",
+ "accent": "#D63A3A",
+ "music": "puzzle",
+ "pill": "FEHLER-CHECK",
+ "tail": 0.9,
+ "lineGap": 0.36,
+ "capY": 1440,
+ "title": "−4² = 16? Fast alle tappen rein",
+ "file_title": "Minus 4 hoch 2 ist 16 - Fast alle tappen rein",
+ "playlist": "Potenzen & Wurzeln",
+ "series": "Mathe-Fehler des Tages #0",
+ "comment": "Was ist −5²? 👇",
+ "lines": [
+  {
+   "say": "Minus vier hoch zwei ist sechzehn? Falsch.",
+   "cap": "−4² = 16? Falsch."
+  },
+  {
+   "say": "Das Hoch zwei gehört nur zur Vier.",
+   "cap": "Das „hoch 2“ gehört nur zur 4."
+  },
+  {
+   "say": "Also: vier mal vier. Und das Minus bleibt davor.",
+   "cap": "Also: 4 · 4. Und das Minus bleibt davor."
+  },
+  {
+   "say": "Minus sechzehn.",
+   "cap": "−16."
+  },
+  {
+   "say": "Und minus fünf hoch zwei?",
+   "cap": "Und −5²?"
+  }
+ ],
+ "cam": [
+  {
+   "at": "start",
+   "z": 1
+  },
+  {
+   "at": 1,
+   "z": 1.05,
+   "y": 930,
+   "d": 6
+  },
+  {
+   "at": [
+    4,
+    "end",
+    0.2
+   ],
+   "z": 1,
+   "x": 540,
+   "y": 960,
+   "d": 0.9
+  }
+ ],
+ "description": "−4² ist nicht 16. Potenzen binden stärker als das Minus.\nWas ist −5²? 👇",
+ "hashtags": [
+  "#potenzen",
+  "#mathefehler",
+  "#mathe",
+  "#vorzeichen",
+  "#lernen",
+  "#mathetricks",
+  "#mathematik",
+  "#nachhilfe"
+ ],
+ "tags": [
+  "potenzen",
+  "minus 4 hoch 2",
+  "vorzeichen",
+  "mathe fehler",
+  "potenzregeln",
+  "mathe",
+  "hoch 2",
+  "quadrat",
+  "klammer",
+  "wurzelwerk mathe",
+  "mathe lernen",
+  "nachhilfe"
+ ],
+ "scene": [
+  {"t": "write", "at": "start", "text": ["−4^2", "=", ["16", "ink"], ["?", "accent"]], "x": 540, "y": 380, "size": 210, "mark": 0, "markAt": [1, 0.1]},
+  {"t": "strike", "at": [0, "Falsch"], "r": [560, 300, 190, 170], "color": "red", "lw": 10, "out": [4, "end", 0.4]},
+  {"t": "write", "at": [1, "nur"], "text": ["nur", ["4^2", "accent"]], "x": 540, "y": 650, "size": 130, "out": [4, 0]},
+  {"t": "write", "at": 2, "times": [[2, "vier mal"], [2, "Minus"]], "text": ["4 · 4 = 16", "  →  −(4 · 4)"], "x": 540, "y": 870, "size": 100, "out": [4, 0]},
+  {"t": "write", "at": [3, -0.1], "text": ["−4^2 =", ["−16", "accent"]], "x": 540, "y": 1130, "size": 190, "box": 1, "boxAt": [3, "end", 0], "boxColor": "accent", "out": [4, 0]},
+  {"t": "write", "at": [4, 0.1], "text": ["−5^2", "=", ["?", "accent"]], "x": 540, "y": 900, "size": 190, "out": [4, "end", 0.45]}
+ ]
+}

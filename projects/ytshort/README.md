@@ -83,8 +83,33 @@ Same top-level fields plus `sections` instead of `steps`, and `thumb`:
 - 8:00 needs about 55–65 lines (≈ 5500 characters) + exercise countdowns; tune `lineGap` (1.0–1.6) after `assemble`.
 - `examples/long_de.json` is a structurally complete but SHORTENED example (30 lines ≈ 4:30) – real videos need the full length.
 
+## Holz-Look (`"mode": "holz"`, `"format": "holz"`) – Karoheft + real wooden cubes (since 05.01.2027)
+Squared paper, handwriting, brand line and pill as always, plus photoreal wooden cubes (sprites rendered once in Blender, `engine/holz/`), a pencil that
+writes everything, wooden clicks where every cube plays a note, and a seamless loop. Renders in ~30 s. Examples: `examples/holz_prozent_de.json`,
+`holz_mult_en.json`, `holz_ohne_wuerfel_de.json` (rules without cubes).
+```
+python3 $P/new_short.py spec.json $W && cd $W && python3 fake_vo.py . && ./make.sh preview    # fix OFFPAGE / OVERLAP / WORD? / SPRITE?
+audio_synthesize  (ONE call, body printed by new_short.py)  ->  python3 split_tts.py . <wav>    # error? one retry, then one call per line + collect_tts.py
+./make.sh preview && ./make.sh render && python3 finalize.py . $OUT/kanalN
+```
+Top level: `pill` (UPPERCASE, no emoji), `accent`, `music` (`calm|upbeat|puzzle` = key of the cube notes), `capY` (caption height, 1440–1490),
+`lineGap` 0.34–0.4, `tail` 0.9–1.0, `cam` (slow zoom keys `{at,z,x,y,d}`, always back to `z:1` at the end), `lines` as usual (`|` in `cap` splits a caption).
+`scene` = list of items with `at` (same timing syntax as steps, plus `"start"` and `["t", seconds]`):
+| `t` | fields | what |
+|---|---|---|
+| `write` | `text` (string, or tokens `["10 %","=",["8","accent"]]`; `[3/4]` in a string = fraction, `^2`), `x`,`y`,`size`,`align` (`l`), `times` (one start per token), `box`/`boxAt`/`boxColor` and `mark`/`markAt` (token index), `out` | handwriting, the pencil follows |
+| `cubes` | `id`,`cols`,`rows`,`x` (centre),`y` (top),`s` (cube width px),`intro`: `drop` / `rows` / `wave` | grid; row 0 = FRONT row (bottom), col 0 = left. Row height on screen ≈ 0.92·s, width ≈ 1.045·s |
+| `wave` | `id` | ripple through the grid |
+| `flip` | `id`,`cells` `[c0,r0,c1,r1]`,`step`,`color` `red/blue/green/orange` | cubes tip forward one cell and show the lacquered face |
+| `move` | `id`,`cells`,`dx`,`dy` (in cells, `dy`>0 = towards the viewer),`d`,`hit` (clack) | slide |
+| `sweep` / `home` | `id`, `dir` | end of video: cubes swept off (with `drop`/`rows`) / roll back (with `wave`) → loop |
+| `mark` `box` `line` `strike` `brace` | `r` `[x,y,w,h]`, `color` | pen marks |
+Rules: page = x 40–1040, writing down to y ≈ 1400, captions below it, nothing under y 1560 (app buttons). Count the cubes with python – cols·rows and every
+flipped group must be EXACTLY the numbers that are spoken. Something must move in the first 0.5 s (`drop`/`rows`, or `strike`/`mark` at `[0,0.2]`).
+Everything written during the video fades by itself before the loop point.
+
 ## Files
 `engine/` h1.js (Karoheft helpers), fmt.js (short format engine), fmt_long.js (lesson engine + thumbnail), h3.js (frame, captions),
 h.html, rscene.js (frame renderer), rt.js (preview frames), dump.js (SFX events), thumb.js, fonts/ (Caveat, OFL).
 `assemble.py` VO timeline · `audio.py` SFX + own music + ducking · `make.sh` preview/render · `finalize.py` checks + upload files ·
-`collect_tts.py` · `fake_vo.py` · `new_short.py`.
+`audio_holz.py` sound for the Holz-Look · `split_tts.py` · `collect_tts.py` · `fake_vo.py` · `new_short.py`.

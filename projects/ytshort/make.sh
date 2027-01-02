@@ -28,7 +28,9 @@ EOF
 fi
 if [ "$mode" = render ]; then
   ./build.sh
-  node dump.js >/dev/null && python3 audio.py || exit 1
+  HOLZ=$(python3 -c "import json;print(1 if json.load(open('spec.json')).get('mode')=='holz' else 0)")
+  if [ "$HOLZ" = 1 ]; then AUD=audio_holz.py; export CRF=${CRF:-23}; else AUD=audio.py; fi
+  node dump.js >/dev/null && python3 $AUD || exit 1
   ffmpeg -loglevel error -y -i mix.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.8:level=false,volume=1dB" -ar 48000 -ac 2 sfx_norm.wav
   NF=$(node -e "const d=require('./vo/timing.json');console.log(Math.round(d.dur*30))")
   LONG=$(python3 -c "import json;print(1 if json.load(open('spec.json')).get('mode')=='long' else 0)")

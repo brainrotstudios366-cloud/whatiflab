@@ -25,7 +25,7 @@ for i in range(len(L)):
     e = np.abs(a); idx = np.where(e > 0.02)[0]
     s = max(0, idx[0] - int(0.05 * sr)); t = min(len(a), idx[-1] + int(0.12 * sr)); a = a[s:t].copy()
     n = int(0.015 * sr); a[:n] *= np.linspace(0, 1, n); a[-n:] *= np.linspace(1, 0, n); segs.append(a)
-t = 0.15; lt = []; parts = []
+t = float(spec.get("lead", 0.15)); lt = []; parts = []
 for i, a in enumerate(segs):
     lt.append({"i": i, "t0": round(t, 3), "t1": round(t + len(a) / sr, 3)}); parts.append((t, a))
     gap = gap0 + (0.15 if i == 0 else 0) + pause.get(i, 0) + (0.5 if LONG and (i + 1) in secstart else 0)

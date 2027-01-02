@@ -1,0 +1,109 @@
+{
+ "slug": "example_holz_prozent_de",
+ "channel": "kanal1",
+ "lang": "de",
+ "mode": "holz",
+ "format": "holz",
+ "accent": "#D63A3A",
+ "music": "calm",
+ "pill": "OHNE TASCHENRECHNER",
+ "tail": 1.0,
+ "lineGap": 0.38,
+ "title": "15 % von 80 = ? So siehst du es sofort",
+ "file_title": "15 Prozent von 80 - So siehst du es sofort",
+ "playlist": "Prozentrechnung",
+ "series": "Kopfrechen-Trick #0",
+ "comment": "Und 15 % von 60? 👇",
+ "lines": [
+  {
+   "say": "Fünfzehn Prozent von achtzig.",
+   "cap": "15 % von 80."
+  },
+  {
+   "say": "Also: achtzig Würfel.",
+   "cap": "Also: 80 Würfel."
+  },
+  {
+   "say": "Zehn Prozent davon sind genau eine Reihe. Das sind acht.",
+   "cap": "10 % sind genau eine Reihe.| Das sind 8."
+  },
+  {
+   "say": "Und fünf Prozent? Die halbe Reihe. Vier.",
+   "cap": "Und 5 %? Die halbe Reihe: 4."
+  },
+  {
+   "say": "Acht und vier, macht zwölf.",
+   "cap": "8 und 4, macht 12."
+  },
+  {"say": "Und jetzt du: fünfzehn Prozent von sechzig.", "cap": "Und jetzt du: 15 % von 60."}
+ ],
+ "cam": [
+  {
+   "at": "start",
+   "z": 1
+  },
+  {
+   "at": 2,
+   "z": 1.025,
+   "y": 950,
+   "d": 5
+  },
+  {
+   "at": 4,
+   "z": 1.05,
+   "y": 975,
+   "d": 1.6
+  },
+  {
+   "at": [
+    5,
+    "end",
+    0.3
+   ],
+   "z": 1,
+   "x": 540,
+   "y": 960,
+   "d": 1
+  }
+ ],
+ "description": "15 % von 80 ohne Taschenrechner: erst 10 %, dann die Hälfte davon. Prozentrechnung im Kopf.\nWas kommt bei 15 % von 60 raus? 👇",
+ "hashtags": [
+  "#prozentrechnung",
+  "#kopfrechnen",
+  "#mathe",
+  "#prozent",
+  "#mathetricks",
+  "#einstellungstest",
+  "#lernen",
+  "#mathematik"
+ ],
+ "tags": [
+  "prozentrechnung",
+  "15 prozent von 80",
+  "kopfrechnen",
+  "prozent im kopf",
+  "mathe trick",
+  "einstellungstest mathe",
+  "prozent berechnen",
+  "ohne taschenrechner",
+  "mathe",
+  "prozent trick",
+  "wurzelwerk mathe",
+  "mathe lernen"
+ ],
+ "capY": 1490,
+ "scene": [
+  {"t": "write", "at": "start", "text": ["15 %", "von 80", "=", ["?", "accent"]], "x": 540, "y": 325, "size": 150, "mark": 0, "markAt": [0, 0.5]},
+  {"t": "cubes", "id": "a", "at": "start", "intro": "drop", "cols": 8, "rows": 10, "x": 402, "y": 440, "s": 66},
+  {"t": "wave", "id": "a", "at": [1, "achtzig"]},
+  {"t": "write", "at": 2, "times": [2, [2, 0.45], [2, "acht."]], "text": ["10 %", "=", ["8", "accent"]], "x": 716, "y": 1178, "size": 86, "align": "l", "out": [5, 0]},
+  {"t": "flip", "id": "a", "at": [2, "genau"], "cells": [0, 0, 7, 0], "step": 0.07, "color": "red"},
+  {"t": "move", "id": "a", "at": [2, "Reihe", 0.3], "cells": [0, 0, 7, 0], "dy": 1.5, "d": 0.55},
+  {"t": "write", "at": 3, "times": [[3, 0.2], [3, 0.6], [3, "Vier"]], "text": ["5 %", "=", ["4", "accent"]], "x": 716, "y": 1040, "size": 86, "align": "l", "out": [5, 0]},
+  {"t": "flip", "id": "a", "at": [3, "Die halbe"], "cells": [0, 1, 3, 1], "step": 0.09, "color": "red"},
+  {"t": "move", "id": "a", "at": 4, "cells": [0, 1, 3, 1], "dy": 1.5, "d": 0.42, "hit": true},
+  {"t": "write", "at": 4, "times": [[4, 0.15], [4, "zwölf", -0.1]], "text": ["8 + 4 =", ["12", "accent"]], "x": 500, "y": 1338, "size": 150, "box": 1, "boxAt": [4, "end", -0.05], "boxColor": "accent", "out": [5, 0]},
+  {"t": "write", "at": [5, 0.25], "text": ["15 %", "von 60", "=", ["?", "accent"]], "x": 500, "y": 1338, "size": 120, "out": [5, "end", 0.55]},
+  {"t": "sweep", "id": "a", "at": [5, "end", 0.35], "dir": 1}
+ ]
+}

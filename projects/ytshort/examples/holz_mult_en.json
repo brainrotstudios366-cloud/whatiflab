@@ -1,0 +1,96 @@
+{
+ "slug": "example_holz_mult_en",
+ "channel": "kanal2",
+ "lang": "en",
+ "mode": "holz",
+ "format": "holz",
+ "accent": "#1C7ED6",
+ "music": "upbeat",
+ "pill": "NO CALCULATOR",
+ "tail": 0.9,
+ "lineGap": 0.34,
+ "capY": 1440,
+ "title": "18 × 5 = ? You will see it instantly",
+ "file_title": "18 x 5 - You will see it instantly",
+ "playlist": "Mental Math Tricks",
+ "series": "Mental Math Trick #0",
+ "comment": "What about 16 × 5? 👇",
+ "lines": [
+  {
+   "say": "Eighteen times five.",
+   "cap": "18 × 5."
+  },
+  "Cut it in half.",
+  "Now stack the two halves.",
+  {
+   "say": "That's nine times ten. Ninety.",
+   "cap": "That's 9 × 10. 90."
+  },
+  "Half of one, double the other. Same cubes.",
+  {
+   "say": "Your turn: sixteen times five.",
+   "cap": "Your turn: 16 × 5."
+  }
+ ],
+ "cam": [
+  {
+   "at": "start",
+   "z": 1
+  },
+  {
+   "at": 1,
+   "z": 1.03,
+   "y": 930,
+   "d": 5
+  },
+  {
+   "at": [
+    5,
+    "end",
+    0.2
+   ],
+   "z": 1,
+   "x": 540,
+   "y": 960,
+   "d": 0.9
+  }
+ ],
+ "description": "18 × 5 in your head: cut it in half and stack it. Mental math without a calculator.\nWhat is 16 × 5? 👇",
+ "hashtags": [
+  "#mentalmath",
+  "#mathtricks",
+  "#math",
+  "#multiplication",
+  "#mathhack",
+  "#nocalculator",
+  "#satmath",
+  "#learnmath"
+ ],
+ "tags": [
+  "mental math",
+  "18 times 5",
+  "multiplication trick",
+  "math trick",
+  "fast math",
+  "no calculator",
+  "doubling and halving",
+  "math hack",
+  "math",
+  "learn math",
+  "rootwork math",
+  "multiply by 5"
+ ],
+ "scene": [
+  {"t": "write", "at": "start", "text": ["18", "×", "5", "=", ["?", "accent"]], "x": 540, "y": 345, "size": 180},
+  {"t": "cubes", "id": "a", "at": "start", "intro": "rows", "cols": 18, "rows": 5, "x": 540, "y": 520, "s": 48},
+  {"t": "move", "id": "a", "at": [1, 0.2], "cells": [0, 0, 8, 4], "dx": -0.5, "d": 0.4},
+  {"t": "move", "id": "a", "at": [1, 0.2], "cells": [9, 0, 17, 4], "dx": 0.5, "d": 0.4},
+  {"t": "flip", "id": "a", "at": [2, 0], "cells": [9, 0, 17, 4], "step": 0.012, "color": "blue"},
+  {"t": "move", "id": "a", "at": [2, 0.95], "cells": [9, 0, 17, 4], "dy": 4, "d": 0.5},
+  {"t": "move", "id": "a", "at": [2, 1.35], "cells": [9, 0, 17, 4], "dx": -5, "d": 0.45},
+  {"t": "move", "id": "a", "at": [2, 1.35], "cells": [0, 0, 8, 4], "dx": 5, "d": 0.45, "hit": true},
+  {"t": "write", "at": 3, "times": [3, [3, "ten"], [3, "Ninety", -0.1]], "text": ["9 ×", "10 =", ["90", "accent"]], "x": 540, "y": 1215, "size": 150, "box": 2, "boxAt": [3, "end", 0], "boxColor": "accent", "out": [5, -0.1]},
+  {"t": "write", "at": [5, 0.2], "text": ["16", "×", "5", "=", ["?", "accent"]], "x": 540, "y": 1215, "size": 150, "out": [5, "end", 0.5]},
+  {"t": "sweep", "id": "a", "at": [5, "end", 0.3], "dir": -1}
+ ]
+}

@@ -15,6 +15,11 @@ TONES = {
     "en": "Say this like an excited, energetic math creator on YouTube Shorts: fast, clear, punchy, with emphasis on the numbers and an aha moment. Keep the same energy from start to finish.",
 }
 
+TONES_HOLZ = {
+    "de": "Sprich wie ein ruhiger, kluger Mann Anfang dreißig, der einem Freund am Küchentisch etwas zeigt. Natürliches Hochdeutsch, entspannt, leicht trocken, selbstsicher. Nicht werblich, nicht übertrieben begeistert, kein Ansagerton. Zügiges, natürliches Tempo. Zwischen den Absätzen eine deutliche kurze Pause. Ergebnisse ruhig und bestimmt.",
+    "en": "Speak like a calm, smart man in his early thirties showing something to a friend at the kitchen table. Natural American English, relaxed, slightly dry, self-assured. Not salesy, not overexcited, no announcer voice. Brisk, natural pace. A clear short pause between paragraphs. Say the results calmly and with certainty.",
+}
+
 def main():
     spec_p, wd = sys.argv[1], sys.argv[2]
     spec = json.load(open(spec_p, encoding="utf-8"))
@@ -22,12 +27,12 @@ def main():
     for f in os.listdir(ENG):
         src = os.path.join(ENG, f)
         dst = os.path.join(wd, f)
-        if f == "fonts":
+        if f in ("fonts", "holz"):
             if not os.path.exists(dst):
                 os.symlink(src, dst)
         elif os.path.isfile(src):
             shutil.copy(src, dst)
-    for f in ("assemble.py", "audio.py", "make.sh", "finalize.py", "collect_tts.py", "fake_vo.py"):
+    for f in ("assemble.py", "audio.py", "audio_holz.py", "make.sh", "finalize.py", "collect_tts.py", "split_tts.py", "fake_vo.py"):
         shutil.copy(os.path.join(HERE, f), os.path.join(wd, f))
     os.chmod(os.path.join(wd, "make.sh"), 0o755)
     lines = spec["lines"]
@@ -37,17 +42,23 @@ def main():
     json.dump(say, open(os.path.join(wd, "vo", "lines.json"), "w", encoding="utf-8"), ensure_ascii=False)
     open(os.path.join(wd, "spec.js"), "w", encoding="utf-8").write(
         "const SPEC=" + json.dumps(spec, ensure_ascii=False) + ";\nconst CAPTXT=" + json.dumps(cap, ensure_ascii=False) + ";\n")
+    holz = spec.get("mode") == "holz"     # Karoheft + real wooden cubes (README "Holz-Look")
     fmt = "fmt_long.js" if spec.get("mode") == "long" else "fmt.js"
-    open(os.path.join(wd, "build.sh"), "w").write(f"cd {wd}; cat vo.js spec.js h1.js {fmt} h3.js > hmain.js\n")
+    open(os.path.join(wd, "build.sh"), "w").write(f"cd {wd}; cat vo.js spec.js h1.js {'fmt_holz.js' if holz else fmt + ' h3.js'} > hmain.js\n")
     os.chmod(os.path.join(wd, "build.sh"), 0o755)
     lang = spec.get("lang", "de")
-    tone = spec.get("tone") or (TONES_LONG if spec.get("mode") == "long" else TONES)[lang]
+    tone = spec.get("tone") or (TONES_HOLZ if holz else TONES_LONG if spec.get("mode") == "long" else TONES)[lang]
+    voice = spec.get("voice", "Zubenelgenubi" if holz else "Puck")   # Holz-Look: "Stimme A" (owner 02.01.2027)
     jobs = [{"line": i, "text": s} for i, s in enumerate(say)]
-    json.dump({"voice": spec.get("voice", "Puck"), "instructions": tone, "jobs": jobs},
+    json.dump({"voice": voice, "instructions": tone, "jobs": jobs},
               open(os.path.join(wd, "vo", "tts_jobs.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"work dir ready: {wd}")
-    print(f"TTS: {len(say)} lines, voice {spec.get('voice', 'Puck')}, language {lang}. Call Speko audio_synthesize ONE LINE PER CALL, SEQUENTIALLY (line 0 first):")
-    print(json.dumps({"intent": {"language": lang}, "voice": spec.get("voice", "Puck"),
+    if holz:
+        print("TTS: ONE Speko audio_synthesize call with this exact body, then: python3 split_tts.py . <wav path from the tool result>")
+        print(json.dumps({"text": "\n\n".join(say), "intent": {"language": lang}, "voice": voice, "constraints": {"allowedProviders": {"tts": ["google-tts"]}}, "instructions": tone}, ensure_ascii=False))
+        return
+    print(f"TTS: {len(say)} lines, voice {voice}, language {lang}. Call Speko audio_synthesize ONE LINE PER CALL, SEQUENTIALLY (line 0 first):")
+    print(json.dumps({"intent": {"language": lang}, "voice": voice,
                       "constraints": {"allowedProviders": {"tts": ["google-tts"]}}, "instructions": tone}, ensure_ascii=False))
     for j in jobs:
         print(f"  [{j['line']}] {j['text']}")
