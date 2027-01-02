@@ -122,6 +122,6 @@
   },
   "lernpakete_folder": "1zyk2iBPBA18Ib4qjmk7VvzVTDm9K8sFT",
   "max_per_day": 5,
-  "tiktok_enabled": false,
-  "tiktok_note": "Pausiert 29.12.2026: ungepruefte TikTok-Apps duerfen nur Entwuerfe (kamen nicht an) oder auf private Konten posten. Nach App-Review auf true setzen und upload_draft durch post_direct ersetzen."
+  "tiktok_enabled": true,
+  "tiktok_note": "Aktiv seit 02.01.2027 als Entwurf (Upload-Modus): Shorts von kanal2 landen bei rootworkmath2 in TikTok unter Posteingang > Systembenachrichtigungen > TikTok-Plattform; Beschreibung in Drive-Datei TikTok-Texte RootWork Math (zum Kopieren).txt. Max 5 offene Entwuerfe / 24 h. App-Review abgelehnt 29.12. (eigene Domain + ausfuehrliche AGB noetig)."
 }
