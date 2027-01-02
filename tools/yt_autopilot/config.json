@@ -120,40 +120,40 @@
       "instagram_id": "17841476013731426"
     },
     "kanal3": {
-      "name": "The What If Lab",
+      "name": "Rendered Reality",
       "drive_folder": "1lFh7XAuHFlKfyUaEYUMAlY07jlBt6is8",
       "token_env": "YT_REFRESH_KANAL3",
       "language": "en",
       "description_template": "desc_kanal3.txt",
       "study_packs": false,
       "tags": [
-        "what if",
-        "science",
-        "physics",
         "space",
-        "simulation",
-        "3d animation",
-        "the what if lab"
+        "science",
+        "3d simulation",
+        "physics",
+        "astronomy",
+        "what if",
+        "rendered reality"
       ],
       "playlists": [
         [
-          "Space What Ifs",
-          "moon|sun|planet|space|black hole|star|asteroid|galaxy|orbit|mars|jupiter"
+          "Real Places",
+          "surface of|inside|bottom of|standing on|flew through|fly through|what you'd see|visit"
         ],
         [
-          "Earth What Ifs",
-          "earth|ocean|water|oxygen|volcano|tsunami|atmosphere|ice|rain"
+          "Real Events",
+          "eclipse|asteroid|apophis|comet|will see|in 20\\d\\d|supernova|betelgeuse"
         ],
         [
-          "Physics What Ifs",
-          "gravity|friction|magnet|light|speed|atom|electron|time|energy"
+          "We Simulated It",
+          "simulated|myth|movie|really|true\\?|actually"
         ],
         [
-          "Human Body What Ifs",
-          "body|blood|brain|heart|sleep|human"
+          "What If",
+          "what if"
         ]
       ],
-      "note": "Long-form 3D-Simulationen (8-15 min), 1x pro Woche. Kein Massen-Ablauf, keine Ameisen-vs-Formate (inauthentic-content-Regel)."
+      "note": "Konzept 'The real universe, simulated' (02.01.2027): Real Places, Real Events, We Simulated It, What If. Long-form 8-15 min 1x/Woche + 2-3 Shorts. Kein Massen-Ablauf."
     }
   },
   "lernpakete_folder": "1zyk2iBPBA18Ib4qjmk7VvzVTDm9K8sFT",
