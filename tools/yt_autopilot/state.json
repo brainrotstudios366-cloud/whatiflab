@@ -1269,7 +1269,14 @@
     "tt": "queue:20270102-1611_Shoes-socks-110-How-much-are-the-socks-Most-say-10-mathriddl"
    }
   },
-  "kanal3": {}
+  "kanal3": {
+   "branch:upload-rr-ep1": {
+    "video": "xDt6fdtsZBo",
+    "title": "We Flew Parker's Real Path Into the Sun (3D Simulation)",
+    "kind": "long",
+    "playlist": "Real Places"
+   }
+  }
  },
  "playlists": {
   "kanal1": {
@@ -1293,6 +1300,9 @@
    "Money Math": "PLUgvlkREs3Zo",
    "Probability": "PLWC4CLmpW7qY",
    "Exponents & Roots": "PLUWLbQsfnnko"
+  },
+  "kanal3": {
+   "Real Places": "PLVEFQiVLScPY"
   }
  },
  "ig_posted": {
