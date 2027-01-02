@@ -621,6 +621,16 @@
     "format": "richtig",
     "playlist": "Brüche – Fehler & Tricks",
     "series": "Mathe RICHTIG #5"
+   },
+   "1g_M-nzhHkgqeqNQ6MAe2u_cBiy5Vffwo": {
+    "video": "zO5AOqkfzUA",
+    "title": "18 : 3 · 2 = 3? FALSCH! Fast alle rechnen Mal zuerst #rechenreihenfolge #mathefehler",
+    "at": "2027-01-02T11:00:25.952245Z",
+    "kind": "short",
+    "format": "falsch",
+    "playlist": "Punkt vor Strich & Vorzeichen",
+    "series": "Mathe-Fehler des Tages #28",
+    "ig": "18151358347595236"
    }
   },
   "kanal2": {
@@ -1236,6 +1246,16 @@
     "format": "falsch",
     "playlist": "Math Riddles & Logic",
     "series": "Math Mistake of the Day #14"
+   },
+   "1A1C8OHY3hjBx78fN49SaadKlCdvize3e": {
+    "video": "ZSNrtjBwlnU",
+    "title": "Averages the RIGHT way – 3 fixes almost nobody knows #median #mathtricks",
+    "at": "2027-01-02T11:01:03.183803Z",
+    "kind": "short",
+    "format": "richtig",
+    "playlist": "Algebra & Equations",
+    "series": "Math the RIGHT Way #5",
+    "tt": "queue:20270102-1106_Averages-the-RIGHT-way-3-fixes-almost-nobody-knows-median-ma"
    }
   }
  },
