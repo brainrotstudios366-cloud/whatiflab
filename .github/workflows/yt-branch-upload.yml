@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: yt-autopilot
+  group: yt-branch-upload
   cancel-in-progress: false
 jobs:
   upload:
