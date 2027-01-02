@@ -28,6 +28,9 @@ def score(f):
     k = re.sub(r"\W+", "", U.clean_title(f["name"]).lower())[:40]
     return max([v for t, v in views.items() if t[:25] == k[:25]] or [0])
 shorts.sort(key=score, reverse=True)
+ONLY = [x.strip() for x in os.environ.get("ONLY", "").split("|") if x.strip()]
+if ONLY:
+    shorts = [f for f in shorts if any(o in f["name"] for o in ONLY)]
 tmp = os.path.join(U.HERE, "_tmp"); os.makedirs(tmp, exist_ok=True)
 for i, f in enumerate(shorts, 1):
     try:
@@ -36,7 +39,7 @@ for i, f in enumerate(shorts, 1):
         m = re.search(r"^TITLE:(.*)$", desc, flags=re.M); title = m.group(1).strip() if m else U.clean_title(f["name"])
         desc = re.sub(r"(?m)^(TITLE|TAGS|KIND|FORMAT|PLAYLIST|COMMENT|SERIES):.*$\n?", "", desc).strip()
         cap = insta.caption(title, desc, "en").replace("link in bio", "link in profile")
-        base = f"1-{i:03d}_" + re.sub(r"[^A-Za-z0-9]+", "-", title)[:60].strip("-")
+        base = f"1-{(60 + i) if ONLY else i:03d}_" + re.sub(r"[^A-Za-z0-9]+", "-", title)[:60].strip("-")
         src = vp
         if os.path.getsize(vp) > 3_500_000:   # reuse the size fix of the daily queue
             import subprocess

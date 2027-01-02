@@ -1,5 +1,10 @@
 name: TT-Backfill
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: nur diese Videos (Teile des Namens, mit | getrennt)
+        default: ""
 jobs:
   tt:
     runs-on: ubuntu-latest
@@ -8,10 +13,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: sudo apt-get install -y -qq ffmpeg > /dev/null
       - run: pip install --quiet requests cryptography
       - env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_KANAL1: ${{ secrets.YT_REFRESH_KANAL1 }}
           DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
+          ONLY: ${{ github.event.inputs.only }}
         run: python tools/yt_autopilot/tt_backfill.py
