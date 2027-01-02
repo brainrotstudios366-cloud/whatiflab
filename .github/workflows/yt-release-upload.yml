@@ -1,0 +1,37 @@
+name: YT Release Upload (grosse Videos)
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release-Tag mit video.mp4 + meta.json (+ thumb.jpg)"
+        required: true
+      channel:
+        description: "kanal1 / kanal2 / kanal3"
+        default: "kanal3"
+permissions:
+  contents: write
+concurrency:
+  group: yt-autopilot
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests cryptography
+      - name: Upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KANAL1: ${{ secrets.YT_REFRESH_KANAL1 }}
+          YT_REFRESH_KANAL2: ${{ secrets.YT_REFRESH_KANAL2 }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/yt_autopilot/release_upload.py "${{ github.event.inputs.tag }}" "${{ github.event.inputs.channel }}"
+      - name: Zustand speichern
+        run: |
+          git config user.name "yt-autopilot"; git config user.email "yt-autopilot@users.noreply.github.com"
+          git add tools/yt_autopilot/state.json && git commit -q -m "release upload: state" && git pull -q --rebase && git push -q || true
