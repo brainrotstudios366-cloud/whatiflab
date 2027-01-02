@@ -1,0 +1,59 @@
+TITLE (recommended)
+We Flew Parker's Real Path Into the Sun (3D Simulation)
+
+A/B alternative
+~1,000,000° Outside, 30° Inside: Flying Into the Sun
+
+DESCRIPTION
+We rebuilt NASA's Parker Solar Probe's real path, from Earth all the way into the Sun's atmosphere, as a cinematic 3D simulation. Every number on screen comes from NASA / Johns Hopkins APL.
+
+Outside: about a million degrees. Inside: about 30 °C. How is that possible, and why is the Sun's atmosphere hotter than its surface? (Spoiler: nobody knows for sure yet.)
+
+CHAPTERS
+0:00 About a million degrees outside, 30° inside
+0:29 The hardest trip in the solar system
+1:26 Venus, the brake pedal
+1:58 The wind that flips (switchbacks)
+2:36 Crossing the line: touching the Sun
+3:30 The closest pass, Christmas Eve 2024
+4:37 The paradox: temperature vs heat
+6:30 Where the solar wind is born
+7:43 The man who was told he was wrong
+8:21 Still flying
+8:37 What we found
+9:18 Next: What if the Moon disappeared for 5 seconds?
+
+SOURCES
+NASA – Parker Solar Probe makes history with closest pass: https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-Sun
+JHU APL – Closest approach (6.1 million km, 692,000 km/h): https://www.jhuapl.edu/news/news-releases/241227-parker-closest-approach
+NASA – Why won't Parker Solar Probe melt?: https://www.nasa.gov/science-research/heliophysics/traveling-to-the-sun-why-wont-parker-solar-probe-melt/
+NASA – It's surprisingly hard to go to the Sun: https://www.nasa.gov/solar-system/its-surprisingly-hard-to-go-to-the-sun/
+NASA – Parker enters the solar atmosphere (2021): https://www.nasa.gov/missions/parker-solar-probe/nasa-enters-the-solar-atmosphere-for-the-first-time-bringing-new-discoveries/
+NASA – The curious case of the hot corona: https://www.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-and-the-curious-case-of-the-hot-corona
+NASA – First Parker results (2019): https://www.nasa.gov/news-release/first-nasa-parker-solar-probe-results-reveal-surprising-details-about-our-sun/
+NASA – Venus orbital dust ring: https://www.nasa.gov/solar-system/nasas-parker-solar-probe-sees-venus-orbital-dust-ring-in-1st-complete-view
+Bale et al., Nature 2023 (fast solar wind source): https://physics.berkeley.edu/node/2017
+Rivera et al., Science 2024 (switchbacks power fast wind): https://science.nasa.gov/science-research/heliophysics/nasa-esa-missions-help-scientists-uncover-how-solar-wind-gets-energy/
+NASA – Closest-ever images of the Sun (WISPR, 2025): https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-snaps-closest-ever-images-to-sun/
+NASA – 30th solar encounter, mission extended through 2029: https://science.nasa.gov/blogs/parker-solar-probe/2026/12/09/nasas-parker-solar-probe-marks-30th-solar-encounter/
+IEEE Spectrum – How Parker survives: https://spectrum.ieee.org/how-the-parker-solar-probe-survives-close-encounters-with-the-sun
+UChicago – Eugene Parker, 1927–2022: https://news.uchicago.edu/story/eugene-parker-legendary-figure-solar-science-and-namesake-parker-solar-probe-1927-2022
+
+Comparisons (100 m track, London–New York time, sunlight multipliers) are our own calculations from the figures above. Plasma temperatures are approximate (NASA: "over a million °F", ≈1 million K near closest approach).
+Visuals are a 3D simulation/recreation, not real footage. Narration voice is synthetic.
+
+Rendered Reality: the real universe, simulated.
+Series: Real Places · Real Events · We Simulated It · What If
+
+#ParkerSolarProbe #Sun #3DSimulation
+
+TAGS
+parker solar probe, flying through the sun, sun's corona, 3d simulation space, closest approach to the sun, solar wind, why is the corona hotter than the surface, nasa sun mission, heat vs temperature, space documentary
+
+PINNED COMMENT
+Outside: about 1,000,000 °C. Inside: about 30 °C. 🌞🛰️
+Every distance and temperature on screen is from NASA / Johns Hopkins APL. Sources are in the description.
+Your turn: why is the Sun's atmosphere hotter than its surface?
+🌊 Magnetic WAVES or 💥 NANOFLARES? Reply with your bet.
+
+YOUTUBE SETTINGS: tick "Altered or synthetic content".
