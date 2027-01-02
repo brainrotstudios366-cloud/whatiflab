@@ -123,6 +123,36 @@ def tiktok_note(tok, name, text):
                       headers={"Authorization": f"Bearer {tok}", "Content-Type": f"multipart/related; boundary={bnd}"}, timeout=60).raise_for_status()
 
 
+def drive_put(tok, folder, name, data, mime):
+    """Upload bytes as a new file into a Drive folder (multipart). Returns the file id."""
+    meta = json.dumps({"name": name, "parents": [folder]})
+    bnd = "put" + uuid.uuid4().hex
+    payload = (f"--{bnd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n--{bnd}\r\n"
+               f"Content-Type: {mime}\r\n\r\n").encode("utf-8") + data + f"\r\n--{bnd}--".encode()
+    r = requests.post("https://www.googleapis.com/upload/drive/v3/files", params={"uploadType": "multipart"}, data=payload,
+                      headers={"Authorization": f"Bearer {tok}", "Content-Type": f"multipart/related; boundary={bnd}"}, timeout=300)
+    r.raise_for_status()
+    return r.json()["id"]
+
+
+def tiktok_queue(tok, folder, vpath, title, caption):
+    """Put a short + its caption into the TikTok queue folder; a scheduled Claude task posts it via the owner's Chrome.
+    The browser upload takes at most ~3.8 MB, so bigger files are re-encoded smaller first."""
+    import subprocess
+    src = vpath
+    if os.path.getsize(src) > 3_500_000:
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
+                                   capture_output=True, text=True).stdout.strip() or 60)
+        kbps = max(300, int(3_300_000 * 8 / dur / 1000) - 96)
+        src = vpath + ".tt.mp4"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", vpath, "-c:v", "libx264", "-preset", "medium", "-b:v", f"{kbps}k",
+                        "-maxrate", f"{kbps}k", "-bufsize", f"{2 * kbps}k", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", src], check=True)
+    base = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M") + "_" + re.sub(r"[^A-Za-z0-9]+", "-", title)[:60].strip("-")
+    drive_put(tok, folder, base + ".mp4", open(src, "rb").read(), "video/mp4")
+    drive_put(tok, folder, base + ".txt", caption.encode("utf-8"), "text/plain")
+    return base
+
+
 def trash(tok, fid):
     r = requests.patch(f"{DRIVE}/{fid}", params={"supportsAllDrives": "true"},
                        json={"trashed": True}, headers={"Authorization": f"Bearer {tok}"}, timeout=60)
@@ -430,7 +460,15 @@ def process_channel(key, ch, drive_tok, st, tmp):
                         log("  (Facebook-Kommentar fehlgeschlagen:", str(e)[:200], ")")
         except Exception as e:
             log("  (Facebook fehlgeschlagen:", str(e)[:300], ")")
-    if kind == "short" and tiktok and CFG.get("tiktok_enabled") and not done[v["id"]].get("tt"):
+    ttq = (CFG.get("tiktok_queue") or {}).get(key)
+    if kind == "short" and ttq and not done[v["id"]].get("tt"):
+        try:
+            tcap = insta.caption(title, desc, lang).replace("Link in der Bio", "Link im Profil").replace("link in bio", "link in profile") if insta else title
+            done[v["id"]]["tt"] = "queue:" + tiktok_queue(drive_tok, ttq, vpath, title, tcap); save_state(st)
+            log("  TikTok-Warteschlange:", done[v["id"]]["tt"])
+        except Exception as e:
+            log("  (TikTok-Warteschlange fehlgeschlagen:", str(e)[:300], ")")
+    elif kind == "short" and tiktok and CFG.get("tiktok_enabled") and not done[v["id"]].get("tt"):
         try:
             pid = tiktok.upload_draft(key, vpath)
             if pid:

@@ -122,6 +122,9 @@
   },
   "lernpakete_folder": "1zyk2iBPBA18Ib4qjmk7VvzVTDm9K8sFT",
   "max_per_day": 5,
-  "tiktok_enabled": true,
-  "tiktok_note": "Aktiv seit 02.01.2027 als Entwurf (Upload-Modus): Shorts von kanal2 landen bei rootworkmath2 in TikTok unter Posteingang > Systembenachrichtigungen > TikTok-Plattform; Beschreibung in Drive-Datei TikTok-Texte RootWork Math (zum Kopieren).txt. Max 5 offene Entwuerfe / 24 h. App-Review abgelehnt 29.12. (eigene Domain + ausfuehrliche AGB noetig)."
+  "tiktok_enabled": false,
+  "tiktok_queue": {
+    "kanal2": "1MA-NSd1Afy1l4r4xVp4o88l6vNpt5NXE"
+  },
+  "tiktok_note": "Seit 02.01.2027: Shorts von kanal2 gehen in den Drive-Ordner TikTok-Warteschlange RootWork (mp4 + txt mit Beschreibung); die geplante Aufgabe TikTok-Poster postet sie ueber Luis' Chrome (TikTok Studio, Account rootworkmath2), sobald der Laptop an ist. Entwurf-Upload (tiktok_enabled) aus, damit nichts doppelt kommt. App-Review abgelehnt 29.12. (eigene Domain + AGB noetig)."
 }
