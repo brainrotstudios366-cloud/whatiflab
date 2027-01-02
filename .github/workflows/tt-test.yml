@@ -4,6 +4,9 @@ on:
     inputs:
       channel:
         default: kanal2
+      mode:
+        description: draft | direct
+        default: draft
 permissions:
   contents: write
 jobs:
@@ -22,6 +25,7 @@ jobs:
           DRIVE_REFRESH: ${{ secrets.DRIVE_REFRESH }}
           TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
           TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+          TT_MODE: ${{ github.event.inputs.mode }}
         run: |
           python tools/yt_autopilot/tt_test.py ${{ github.event.inputs.channel }}
           git config user.name "yt-autopilot"; git config user.email "yt-autopilot@users.noreply.github.com"
