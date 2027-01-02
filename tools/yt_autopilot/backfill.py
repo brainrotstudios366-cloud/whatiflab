@@ -64,7 +64,7 @@ for key, ch in CFG["channels"].items():
             log("FEHLER Titel", vid, str(e)[:160])
             if "quota" in str(e).lower(): break
     # study-pack link (📘 line) into older descriptions: long videos first, then newest shorts; max PACK_LIMIT per night
-    if packs:
+    if packs and ch.get("study_packs", True):
         linked = st.setdefault("packlinked", {}).setdefault(key, {})
         order = [v for v, _ in vids if in_state.get(v, {}).get("kind") == "long"] + [v for v, _ in vids]
         m, seen = 0, set()

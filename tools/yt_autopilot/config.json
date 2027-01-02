@@ -118,6 +118,42 @@
       ],
       "instagram_handle": "@rootworkmath",
       "instagram_id": "17841476013731426"
+    },
+    "kanal3": {
+      "name": "The What If Lab",
+      "drive_folder": "1lFh7XAuHFlKfyUaEYUMAlY07jlBt6is8",
+      "token_env": "YT_REFRESH_KANAL3",
+      "language": "en",
+      "description_template": "desc_kanal3.txt",
+      "study_packs": false,
+      "tags": [
+        "what if",
+        "science",
+        "physics",
+        "space",
+        "simulation",
+        "3d animation",
+        "the what if lab"
+      ],
+      "playlists": [
+        [
+          "Space What Ifs",
+          "moon|sun|planet|space|black hole|star|asteroid|galaxy|orbit|mars|jupiter"
+        ],
+        [
+          "Earth What Ifs",
+          "earth|ocean|water|oxygen|volcano|tsunami|atmosphere|ice|rain"
+        ],
+        [
+          "Physics What Ifs",
+          "gravity|friction|magnet|light|speed|atom|electron|time|energy"
+        ],
+        [
+          "Human Body What Ifs",
+          "body|blood|brain|heart|sleep|human"
+        ]
+      ],
+      "note": "Long-form 3D-Simulationen (8-15 min), 1x pro Woche. Kein Massen-Ablauf, keine Ameisen-vs-Formate (inauthentic-content-Regel)."
     }
   },
   "lernpakete_folder": "1zyk2iBPBA18Ib4qjmk7VvzVTDm9K8sFT",

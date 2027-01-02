@@ -396,7 +396,7 @@ def process_channel(key, ch, drive_tok, st, tmp):
         elif pl_id:
             desc = desc + "\n\n" + {"de": "▶ Mehr dazu: ", "en": "▶ More like this: "}[lang if lang in ("de", "en") else "en"] + \
                 f"https://www.youtube.com/playlist?list={pl_id}"
-    if packs:
+    if packs and ch.get("study_packs", True):
         try:
             desc = packs.put_line(desc, packs.link_line(key, playlist))
         except Exception as e:
@@ -423,7 +423,7 @@ def process_channel(key, ch, drive_tok, st, tmp):
         except Exception as e:
             log("  (Playlist-Eintrag fehlgeschlagen:", str(e)[:200], ")")
     comment = side_meta.get("comment", "")
-    if packs:
+    if packs and ch.get("study_packs", True):
         try:
             line = packs.link_line(key, playlist)
             comment = (comment + "\n\n" + line).strip() if (comment or kind == "long") else comment
