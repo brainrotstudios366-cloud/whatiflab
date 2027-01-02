@@ -49,6 +49,12 @@ def log(*a):
 
 def access_token(refresh_env):
     rt = os.environ.get(refresh_env, "").strip()
+    if not rt and refresh_env.startswith("YT_REFRESH_"):   # channels connected via yt-setup (encrypted store)
+        try:
+            import yt_setup
+            rt = yt_setup.refresh_token(refresh_env[len("YT_REFRESH_"):].lower())
+        except Exception as e:
+            log("  (Token-Speicher:", e, ")")
     if not rt:
         raise RuntimeError(f"Secret {refresh_env} fehlt")
     r = requests.post(TOKEN_URL, data={
